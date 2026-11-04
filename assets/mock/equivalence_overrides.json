@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "note": "Pharmacist-owned amendments to equivalence matching. 'excluded' keeps a brand or ingredient out of the alternatives list; 'preferred' pins the brand shown first for an ingredient set.",
+  "excluded": [
+    "NAN MILK",
+    "SIMILAC MILK",
+    "BISKI KREM"
+  ],
+  "preferred": [
+    { "ingredients": ["AMOXICILLIN", "CLAVULANIC ACID"], "brand": "AUGMENTIN" },
+    { "ingredients": ["PARACETAMOL", "CAFFEINE"], "brand": "PANADOL EXTRA" },
+    { "ingredients": ["AZITHROMYCIN"], "brand": "ZITHROMAX" },
+    { "ingredients": ["IBUPROFEN"], "brand": "BRUFEN" }
+  ]
+}

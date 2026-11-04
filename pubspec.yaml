@@ -1,0 +1,56 @@
+name: wafra
+description: "Wafra (وفرة) — find medicine that is out of stock nearby."
+publish_to: 'none'
+version: 0.1.4+5
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3
+  flutter_secure_storage: ^11.2.0
+  shared_preferences: ^2.5.3
+  go_router: ^18.0.2
+  flutter_local_notifications: ^22.3.1
+  intl: ^0.20.3
+  meta: ^1.16.0
+  path_provider: ^2.1.5
+  sqlite3: ^3.7.0
+  url_launcher: ^6.3.3
+  flutter_svg: ^2.3.0
+  mobile_scanner: ^7.4.2
+  app_settings: ^9.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mocktail: ^1.0.5
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/db/
+    - assets/images/
+    - assets/icons/
+    - assets/logo/
+    - assets/mock/
+
+  # Cairo font files (Regular 400 / SemiBold 600 / ExtraBold 800) are declared
+  # here once they are dropped into assets/fonts/. Until then the theme falls
+  # back to the platform Arabic font via fontFamilyFallback.
+  # fonts:
+  #   - family: Cairo
+  #     fonts:
+  #       - asset: assets/fonts/Cairo-Regular.ttf
+  #         weight: 400
+  #       - asset: assets/fonts/Cairo-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Cairo-ExtraBold.ttf
+  #         weight: 800

@@ -1,0 +1,513 @@
+{
+  "@@locale": "ar",
+  "commonVerified": "موثّق",
+  "commonVerifiedTooltip": "صيدلية موثّقة",
+  "ratingStarsLabel": "التقييم {rating} من {max}",
+  "@ratingStarsLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingReviews": "{count} تقييم",
+  "@ratingReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryTitle": "نظام التصميم",
+  "galleryControlsTheme": "المظهر",
+  "galleryControlsDirection": "الاتجاه",
+  "galleryControlsScale": "حجم النص",
+  "galleryLight": "فاتح",
+  "galleryDark": "داكن",
+  "galleryLtr": "من اليسار لليمين",
+  "galleryRtl": "من اليمين لليسار",
+  "skeletonLoading": "جارٍ التحميل…",
+  "appTitle": "وفرة",
+  "appTagline": "لاقي دواءك القريب منك",
+  "commonRetry": "إعادة المحاولة",
+  "commonCancel": "إلغاء",
+  "commonConfirm": "تأكيد",
+  "commonSave": "حفظ",
+  "commonClose": "إغلاق",
+  "commonContinue": "متابعة",
+  "commonSearch": "بحث",
+  "commonClear": "مسح",
+  "commonApply": "تطبيق",
+  "commonDone": "تم",
+  "commonOffline": "أنت غير متصل. تُعرض البيانات المحفوظة.",
+  "commonUndo": "تراجع",
+  "commonSeeAll": "عرض الكل",
+  "commonOpenInMaps": "افتح في خرائط جوجل",
+  "commonCall": "اتصال",
+  "commonKm": "{distance} كم",
+  "statusInStock": "متوفر",
+  "statusLowStock": "كمية قليلة",
+  "statusOutOfStock": "غير متوفر",
+  "statusUnconfirmed": "غير مؤكد",
+  "timeJustNow": "الآن",
+  "timeMinutesAgo": "منذ {count} دقيقة",
+  "timeHoursAgo": "منذ {count} ساعة",
+  "timeDaysAgo": "منذ {count} يوم",
+  "timeUnconfirmedHint": "تم الإبلاغ منذ أكثر من ٢٤ ساعة",
+  "navHome": "الرئيسية",
+  "navSearch": "بحث",
+  "navPharmacies": "الصيدليات",
+  "navUpdates": "تحديثات",
+  "navProfile": "حسابي",
+  "authWelcomeTitle": "أهلاً بك في وفرة",
+  "authWelcomeSubtitle": "سجّل الدخول للبحث عن الأدوية وتحديث توفرها.",
+  "authPhoneLabel": "رقم الموبايل",
+  "authPhoneHint": "01xxxxxxxxx",
+  "authSendOtp": "إرسال الرمز",
+  "authOtpTitle": "أدخل الرمز",
+  "authOtpSubtitle": "أرسلنا رمزًا مكوّنًا من ٦ أرقام إلى {phone}.",
+  "authOtpLabel": "رمز التحقق",
+  "authVerify": "تحقق",
+  "authResend": "إعادة إرسال الرمز",
+  "authChooseRole": "اختر دورك",
+  "authRolePatient": "مريض",
+  "authRolePharmacist": "صيدلي",
+  "authLogout": "تسجيل الخروج",
+  "authPhoneRequired": "أدخل رقم هاتفك المحمول",
+  "authInvalidPhone": "أدخل رقم موبايل مصري صحيح",
+  "authInvalidOtp": "أدخل الرمز المكوّن من ٦ أرقام",
+  "authOtpSent": "تم إرسال الرمز. للتجربة استخدم 123456.",
+  "authVerificationPending": "التحقق قيد المراجعة",
+  "searchTitle": "ابحث عن دواء",
+  "searchHint": "اسم الدواء أو المادة الفعّالة",
+  "searchRecent": "عمليات البحث الأخيرة",
+  "searchClearRecent": "مسح",
+  "searchNoRecent": "لا توجد عمليات بحث حديثة",
+  "searchNoResults": "لا يوجد دواء مطابق",
+  "searchNoResultsHint": "جرّب المادة الفعّالة أو تحقق من الكتابة.",
+  "searchFilterInStock": "المتوفر فقط",
+  "searchFilterOpenNow": "المفتوح الآن",
+  "medicineDetailsTitle": "تفاصيل الدواء",
+  "medicineActiveIngredient": "المادة الفعّالة",
+  "medicineStrength": "التركيز",
+  "medicineForm": "الشكل الدوائي",
+  "medicinePrescriptionOnly": "بوصفة طبية",
+  "medicineRxUnknown": "اسأل الصيدلي",
+  "medicineDescription": "الوصف",
+  "medicineAvailableAt": "متوفر في",
+  "medicineStockCount": "متوفر في {count} صيدليات",
+  "@medicineStockCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medicineNoPharmacies": "لم تُبلغ أي صيدلية عن هذا الدواء بعد.",
+  "medicineAlternatives": "البدائل",
+  "medicineAlternativesHint": "تشترك البدائل مع هذا المنتج في المادة الفعّالة، ويجب أن يكون لكليهما تركيز وشكل معروفان. لا يُعرض منتج بتركيز أو شكل غير معروف أبدًا. راجع طبيبك أو الصيدلي دائمًا.",
+  "medicineAlternativesNone": "لا يوجد بديل بهذه المادة الفعّالة متوفر بالقرب منك.",
+  "medicineEquivalentsUnparsed": "لا يمكن عرض البدائل لأن تركيز هذا المنتج أو شكله غير معروف.",
+  "medicineAskToVerify": "تأكد دائمًا من طبيبك أو الصيدلي قبل الاستخدام.",
+  "formTablet": "أقراص",
+  "formCapsule": "كبسولات",
+  "formSyrup": "شراب",
+  "formInjection": "حقن",
+  "formCream": "كريم",
+  "formDrops": "قطرة",
+  "formInhaler": "بخاخ",
+  "formOintment": "مرهم",
+  "formSuppository": "لبوس",
+  "formSachet": "أكياس",
+  "pharmaciesTitle": "الصيدليات",
+  "pharmaciesNearby": "الصيدليات القريبة",
+  "pharmacyOpenNow": "مفتوحة الآن",
+  "pharmacyClosed": "مغلقة",
+  "pharmacyOpenUntil": "مفتوحة حتى {time}",
+  "pharmacyOpensAt": "تفتح في {time}",
+  "@pharmacyOpensAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyReliability": "الموثوقية {percent}٪",
+  "pharmacyNew": "جديدة",
+  "pharmacyDirections": "الاتجاهات",
+  "pharmacyLastUpdated": "آخر تحديث {relative}",
+  "stockUpdateTitle": "تحديث التوفر",
+  "stockUpdatePrompt": "ما هو الوضع الحالي؟",
+  "stockUpdateInStock": "متوفر",
+  "stockUpdateLowStock": "الكمية قليلة",
+  "stockUpdateOutOfStock": "غير متوفر",
+  "stockUpdateSubmitting": "جارٍ الإرسال…",
+  "stockUpdateSuccess": "شكرًا! تم نشر تحديثك.",
+  "updatesSelectPharmacy": "اختر صيدليتك",
+  "updatesSelectMedicine": "اختر دواء",
+  "updatesNoCurrentReport": "لا يوجد تقرير بعد لهذا الدواء.",
+  "stockUpdateStaleNotice": "يوجد تحديث أحدث بالفعل؛ تم تجاهل التحديث الأقدم.",
+  "twoTapInstruction": "اضغط على نفس الاختيار مرة أخرى للتأكيد",
+  "profileTitle": "حسابي",
+  "profileName": "الاسم",
+  "profileLanguage": "اللغة",
+  "profileTheme": "المظهر",
+  "profileSignedInAs": "تم تسجيل الدخول كـ {phone}",
+  "@profileSignedInAs": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "themeModeSystem": "تلقائي",
+  "themeModeLight": "فاتح",
+  "themeModeDark": "داكن",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "profileNotifications": "الإشعارات",
+  "profileAbout": "عن وفرة",
+  "profileContributions": "المساهمات",
+  "profileMyReports": "تقاريري عن التوفر",
+  "profileGuest": "زائر",
+  "profileLogin": "تسجيل الدخول",
+  "aboutTitle": "عن التطبيق",
+  "aboutVersion": "الإصدار {version}",
+  "aboutMockNotice": "المرحلة الأولى تستخدم بيانات تجريبية واضحة (المدينة: كفر الزيات).",
+  "medicalNoticeTitle": "تنبيه طبي",
+  "medicalNoticeBody": "وفرة تساعدك في تحديد مكان توفر الدواء فقط، وليست نصيحة طبية ولا تغني عن الطبيب أو الصيدلي.",
+  "errorNetwork": "لا يوجد اتصال بالإنترنت.",
+  "errorTimeout": "انتهت مهلة الطلب. حاول مرة أخرى.",
+  "errorUnauthorized": "يرجى تسجيل الدخول مرة أخرى.",
+  "errorNotFound": "لم نتمكن من العثور على ما تبحث عنه.",
+  "errorServer": "حدث خطأ من جانبنا.",
+  "errorUnknown": "حدث خطأ ما.",
+  "errorValidation": "يرجى التحقق من المدخلات.",
+  "comingSoonTitle": "قريبًا",
+  "comingSoonBody": "هذا القسم جزء من خطوة لاحقة في المرحلة الأولى.",
+  "onboardingTitle1": "اعثر على الدواء القريب منك",
+  "onboardingBody1": "ابحث عن أي دواء واعرف الصيدليات التي يتوفر بها حول كفر الزيات.",
+  "onboardingTitle2": "اعرف أنه متوفر",
+  "onboardingBody2": "يبقي الصيادلة حالة التوفر محدّثة، فتعرف قبل أن تذهب.",
+  "onboardingTitle3": "بديل آمن",
+  "onboardingBody3": "عندما يكون الدواء غير متوفر، تقترح وفرة فقط البدائل المطابقة في المادة الفعّالة والتركيز والشكل.",
+  "onboardingSkip": "تخطّي",
+  "onboardingGetStarted": "ابدأ الآن",
+  "authOtpDevHint": "نسخة تطويرية: استخدم الرمز 123456.",
+  "authPrivacyPrefix": "بالمتابعة فإنك توافق على",
+  "authPrivacyLink": "سياسة الخصوصية",
+  "authWrongOtp": "هذا الرمز غير صحيح. حاول مرة أخرى.",
+  "authOtpResent": "تم إرسال رمز جديد.",
+  "authChangeNumber": "تغيير الرقم",
+  "authResendIn": "إعادة الإرسال خلال {seconds} ثانية",
+  "@authResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authSignOut": "تسجيل الخروج",
+  "roleTitle": "كيف ستستخدم وفرة؟",
+  "roleSubtitle": "اختر نوع الحساب المناسب لك. لكل حساب دور واحد فقط.",
+  "rolePatientTitle": "أبحث عن دواء",
+  "rolePatientDescription": "ابحث عمّا هو متوفر في الصيدليات القريبة منك.",
+  "rolePharmacistTitle": "أعمل في صيدلية",
+  "rolePharmacistDescription": "أبقِ حالة التوفر في صيدليتك محدّثة للمرضى.",
+  "verificationPendingTitle": "التحقق قيد المراجعة",
+  "verificationPendingBody": "شكرًا لتسجيل صيدليتك. سيتحقق أحد المشرفين من ترخيصك قبل نشر تحديثاتك.",
+  "verificationStep1": "استلمنا بيانات صيدليتك.",
+  "verificationStep2": "يراجع أحد المشرفين ترخيصك، عادة خلال يوم عمل واحد.",
+  "verificationStep3": "بعد التحقق يمكنك نشر تحديثات التوفر.",
+  "verificationSimulateDev": "محاكاة الموافقة (تطوير)",
+  "profileDataAndPrivacy": "البيانات والخصوصية",
+  "profileDeleteAccount": "حذف الحساب",
+  "profileDeleteAccountTitle": "حذف الحساب؟",
+  "profileDeleteAccountBody": "سيؤدي هذا إلى مسح جلستك وكل البيانات المحلية على هذا الجهاز. الحذف من الخادم غير متاح في المرحلة الأولى.",
+  "commonDelete": "حذف",
+  "commonDirections": "الاتجاهات",
+  "freshnessConfirmed": "تم التأكيد {relative}",
+  "altSameIngredient": "نفس المادة الفعّالة",
+  "medicineInStockAtPharmacies": "متوفر في {count} صيدليات",
+  "medicineFind": "ابحث عنه",
+  "homeCommonMedicines": "أدوية شائعة",
+  "homeSafetyHint": "حالة التوفر تُبلَّغ من الصيدليات المجاورة. أكّد التوفر مع الصيدلية قبل الذهاب.",
+  "searchByIngredient": "ابحث بالمادة الفعّالة",
+  "searchSuggestions": "اقتراحات",
+  "searchNoReport": "لا يوجد بلاغ بعد",
+  "searchBarcodeTooltip": "امسح الباركود",
+  "filterInStock": "متوفر",
+  "filterNearest": "الأقرب",
+  "filterOpenNow": "مفتوح الآن",
+  "sectionNearestWithStock": "الأقرب المتوفر لديه",
+  "sectionUnconfirmedReports": "بلاغات غير مؤكدة",
+  "sectionUnconfirmedHint": "أقدم من 24 ساعة. تأكّد قبل الذهاب.",
+  "searchViewList": "قائمة",
+  "searchViewMap": "خريطة",
+  "searchViewMapNote": "الخريطة التفاعلية تُفتح في خرائط جوجل.",
+  "medicineReferencePrice": "السعر المرجعي",
+  "medicineReferencePriceCaption": "سعر مرجعي فقط وقد يكون تغيّر.",
+  "medicineNotAvailableNearby": "غير متوفر في مكان قريب.",
+  "medicineOutSummaryInStock": "{count} بدائل متوفرة.",
+  "medicineSetRestockAlert": "اضبط تنبيه التوفر",
+  "medicineAlertMeWhenBack": "نبّهني عند التوفر",
+  "restockAlertSet": "سننبّهك عندما يتوفر هذا الدواء.",
+  "restockAlertCleared": "تم إلغاء تنبيه التوفر.",
+  "medicineEquivalentsTitle": "بدائل متوفرة",
+  "medicineDataAndSources": "البيانات والمصادر",
+  "aboutDataTitle": "ماذا ترى",
+  "aboutDataDescription": "تظهر أولًا البلاغات المؤكدة من الصيدلي. البلاغات الأقدم من 24 ساعة تُعلَّم على أنها غير مؤكدة.",
+  "aboutDatasetCredit": "بيانات الأدوية: قاعدة بيانات الأدوية المصرية (CC0).",
+  "aboutDatasetUpdated": "تحديث البيانات: {date}",
+  "@aboutDatasetUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusNeedsCheck": "بحاجة لتحقق",
+  "sectionNeedsCheckReports": "بلاغات بحاجة لتحقق",
+  "sectionNeedsCheckHint": "أبلغ أحد المرضى عن مشكلة. تحقق قبل الذهاب.",
+  "medicineInStockAtPharmaciesNeedsCheck": "متوفر في {count} صيدليات ({needsCheck} بحاجة لتحقق)",
+  "@medicineInStockAtPharmaciesNeedsCheck": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needsCheck": {
+        "type": "int"
+      }
+    }
+  },
+  "medicineNeedsCheckCount": "{count} بحاجة لتحقق",
+  "@medicineNeedsCheckCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyInStockHere": "متوفر هنا",
+  "pharmacyInStockHereEmpty": "لا يوجد دواء مؤكد التوفر هنا بعد.",
+  "aboutDatasetSource": "عرض مصدر البيانات",
+  "aboutDatasetDisclaimer": "الأسعار المرجعية معروضة للمعلومات فقط وقد تكون تغيّرت. تأكّد مع الصيدلي وهيئة الدواء المصرية.",
+  "pharmacyDetailsTitle": "تفاصيل الصيدلية",
+  "pharmacyReportWrongStock": "بلّغ عن توفر خاطئ",
+  "pharmacyFindMedicineHere": "ابحث عن دواء هنا",
+  "pharmacyFindMedicineHint": "اكتب اسم الدواء",
+  "pharmacyFindMedicinePrompt": "ابحث عن دواء لمعرفة التوفر المسجّل هنا أو لتصحيحه.",
+  "pharmacyNoMedicinesFound": "لا يوجد دواء مطابق",
+  "reportSheetTitle": "بلّغ عن توفر خاطئ",
+  "reportSheetSubtitle": "أخبرنا بالتوفر الحقيقي لـ {medicine} في {pharmacy}.",
+  "@reportSheetSubtitle": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "pharmacy": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSheetReasonPrompt": "ماذا وجدت؟",
+  "reportReasonNotThere": "غير موجود",
+  "reportReasonWrongItem": "صنف مختلف",
+  "reportReasonClosed": "مغلق",
+  "reportSheetPrivacyHint": "لا تُدرج بيانات شخصية.",
+  "reportSheetThanksTitle": "شكرًا لتنبيهك",
+  "reportSheetThanksBody": "سنطلب من الصيدلية تأكيد التوفر.",
+  "reportSheetLimitReached": "لقد أبلغت عن هذا اليوم. حاول غدًا.",
+  "reportSheetStatusPrompt": "الحالة الحالية",
+  "reportSheetNoteLabel": "ملاحظة (اختياري)",
+  "reportSheetNoteHint": "مثال: سألت الصيدلي اليوم.",
+  "reportSheetSubmit": "إرسال البلاغ",
+  "reportSheetSubmitted": "شكرًا! بلاغك يساعد في تحديث التوفر.",
+  "reportSheetPatientNotice": "يظهر بلاغك كبلاغ مريض وتراجعه الصيدليات.",
+  "navAlerts": "التنبيهات",
+  "alertsPermissionTitle": "ابقَ على اطلاع",
+  "alertsPermissionBody": "ننبّهك فقط عن الأدوية التي تتابعها.",
+  "alertsPermissionAllow": "السماح بالتنبيهات",
+  "alertsPermissionNotNow": "ليس الآن",
+  "alertsPermissionDeniedHint": "التنبيهات متوقفة. ستظهر التنبيهات الجديدة هنا في هذا التبويب.",
+  "alertsPermissionEnable": "تفعيل التنبيهات",
+  "alertsFollowingTitle": "الأدوية التي تتابعها",
+  "alertsSheetBody": "سننبّهك عند توفر هذا الدواء في صيدلية قريبة منك.",
+  "alertsRadiusLabel": "نطاق التنبيه",
+  "alertsRadiusKm": "{km} كم",
+  "@alertsRadiusKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsRadiusSummary": "خلال {radius}",
+  "@alertsRadiusSummary": {
+    "placeholders": {
+      "radius": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsMockLimitation": "في هذه المرحلة التجريبية، تعمل التنبيهات فقط مع تغييرات التوفر المُسجّلة على هذا الجهاز.",
+  "alertsFollow": "متابعة",
+  "alertsUpdate": "تحديث",
+  "alertsUnfollow": "إلغاء المتابعة",
+  "alertsEdit": "تعديل",
+  "alertsDelete": "حذف",
+  "alertsRemoved": "تمت إزالة {name} من تنبيهاتك.",
+  "@alertsRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsRecentTitle": "أحدث التنبيهات",
+  "alertsClearRecent": "مسح",
+  "alertsRecentEmpty": "لا توجد تنبيهات بعد. ستظهر هنا.",
+  "alertsAlert": "دواء {medicine} متوفر الآن في {pharmacy}.",
+  "@alertsAlert": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "pharmacy": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsNotificationTitle": "عاد للتوفر",
+  "alertsDevRecheck": "تحقّق الآن (تجريبي)",
+  "alertsEmptyTitle": "لا توجد أدوية متابَعة بعد",
+  "alertsEmptyBody": "تابع دواءً لتصلك تنبيهات عند توفره قريبًا.",
+  "alertsFindMedicine": "ابحث عن دواء",
+  "savedTitle": "المحفوظات",
+  "savedSegmentMedicines": "الأدوية",
+  "savedSegmentPharmacies": "الصيدليات",
+  "savedEmptyMedicines": "لا توجد أدوية محفوظة",
+  "savedEmptyPharmacies": "لا توجد صيدليات محفوظة",
+  "savedEmptyHint": "اضغط على القلب بجانب دواء أو صيدلية لحفظه هنا.",
+  "savedAdd": "حفظ",
+  "savedRemove": "إزالة من المحفوظات",
+  "profileSaved": "المحفوظات",
+  "profileBarcodeLinks": "روابط الباركود",
+  "barcodeScanHint": "وجّه الكاميرا نحو الباركود الموجود على العلبة.",
+  "barcodeTorchOn": "تشغيل الضوء",
+  "barcodeTorchOff": "إطفاء الضوء",
+  "barcodeClose": "إغلاق الماسح",
+  "barcodeFoundAnnounce": "تم العثور على الباركود",
+  "barcodeNotRecognisedAnnounce": "باركود غير معروف",
+  "barcodePermissionTitle": "استخدم الكاميرا للمسح",
+  "barcodePermissionBody": "تُستخدم الكاميرا لقراءة الباركود فقط. لا يتم حفظ أو إرسال أي شيء.",
+  "barcodePermissionDeniedHint": "الوصول إلى الكاميرا متوقف. فعّله من إعدادات هاتفك للمسح، أو اكتب الباركود بالأسفل.",
+  "barcodePermissionAllow": "السماح بالكاميرا",
+  "barcodePermissionEnable": "فتح الإعدادات",
+  "barcodeCameraErrorTitle": "الكاميرا غير متاحة",
+  "barcodeCameraErrorBody": "تعذّر تشغيل الكاميرا. اكتب الباركود بالأسفل بدلاً من ذلك.",
+  "barcodeManualLabel": "أدخل الباركود",
+  "barcodeManualPlaceholder": "من ٨ إلى ١٤ رقمًا",
+  "barcodeManualHint": "يمكنك دائمًا كتابة الرقم المطبوع أسفل الباركود.",
+  "barcodeManualSubmit": "بحث",
+  "barcodeManualInvalid": "أدخل من ٨ إلى ١٤ رقمًا.",
+  "barcodeUnknownTitle": "باركود غير معروف.",
+  "barcodeUnknownBody": "هذا الباركود غير مرتبط بأي دواء بعد. ابحث بالاسم، أو اربطه بدواء بنفسك.",
+  "barcodeSearchByName": "البحث بالاسم",
+  "barcodeLinkAction": "ربط هذا الباركود بدواء",
+  "barcodeLinkTitle": "ربط الباركود",
+  "barcodeLinkSearchHint": "ابحث عن الدواء المكتوب على العلبة",
+  "barcodeConfirmNotice": "تأكد من أنه يطابق العلبة. يُحفظ الربط على هذا الجهاز فقط.",
+  "barcodeLinkReplaces": "سيؤدي هذا إلى استبدال الربط الحالي بـ {medicine}.",
+  "barcodeSaveLink": "حفظ الربط",
+  "barcodeLinkChange": "اختيار دواء آخر",
+  "barcodeLinkSaved": "تم الربط بـ {medicine}.",
+  "barcodePackSize": "حجم العبوة",
+  "barcodePersonalNote": "هذه الروابط شخصية ومحفوظة على هذا الجهاز فقط، وليست موثّقة من صيدلية.",
+  "barcodeLinksTitle": "روابط الباركود",
+  "barcodeLinksEmpty": "لا توجد روابط باركود بعد",
+  "barcodeLinksEmptyHint": "امسح باركود ثم اربطه بدواء للعثور عليه أسرع في المرة القادمة.",
+  "barcodeLinkRemove": "إزالة الربط",
+  "barcodeLinkRemoved": "تمت إزالة الربط.",
+  "barcodeLinkedByYou": "مرتبط بواسطتك",
+  "portalMyPharmacy": "صيدليتي",
+  "portalNoPharmacyTitle": "لا توجد صيدلية مرتبطة",
+  "portalNoPharmacyBody": "تعذّر مطابقة حسابك مع صيدلية. سجّل الدخول مرة أخرى أو تواصل مع الدعم.",
+  "portalStockSearchHint": "ابحث عن دواء لتحديثه",
+  "portalOfflineBanner": "أنت غير متصل. تُحفظ التحديثات وتُرسَل عند عودة الاتصال.",
+  "portalPendingSync": "في انتظار المزامنة",
+  "portalConfirmCorrect": "تأكيد أنه ما زال صحيحًا",
+  "portalConfirmedStill": "تم تأكيد أنه ما زال صحيحًا.",
+  "portalUpdatedTo": "تم التحديث إلى {status}.",
+  "@portalUpdatedTo": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "portalSameStatus": "الحالة محدّدة بالفعل بهذه القيمة.",
+  "portalUpdateFailed": "تعذّر حفظ التحديث. حاول مرة أخرى.",
+  "portalOlderDropped": "لم يُرسَل تحديث أقدم لأن تحديثًا أحدث استبدله.",
+  "portalSynced": "تم إرسال التحديثات.",
+  "portalSimulateOffline": "محاكاة عدم الاتصال (تجريبي)",
+  "portalOpenReports": "بحاجة إلى تحقّق",
+  "portalOpenHours": "ساعات العمل",
+  "portalUpdatedRecently": "حُدِّثت مؤخرًا",
+  "portalNoRecentItems": "لا توجد عناصر حديثة بعد.",
+  "portalNoUpdatesYet": "لا توجد تحديثات اليوم بعد.",
+  "portalReportsTitle": "بحاجة إلى تحقّق",
+  "portalReportsEmptyTitle": "لا توجد بلاغات مفتوحة",
+  "portalReportsEmptyBody": "ستظهر بلاغات المرضى هنا.",
+  "portalReportsOnlyHere": "تظهر البلاغات لصيدليتك فقط. لا تُشارَك بيانات المرضى أبدًا.",
+  "portalConfirmStock": "تأكيد التوفر",
+  "portalFixStock": "تصحيح التوفر",
+  "portalChooseStatus": "اختر الحالة الصحيحة",
+  "portalReportResolved": "تمت معالجة البلاغ.",
+  "portalReportReason": "أُبلغ عنه بأنه: {reason}",
+  "@portalReportReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "portalReportNote": "ملاحظة: {note}",
+  "@portalReportNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "portalHoursTitle": "ساعات العمل",
+  "weekdayMon": "الاثنين",
+  "weekdayTue": "الثلاثاء",
+  "weekdayWed": "الأربعاء",
+  "weekdayThu": "الخميس",
+  "weekdayFri": "الجمعة",
+  "weekdaySat": "السبت",
+  "weekdaySun": "الأحد",
+  "hoursOpen": "مفتوح",
+  "hoursClosed": "مغلق",
+  "hoursOpenTime": "وقت الفتح",
+  "hoursCloseTime": "وقت الإغلاق",
+  "hoursAddPeriod": "إضافة فترة أخرى",
+  "hoursRemovePeriod": "حذف الفترة",
+  "hoursNightDuty": "المناوبة الليلية",
+  "hoursNightDutyHint": "أستقبل الحالات العاجلة بعد ساعات العمل.",
+  "hoursPermanentlyClosed": "مغلق نهائيًا",
+  "hoursSave": "حفظ الساعات",
+  "hoursSaved": "تم حفظ ساعات العمل.",
+  "hoursUnsavedTitle": "تجاهل التغييرات؟",
+  "hoursUnsavedBody": "لديك ساعات عمل غير محفوظة.",
+  "hoursKeepEditing": "متابعة التعديل",
+  "hoursDiscard": "تجاهل",
+  "hoursErrorEqual": "أحد الأيام له نفس وقت الفتح والإغلاق.",
+  "hoursErrorOverlap": "هناك فترتان متداخلتان في اليوم نفسه.",
+  "hoursErrorAllClosed": "كل الأيام مغلقة. فعّل \"مغلق نهائيًا\" للتأكيد.",
+  "medicineRelatedAlternativesTitle": "نفس المادة الفعالة، لكن بجرعة أو شكل مختلف. اسأل صيدليك."
+}

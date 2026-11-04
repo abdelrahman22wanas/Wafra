@@ -1,0 +1,27 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.drift.dart"
+    - lib/l10n/generated/**
+    - web/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    always_declare_return_types: true
+    avoid_print: true
+    prefer_single_quotes: true
+    require_trailing_commas: true
+    unawaited_futures: true
+
+# NOTE: custom_lint + riverpod_lint are intentionally omitted for now.
+# They are currently incompatible with flutter_riverpod 3.4.3 on this SDK
+# (analyzer / analyzer_plugin version clash). Revisit when upstream aligns.

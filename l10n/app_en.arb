@@ -1,0 +1,596 @@
+{
+  "@@locale": "en",
+  "appTitle": "Wafra",
+  "@appTitle": {
+    "description": "Application name"
+  },
+  "appTagline": "Find your medicine nearby",
+  "@appTagline": {
+    "description": "Short tagline shown on onboarding and splash"
+  },
+  "commonRetry": "Retry",
+  "commonCancel": "Cancel",
+  "commonConfirm": "Confirm",
+  "commonSave": "Save",
+  "commonClose": "Close",
+  "commonContinue": "Continue",
+  "commonSearch": "Search",
+  "commonClear": "Clear",
+  "commonApply": "Apply",
+  "commonDone": "Done",
+  "commonOffline": "You're offline. Showing saved data.",
+  "commonUndo": "Undo",
+  "commonSeeAll": "See all",
+  "commonOpenInMaps": "Open in Google Maps",
+  "commonCall": "Call",
+  "commonKm": "{distance} km",
+  "@commonKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "statusInStock": "In stock",
+  "statusLowStock": "Low stock",
+  "statusOutOfStock": "Out of stock",
+  "statusUnconfirmed": "Unconfirmed",
+  "timeJustNow": "Just now",
+  "timeMinutesAgo": "{count} min ago",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{count} h ago",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDaysAgo": "{count} d ago",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeUnconfirmedHint": "Reported more than 24h ago",
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navPharmacies": "Pharmacies",
+  "navUpdates": "Updates",
+  "navProfile": "Profile",
+  "authWelcomeTitle": "Welcome to Wafra",
+  "authWelcomeSubtitle": "Sign in to find and update medicine availability.",
+  "authPhoneLabel": "Mobile number",
+  "authPhoneHint": "01xxxxxxxxx",
+  "authSendOtp": "Send code",
+  "authOtpTitle": "Enter the code",
+  "authOtpSubtitle": "We sent a 6-digit code to {phone}.",
+  "@authOtpSubtitle": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "authOtpLabel": "Verification code",
+  "authVerify": "Verify",
+  "authResend": "Resend code",
+  "authChooseRole": "Choose your role",
+  "authRolePatient": "Patient",
+  "authRolePharmacist": "Pharmacist",
+  "authLogout": "Log out",
+  "authPhoneRequired": "Enter your mobile number",
+  "authInvalidPhone": "Enter a valid Egyptian mobile number",
+  "authInvalidOtp": "Enter the 6-digit code",
+  "authOtpSent": "Code sent. For development use 123456.",
+  "authVerificationPending": "Verification pending review",
+  "searchTitle": "Search medicines",
+  "searchHint": "Medicine name or active ingredient",
+  "searchRecent": "Recent searches",
+  "searchClearRecent": "Clear",
+  "searchNoRecent": "No recent searches yet",
+  "searchNoResults": "No medicines matched",
+  "searchNoResultsHint": "Try the active ingredient or check the spelling.",
+  "searchFilterInStock": "Available only",
+  "searchFilterOpenNow": "Open now",
+  "medicineDetailsTitle": "Medicine details",
+  "medicineActiveIngredient": "Active ingredient",
+  "medicineStrength": "Strength",
+  "medicineForm": "Form",
+  "medicinePrescriptionOnly": "Prescription only",
+  "medicineRxUnknown": "Ask your pharmacist",
+  "medicineDescription": "Description",
+  "medicineAvailableAt": "Available at",
+  "medicineStockCount": "Available at {count} pharmacies",
+  "@medicineStockCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medicineNoPharmacies": "No pharmacy has reported this medicine yet.",
+  "medicineAlternatives": "Alternatives",
+  "medicineAlternativesHint": "Equivalents share an active ingredient with this product; both must have a known strength and dosage form. A product with an unknown strength or form is never shown as an alternative. Always check with your doctor or pharmacist.",
+  "medicineAlternativesNone": "No equivalent with this active ingredient is available nearby.",
+  "medicineEquivalentsUnparsed": "Equivalents can't be shown because this product's strength or dosage form isn't known.",
+  "medicineAskToVerify": "Always confirm with your doctor or pharmacist before use.",
+  "formTablet": "Tablet",
+  "formCapsule": "Capsule",
+  "formSyrup": "Syrup",
+  "formInjection": "Injection",
+  "formCream": "Cream",
+  "formDrops": "Drops",
+  "formInhaler": "Inhaler",
+  "formOintment": "Ointment",
+  "formSuppository": "Suppository",
+  "formSachet": "Sachet",
+  "pharmaciesTitle": "Pharmacies",
+  "pharmaciesNearby": "Nearby pharmacies",
+  "pharmacyOpenNow": "Open now",
+  "pharmacyClosed": "Closed",
+  "pharmacyOpenUntil": "Open until {time}",
+  "@pharmacyOpenUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyOpensAt": "Opens at {time}",
+  "@pharmacyOpensAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyReliability": "Reliability {percent}%",
+  "@pharmacyReliability": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyNew": "New",
+  "pharmacyDirections": "Directions",
+  "pharmacyLastUpdated": "Last updated {relative}",
+  "@pharmacyLastUpdated": {
+    "placeholders": {
+      "relative": {
+        "type": "String"
+      }
+    }
+  },
+  "stockUpdateTitle": "Update stock",
+  "stockUpdatePrompt": "What is the current status?",
+  "stockUpdateInStock": "In stock",
+  "stockUpdateLowStock": "Few left",
+  "stockUpdateOutOfStock": "Out of stock",
+  "stockUpdateSubmitting": "Submitting…",
+  "stockUpdateSuccess": "Thanks! Your update is live.",
+  "updatesSelectPharmacy": "Select your pharmacy",
+  "updatesSelectMedicine": "Select a medicine",
+  "updatesNoCurrentReport": "No report yet for this medicine.",
+  "stockUpdateStaleNotice": "A newer update already exists; the older one was dropped.",
+  "twoTapInstruction": "Tap the same option again to confirm",
+  "profileTitle": "Profile",
+  "profileName": "Name",
+  "profileLanguage": "Language",
+  "profileTheme": "Appearance",
+  "profileSignedInAs": "Signed in as {phone}",
+  "@profileSignedInAs": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "themeModeSystem": "System",
+  "themeModeLight": "Light",
+  "themeModeDark": "Dark",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "profileNotifications": "Notifications",
+  "profileAbout": "About Wafra",
+  "profileContributions": "Contributions",
+  "profileMyReports": "My stock reports",
+  "profileGuest": "Guest",
+  "profileLogin": "Sign in",
+  "aboutTitle": "About",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutMockNotice": "Phase 1 uses clearly labelled mock data (city: Kafr Az-Zayyat).",
+  "medicalNoticeTitle": "Medical notice",
+  "medicalNoticeBody": "Wafra only helps you locate stock. It is not medical advice and never replaces a doctor or pharmacist.",
+  "errorNetwork": "No internet connection.",
+  "errorTimeout": "The request timed out. Please try again.",
+  "errorUnauthorized": "Please sign in again.",
+  "errorNotFound": "We could not find what you asked for.",
+  "errorServer": "Something went wrong on our side.",
+  "errorUnknown": "Something went wrong.",
+  "errorValidation": "Please check your input.",
+  "comingSoonTitle": "Coming soon",
+  "comingSoonBody": "This section is part of a later Phase 1 step.",
+  "onboardingTitle1": "Find medicines near you",
+  "onboardingBody1": "Search any medicine and see which pharmacies around Kafr Az-Zayyat have it.",
+  "onboardingTitle2": "Know it is in stock",
+  "onboardingBody2": "Pharmacists keep availability up to date, so you know before you go.",
+  "onboardingTitle3": "A safe alternative",
+  "onboardingBody3": "When something is out of stock, Wafra only suggests equivalents with the same active ingredient, strength and form.",
+  "onboardingSkip": "Skip",
+  "onboardingGetStarted": "Get started",
+  "authOtpDevHint": "Development build: use code 123456.",
+  "authPrivacyPrefix": "By continuing you agree to the",
+  "authPrivacyLink": "Privacy Policy",
+  "authWrongOtp": "That code is not correct. Try again.",
+  "authOtpResent": "A new code was sent.",
+  "authChangeNumber": "Change number",
+  "authResendIn": "Resend in {seconds}s",
+  "@authResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "authSignOut": "Log out",
+  "roleTitle": "How will you use Wafra?",
+  "roleSubtitle": "Choose the account type that fits you. Each account has one role.",
+  "rolePatientTitle": "I am looking for a medicine",
+  "rolePatientDescription": "Search what is available in pharmacies around you.",
+  "rolePharmacistTitle": "I work at a pharmacy",
+  "rolePharmacistDescription": "Keep your pharmacy's stock status up to date for patients.",
+  "verificationPendingTitle": "Verification pending",
+  "verificationPendingBody": "Thanks for registering your pharmacy. An administrator will verify your licence before your updates go live.",
+  "verificationStep1": "We received your pharmacy details.",
+  "verificationStep2": "An operator checks your licence, usually within one working day.",
+  "verificationStep3": "Once verified, you can publish stock updates.",
+  "verificationSimulateDev": "Simulate approval (dev)",
+  "profileDataAndPrivacy": "Data and privacy",
+  "profileDeleteAccount": "Delete account",
+  "profileDeleteAccountTitle": "Delete account?",
+  "profileDeleteAccountBody": "This clears your session and all local data on this device. Server-side deletion is not available in Phase 1.",
+  "commonDelete": "Delete",
+  "commonDirections": "Directions",
+  "freshnessConfirmed": "Confirmed {relative}",
+  "altSameIngredient": "Same ingredient",
+  "medicineInStockAtPharmacies": "In stock at {count} pharmacies",
+  "medicineFind": "Find",
+  "homeCommonMedicines": "Common medications",
+  "homeSafetyHint": "Stock status is reported by nearby pharmacies. Confirm availability with the pharmacy before you go.",
+  "searchByIngredient": "Search by active ingredient",
+  "searchSuggestions": "Suggestions",
+  "searchNoReport": "No report yet",
+  "searchBarcodeTooltip": "Scan a barcode",
+  "filterInStock": "In stock",
+  "filterNearest": "Nearest",
+  "filterOpenNow": "Open now",
+  "sectionNearestWithStock": "Nearest with stock",
+  "sectionUnconfirmedReports": "Unconfirmed reports",
+  "sectionUnconfirmedHint": "Older than 24 hours. Confirm before you go.",
+  "statusNeedsCheck": "Needs check",
+  "sectionNeedsCheckReports": "Reports needing a check",
+  "sectionNeedsCheckHint": "A patient flagged this. Confirm before you go.",
+  "medicineInStockAtPharmaciesNeedsCheck": "In stock at {count} pharmacies ({needsCheck} need a check)",
+  "@medicineInStockAtPharmaciesNeedsCheck": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "needsCheck": {
+        "type": "int"
+      }
+    }
+  },
+  "medicineNeedsCheckCount": "{count} need a check",
+  "@medicineNeedsCheckCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyInStockHere": "In stock here",
+  "pharmacyInStockHereEmpty": "No medicines are confirmed in stock here yet.",
+  "searchViewList": "List",
+  "searchViewMap": "Map",
+  "searchViewMapNote": "The interactive map opens in Google Maps.",
+  "medicineReferencePrice": "Reference price",
+  "medicineReferencePriceCaption": "Reference price only. Prices may have changed.",
+  "medicineNotAvailableNearby": "Not available nearby.",
+  "medicineOutSummaryInStock": "{count} equivalents are in stock.",
+  "medicineSetRestockAlert": "Set restock alert",
+  "medicineAlertMeWhenBack": "Alert me when back",
+  "restockAlertSet": "We will alert you when this medicine is back in stock.",
+  "restockAlertCleared": "Restock alert cancelled.",
+  "medicineEquivalentsTitle": "Equivalents",
+  "medicineDataAndSources": "Data and sources",
+  "aboutDataTitle": "What you see",
+  "aboutDataDescription": "Pharmacist-confirmed reports are listed first. Reports older than 24 hours are marked Unconfirmed.",
+  "aboutDatasetCredit": "Drug data: Egyptian drug database (CC0).",
+  "aboutDatasetUpdated": "Dataset updated: {date}",
+  "@aboutDatasetUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutDatasetSource": "View the dataset source",
+  "aboutDatasetDisclaimer": "Reference prices shown for information only and may have changed. Confirm with your pharmacist and the EDA.",
+  "pharmacyDetailsTitle": "Pharmacy details",
+  "pharmacyReportWrongStock": "Report wrong stock",
+  "pharmacyFindMedicineHere": "Find a medicine here",
+  "pharmacyFindMedicineHint": "Search a medicine name",
+  "pharmacyFindMedicinePrompt": "Search for a medicine to see its reported stock here, or to correct it.",
+  "pharmacyNoMedicinesFound": "No medicines matched",
+  "reportSheetTitle": "Report wrong stock",
+  "reportSheetSubtitle": "Tell us the real stock of {medicine} at {pharmacy}.",
+  "@reportSheetSubtitle": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "pharmacy": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSheetStatusPrompt": "Current status",
+  "reportSheetNoteLabel": "Note (optional)",
+  "reportSheetNoteHint": "For example: asked the pharmacist today.",
+  "reportSheetSubmit": "Submit report",
+  "reportSheetSubmitted": "Thanks! Your report helps update the stock.",
+  "reportSheetPatientNotice": "Your report is shown as a patient report and reviewed by pharmacies.",
+  "reportSheetReasonPrompt": "What did you find?",
+  "reportReasonNotThere": "Not there",
+  "reportReasonWrongItem": "Wrong item",
+  "reportReasonClosed": "Closed",
+  "reportSheetPrivacyHint": "Do not include personal information.",
+  "reportSheetThanksTitle": "Thanks for the heads-up",
+  "reportSheetThanksBody": "We will ask the pharmacy to confirm the stock.",
+  "reportSheetLimitReached": "You already reported this today. Try again tomorrow.",
+  "navAlerts": "Alerts",
+  "alertsPermissionTitle": "Stay in the loop",
+  "alertsPermissionBody": "We only notify you about medicines you follow.",
+  "alertsPermissionAllow": "Allow notifications",
+  "alertsPermissionNotNow": "Not now",
+  "alertsPermissionDeniedHint": "Notifications are off. You will still see new alerts here in this tab.",
+  "alertsPermissionEnable": "Enable notifications",
+  "alertsFollowingTitle": "Medicines you follow",
+  "alertsSheetBody": "We will alert you when this medicine is available at a pharmacy near you.",
+  "alertsRadiusLabel": "Alert radius",
+  "alertsRadiusKm": "{km} km",
+  "@alertsRadiusKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsRadiusSummary": "Within {radius}",
+  "@alertsRadiusSummary": {
+    "placeholders": {
+      "radius": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsMockLimitation": "In this pilot, alerts only work for stock changes recorded on this device.",
+  "alertsFollow": "Follow",
+  "alertsUpdate": "Update",
+  "alertsUnfollow": "Unfollow",
+  "alertsEdit": "Edit",
+  "alertsDelete": "Delete",
+  "alertsRemoved": "Removed {name} from your alerts.",
+  "@alertsRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsRecentTitle": "Recent alerts",
+  "alertsClearRecent": "Clear",
+  "alertsRecentEmpty": "No alerts yet. They will appear here.",
+  "alertsAlert": "{medicine} is now available at {pharmacy}.",
+  "@alertsAlert": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "pharmacy": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsNotificationTitle": "Back in stock",
+  "alertsDevRecheck": "Check now (dev)",
+  "alertsEmptyTitle": "No medicines followed yet",
+  "alertsEmptyBody": "Follow a medicine to be alerted when it is back in stock nearby.",
+  "alertsFindMedicine": "Find a medicine",
+  "savedTitle": "Saved",
+  "savedSegmentMedicines": "Medicines",
+  "savedSegmentPharmacies": "Pharmacies",
+  "savedEmptyMedicines": "No saved medicines",
+  "savedEmptyPharmacies": "No saved pharmacies",
+  "savedEmptyHint": "Tap the heart on a medicine or pharmacy to save it here.",
+  "savedAdd": "Save",
+  "savedRemove": "Remove from saved",
+  "profileSaved": "Saved",
+  "profileBarcodeLinks": "My barcode links",
+  "barcodeScanHint": "Point the camera at the barcode on the box.",
+  "barcodeTorchOn": "Turn on the light",
+  "barcodeTorchOff": "Turn off the light",
+  "barcodeClose": "Close the scanner",
+  "barcodeFoundAnnounce": "Barcode found",
+  "barcodeNotRecognisedAnnounce": "Barcode not recognised",
+  "barcodePermissionTitle": "Use the camera to scan",
+  "barcodePermissionBody": "The camera is used only to read barcodes. Nothing is saved or uploaded.",
+  "barcodePermissionDeniedHint": "Camera access is off. Turn it on in your phone settings to scan, or type the barcode below.",
+  "barcodePermissionAllow": "Allow camera",
+  "barcodePermissionEnable": "Open settings",
+  "barcodeCameraErrorTitle": "Camera isn't available",
+  "barcodeCameraErrorBody": "We couldn't start the camera. Type the barcode below instead.",
+  "barcodeManualLabel": "Enter the barcode",
+  "barcodeManualPlaceholder": "8 to 14 digits",
+  "barcodeManualHint": "You can always type the number printed under the barcode.",
+  "barcodeManualSubmit": "Search",
+  "barcodeManualInvalid": "Enter 8 to 14 digits.",
+  "barcodeUnknownTitle": "Barcode not recognised.",
+  "barcodeUnknownBody": "This barcode isn't linked to a medicine yet. Search by name, or link it to a medicine yourself.",
+  "barcodeSearchByName": "Search by name",
+  "barcodeLinkAction": "Link this barcode to a medicine",
+  "barcodeLinkTitle": "Link this barcode",
+  "barcodeLinkSearchHint": "Search for the medicine printed on the box",
+  "barcodeConfirmNotice": "Make sure this matches the box. Your link is saved on this device only.",
+  "barcodeLinkReplaces": "This will replace the current link to {medicine}.",
+  "barcodeSaveLink": "Save link",
+  "barcodeLinkChange": "Choose another medicine",
+  "barcodeLinkSaved": "Linked to {medicine}.",
+  "barcodePackSize": "Pack size",
+  "barcodePersonalNote": "These links are personal and saved only on this device. They are not verified by a pharmacy.",
+  "barcodeLinksTitle": "Barcode links",
+  "barcodeLinksEmpty": "No barcode links yet",
+  "barcodeLinksEmptyHint": "Scan a barcode, then link it to a medicine to find it faster next time.",
+  "barcodeLinkRemove": "Remove link",
+  "barcodeLinkRemoved": "Link removed.",
+  "barcodeLinkedByYou": "Linked by you",
+  "@barcodeLinkReplaces": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "@barcodeLinkSaved": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "portalMyPharmacy": "My pharmacy",
+  "portalNoPharmacyTitle": "No pharmacy linked",
+  "portalNoPharmacyBody": "We couldn't match your account to a pharmacy. Sign in again or contact support.",
+  "portalStockSearchHint": "Search a medicine to update",
+  "portalOfflineBanner": "You're offline. Updates are saved and sent when you're back online.",
+  "portalPendingSync": "Waiting to sync",
+  "portalConfirmCorrect": "Confirm still correct",
+  "portalConfirmedStill": "Marked as still correct.",
+  "portalUpdatedTo": "Updated to {status}.",
+  "@portalUpdatedTo": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "portalSameStatus": "Already set to that status.",
+  "portalUpdateFailed": "Couldn't save the update. Please try again.",
+  "portalOlderDropped": "An older update wasn't sent because a newer one replaced it.",
+  "portalSynced": "Updates sent.",
+  "portalSimulateOffline": "Simulate offline (dev)",
+  "portalOpenReports": "Needs check",
+  "portalOpenHours": "Opening hours",
+  "portalUpdatedRecently": "Updated recently",
+  "portalNoRecentItems": "No recent items yet.",
+  "portalNoUpdatesYet": "No updates yet today.",
+  "portalReportsTitle": "Needs check",
+  "portalReportsEmptyTitle": "No open reports",
+  "portalReportsEmptyBody": "Reports from patients will appear here.",
+  "portalReportsOnlyHere": "Reports are shown only to your pharmacy. Patient details are never shared.",
+  "portalConfirmStock": "Confirm stock",
+  "portalFixStock": "Fix stock",
+  "portalChooseStatus": "Choose the correct status",
+  "portalReportResolved": "Report resolved.",
+  "portalReportReason": "Reported as: {reason}",
+  "@portalReportReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "portalReportNote": "Note: {note}",
+  "@portalReportNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "portalHoursTitle": "Opening hours",
+  "weekdayMon": "Monday",
+  "weekdayTue": "Tuesday",
+  "weekdayWed": "Wednesday",
+  "weekdayThu": "Thursday",
+  "weekdayFri": "Friday",
+  "weekdaySat": "Saturday",
+  "weekdaySun": "Sunday",
+  "hoursOpen": "Open",
+  "hoursClosed": "Closed",
+  "hoursOpenTime": "Opening time",
+  "hoursCloseTime": "Closing time",
+  "hoursAddPeriod": "Add another period",
+  "hoursRemovePeriod": "Remove period",
+  "hoursNightDuty": "Night duty",
+  "hoursNightDutyHint": "I answer the door for urgent medicine after hours.",
+  "hoursPermanentlyClosed": "Permanently closed",
+  "hoursSave": "Save hours",
+  "hoursSaved": "Opening hours saved.",
+  "hoursUnsavedTitle": "Discard changes?",
+  "hoursUnsavedBody": "You have unsaved opening hours.",
+  "hoursKeepEditing": "Keep editing",
+  "hoursDiscard": "Discard",
+  "hoursErrorEqual": "A day has the same opening and closing time.",
+  "hoursErrorOverlap": "Two periods on the same day overlap.",
+  "hoursErrorAllClosed": "All days are closed. Tick \"Permanently closed\" to confirm.",
+  "commonVerified": "Verified",
+  "commonVerifiedTooltip": "Verified pharmacy",
+  "ratingStarsLabel": "Rating {rating} out of {max}",
+  "@ratingStarsLabel": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingReviews": "{count} reviews",
+  "@ratingReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "galleryTitle": "Design system",
+  "galleryControlsTheme": "Theme",
+  "galleryControlsDirection": "Direction",
+  "galleryControlsScale": "Text scale",
+  "galleryLight": "Light",
+  "galleryDark": "Dark",
+  "galleryLtr": "LTR",
+  "galleryRtl": "RTL",
+  "skeletonLoading": "Loading…",
+  "medicineRelatedAlternativesTitle": "Same ingredient, different strength or form. Ask your pharmacist."
+}

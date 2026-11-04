@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "buildDate": "2026-11-03T10:51:50.103660Z",
+  "dataset": {
+    "name": "Egyptian drug database",
+    "source": "https://github.com/karem505/egyptian-drug-database",
+    "csv": "https://raw.githubusercontent.com/karem505/egyptian-drug-database/main/data/egyptian-drugs.csv",
+    "license": "CC0-1.0",
+    "updated": "June 2026"
+  },
+  "counts": {
+    "sourceRows": 25070,
+    "duplicateRows": 4,
+    "keptRows": 25066,
+    "rowsWithoutScientific": 2308,
+    "pricePresent": 25070,
+    "priceNull": 0,
+    "strengthUnparsed": 14548,
+    "formUnparsedEvenAfterRoute": 2622,
+    "formViaRoute": 3355
+  },
+  "search": {
+    "strategy": "fts5",
+    "fallback": "indexed normalised columns (brand_norm, name_norm, display_norm, scientific_norm, name_ar_norm, search_index)",
+    "note": "FTS5 used when the bundled sqlite exposes ENABLE_FTS5 (verified for the sqlite3 package precompiled build); the app re-checks at runtime."
+  }
+}

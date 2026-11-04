@@ -1,0 +1,3 @@
+tags:
+  golden:
+    description: Asserts against the bundled, pre-built catalog database.

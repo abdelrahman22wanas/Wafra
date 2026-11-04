@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "note": "Hand-curated, pharmacist-review-pending. The dataset has no OTC flag, so anything not listed stays RxStatus.unknown and is never shown as OTC. Matching is a normalised brand prefix, so PANADOL covers PANADOL EXTRA.",
+  "otc": [
+    "PANADOL",
+    "ADOL",
+    "SEDOMOL",
+    "BRUFEN",
+    "CATAFLAM",
+    "CONGESTAL",
+    "RENNIE",
+    "BUSCOPAN",
+    "BETADINE",
+    "NOVALGIN"
+  ],
+  "prescription_only": [
+    "AUGMENTIN",
+    "ZITHROMAX",
+    "ZYVOX",
+    "EUTHYROX",
+    "CONCOR",
+    "TRITACE",
+    "GLUCOPHAGE",
+    "LIPITOR",
+    "NEXIUM",
+    "CIPROXIN",
+    "FLAGYL",
+    "LANTUS",
+    "PLAVIX"
+  ]
+}
