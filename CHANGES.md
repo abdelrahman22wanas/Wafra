@@ -1,5 +1,42 @@
 # Changes in this revision (v0.1.4+5)
 
+## Docs reconciliation (2026-11-04)
+- **`CHANGES.md`**: the file already carries the full Stage 2 history (it is not
+  the old "v0.1.1+2, edited without a Flutter SDK" text), so nothing was
+  recreated.
+- **`docs/ux/feature-2.md`**: the equivalents bullet now documents the real
+  rule (`MedicineMatching.exactAlternatives`: identical active-ingredient set +
+  overlapping form + overlapping normalised strength; combination products need
+  strength components equal to the ingredient count; unparsed products never
+  appear and never get alternatives; the separate "Same ingredient, different
+  strength or form. Ask your pharmacist." list is never counted). The barcode
+  button is described as opening the scanner (`/scan`, Feature 5), the home rail
+  as resolving `assets/mock/top_medicines.json`, and `MedicineTile` as showing
+  the **strength · form · pack** summary line.
+- **`docs/DATA_QUALITY.md`**: every share now uses **25,066 kept rows** as the
+  denominator except the source-row line; "Rows with a price" corrected from
+  25,070 to **25,066**; `kCatalogDataVersion` = **3** recorded in the source
+  table and the rebuild notes; the limitation now points at
+  `MedicineMatching.exactAlternatives`.
+- **`docs/PROGRESS_REPORT.md`**: refreshed to **373 tests**, 82 goldens,
+  `kCatalogDataVersion` 3, the dose-parsing fix (thousands IU/MCG, decimal G/MG,
+  unparseable doses kept as text), and the release APK sizes.
+- **`docs/ux/feature-6.md`**: file names reconciled with the code —
+  `application/pharmacy_tools.dart` (`PharmacyTools`, the single writer) and
+  `presentation/pharmacy_hours_page.dart`; no `PortalActions` or
+  `hours_editor_page.dart`.
+- **`FIXUP_PROMPT.md`**: moved to `docs/archive/FIXUP_PROMPT.md` with the note
+  "Historical. All steps are done except applicationId, launcher icon and Cairo
+  fonts."; `README.md` and the progress report now link to the archive path.
+- **Final pass (same day)**: the row-count table was re-checked against
+  `assets/db/drugs_manifest.json` and `tool/data/raw/db_build_stats.json` and is
+  unchanged (2,308 / 14,548 / 2,622 / 3,355 against 25,066 kept);
+  `docs/ux/feature-6.md` now says the portal search is English **and** Arabic;
+  `docs/ux/feature-4.md` records that medicine names in alert rows and
+  notifications use `isolateLtr()`; the manual flow adds `"panadol"` and
+  `"augmentin 1g"`.
+- No code, ranking, safety or privacy behaviour changed.
+
 ## Stage 2 (Phase B) follow-up — dose safety, casing, variants, goldens (373/373 green)
 - **Dose safety (thousands + conversions)**: 43 `x.yyy` IU/UI/MCG tokens
   audited; **0 are stored as the small decimal** after the fix. European

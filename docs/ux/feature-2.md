@@ -10,12 +10,15 @@ Status: **implemented** against the bundled SQLite catalog (25,066 rows), with t
 - Brand header: `wafra_mark` + "Wafra" + tagline.
 - Search entry (read-only field) that opens the Search tab.
 - "Recent searches" chips (cleared via header action) and "Common medications" chips
-  (first 8 of the catalog). Short safety note pinned at the bottom.
+  (up to 8 entries resolved from `assets/mock/top_medicines.json` against the
+  bundled catalog, so the home rail never loads the full 25k-row catalog). Short
+  safety note pinned at the bottom.
 
 ### Search `/search`
-- Prominent search field + barcode button (scanner is Feature 5; shows "coming soon").
+- Prominent search field + barcode button that opens the scanner (`/scan`,
+  Feature 5).
 - **Live suggestions** while typing (250 ms debounce): medicine name with the matched
-  part highlighted in brand colour + active-ingredient line + "500 mg · tablet · 20"
+  part highlighted in brand colour + active-ingredient line + "500 mg · Tablet · 20"
   summary + availability check when a fresh report exists.
 - **Bidi-safe names**: suggestions, recent chips and common chips render the English
   drug name LTR (`DrugName`) while the surrounding UI keeps the app direction.
@@ -46,17 +49,16 @@ Status: **implemented** against the bundled SQLite catalog (25,066 rows), with t
   `FreshnessLabel` + Call + Directions.
 - **Unconfirmed reports**: stale (≥ 24 h) available pharmacies shown below, visually
   quieter (`muted` cards) but never hidden.
-- **Equivalents**: every alternative must share an active ingredient with the
-  selected medicine; both the medicine and the alternative must have a
-  **parsed strength and dosage form**. The code uses
-  `MedicineMatching.isEquivalentCandidate` (ingredient overlap, comparable
-  state) as the single source of truth; products with an unparsed strength or
-  form yield no equivalents and are never offered as alternatives. This is
-  surfaced to the user (hint + a small "equivalents can't be shown" message
-  when unparsed) and capped at 4 in-stock candidates. Always under the
-  `MedicalNoticeBanner`. Related products ("Same ingredient, different strength
-  or form. Ask your pharmacist.") are a **separate list** and are never counted
-  in "N equivalents are in stock".
+- **Equivalents (exact only)**: `MedicineMatching.exactAlternatives` is the
+  single source of truth. A candidate must have an **identical active-ingredient
+  set**, an **overlapping dosage form** and an **overlapping normalised
+  strength**. For combination products the parsed strength-component count must
+  equal the ingredient count. Products with an unparsed strength or form are
+  never comparable: they never appear as alternatives and never receive
+  alternatives (the page shows the "equivalents can't be shown" hint). Capped at
+  4 in-stock candidates, always under the `MedicalNoticeBanner`. The separate
+  **"Same ingredient, different strength or form. Ask your pharmacist."** list
+  (`relatedAlternatives`) is never counted in "N equivalents are in stock".
 - **Data quality**: products with no scientific name show **no ingredient line**
   (nothing is invented); products with an unparsed strength/form show the cleaned
   English raw name including dose and pack text.
@@ -69,7 +71,9 @@ Status: **implemented** against the bundled SQLite catalog (25,066 rows), with t
 ## Shared widgets added
 `FreshnessLabel` ("Confirmed 12 min ago" / "Unconfirmed" after 24 h, icon + word),
 `AlternativeCard`, `AppFilterChip` + `FilterChipsRow`, `SearchPharmacyCard`
-(name/distance/hours/badge/freshness/Call/Directions, `muted` variant).
+(name/distance/hours/badge/freshness/Call/Directions, `muted` variant), and
+`MedicineTile`, which renders the **strength · form · pack** summary line
+(`500 mg · Tablet · 24`) so two packs of the same brand stay distinguishable.
 All in `core/widgets`, mirrored for RTL, token colours only.
 
 ## Rules respected

@@ -1,3 +1,5 @@
+> **Historical.** All steps are done except applicationId, launcher icon and Cairo fonts.
+
 # Wafra: continue-from-here prompt
 
 Paste this into your coding tool (Claude Code, Cursor, etc.) with the project open.

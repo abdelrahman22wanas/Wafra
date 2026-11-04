@@ -15,6 +15,7 @@ directory on first launch and opened with the `sqlite3` native build.
 | Dataset updated (per source) | June 2026 |
 | Build date | 2026-11-03 |
 | Schema version | 2 |
+| `kCatalogDataVersion` | 3 |
 | Columns | `commercial_name_en`, `commercial_name_ar`, `scientific_name`, `manufacturer`, `drug_class`, `route`, `price_egp` |
 
 The dataset has **no barcode** and **no OTC/prescription flag**.
@@ -30,10 +31,17 @@ dart run tool/build_drug_db.dart ^
 ```
 
 Bump `kCatalogDataVersion` in `lib/shared/data/db/catalog_database.dart` and the
-`schemaVersion` in the manifest whenever the asset is regenerated. The builder
-sets SQLite `user_version = 2` and writes `assets/db/drugs_manifest.json`.
+`schemaVersion` in the manifest whenever the asset is regenerated. It is
+currently **3** (bumped after the dose/casing rebuild); the schema itself is
+still 2. The builder sets SQLite `user_version = 2` and writes
+`assets/db/drugs_manifest.json`.
 
 ## Row counts (build 2026-11-03)
+
+Every share below uses the **25,066 kept rows** as the denominator; only the
+source-row line is measured against the 25,070 input rows. Counts are read from
+`assets/db/drugs_manifest.json` and `tool/data/raw/db_build_stats.json` for the
+2026-11-03 rebuild.
 
 | Metric | Count | Share |
 | --- | ---: | ---: |
@@ -41,7 +49,7 @@ sets SQLite `user_version = 2` and writes `assets/db/drugs_manifest.json`.
 | Duplicate rows dropped | 4 | — |
 | **Kept rows** | **25,066** | |
 | Rows without a scientific name | 2,308 | 9.2% |
-| Rows with a price | 25,070 | 100.0% |
+| Rows with a price | 25,066 | 100.0% |
 | Rows with a null price | 0 | 0.0% |
 | Rows with an unparsed strength | 14,548 | 58.0% |
 | Rows with an unparsed form (after route fallback) | 2,622 | 10.5% |
@@ -123,7 +131,7 @@ amend the data at runtime:
   form after the route fallback. Because the equivalents rule requires a
   known strength *and* a known form (shared by the same product and the
   candidate), those products are never offered as alternatives and never
-  receive equivalents (see `MedicineMatching.isEquivalentCandidate` in
+  receive equivalents (see `MedicineMatching.exactAlternatives` in
   `lib/shared/domain/medicine_matching.dart`). They instead show their cleaned
   English raw name. The display count is measured at build time (14,548
   unparsed-strength rows out of 25,066 kept).

@@ -18,8 +18,8 @@ tier order, or another pharmacy's data.
   away from every pharmacy tool route.
 - A pharmacy account is bound to **one** pharmacy (`myPharmacyProvider`,
   deterministic from the account phone in Phase 1 — labelled mock). All writes
-  go through `PortalActions`, which only ever uses that bound id, so a pharmacy
-  can update only its own stock and hours.
+  go through `PharmacyTools` (`application/pharmacy_tools.dart`), which only
+  ever uses that bound id, so a pharmacy can update only its own stock and hours.
 - Every stock write is a `PharmacyStockUpdate` with
   `source = StockUpdateSource.pharmacist`, a client `reportedAt`, and the bound
   `pharmacyId`. A write clears any "Needs check" dispute for the pair (already
@@ -27,8 +27,8 @@ tier order, or another pharmacy's data.
 
 ## B. Stock quick update (`/updates`, the "Stock" tab)
 
-- Search the real catalog with the existing Arabic-normalised search, plus a
-  recent-items list (`pharmacy_recent_items_v1`, per device).
+- Search the real catalog in **English and Arabic** (the existing normalised
+  search), plus a recent-items list (`pharmacy_recent_items_v1`, per device).
 - The selected item shows a card: name, strength, form, pack size.
 - `TwoTapStockToggle` in **instant** mode (`instantConfirm: true`): a single tap
   writes the new status immediately (optimistic) and shows a snackbar
@@ -91,8 +91,9 @@ counter). Text ≥ 12 sp, 200 % text scale safe. `EdgeInsetsDirectional`,
 - `CatalogRepository` gains `disputesFor`, `pharmacyHours`, `hoursFor`,
   `setPharmacyHours`.
 - `lib/features/pharmacy_portal/` — `data/sync_repository.dart` (mock queue),
-  `application/portal_providers.dart`, `application/portal_actions.dart`,
-  `presentation/{updates_page,pharmacy_reports_page,hours_editor_page}.dart`.
+  `application/portal_providers.dart`, `application/pharmacy_tools.dart`
+  (`PharmacyTools`, the single stock writer),
+  `presentation/{updates_page,pharmacy_reports_page,pharmacy_hours_page}.dart`.
 - `lib/core/widgets/two_tap_stock_toggle.dart` — `instantConfirm`.
 - `lib/core/widgets/sync_pending_badge.dart` — the "waiting to sync" badge.
 

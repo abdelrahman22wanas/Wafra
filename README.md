@@ -47,5 +47,6 @@ Tokens live in `lib/core/theme` (`app_colors.dart`, `app_typography.dart`,
 `Theme.of(context).colorScheme` or `context.semanticColors`, never hard-code
 them. Status is always icon + word, never colour alone.
 
-See `docs/FIXUP_PROMPT.md` for the remaining work and `CHANGES.md` for what
-changed in this revision.
+See `docs/archive/FIXUP_PROMPT.md` (historical; all steps are done except the
+applicationId, launcher icon and Cairo fonts) and `CHANGES.md` for what changed
+in this revision.

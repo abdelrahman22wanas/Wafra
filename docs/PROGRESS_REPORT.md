@@ -1,11 +1,11 @@
 # Wafra (وفرة) — progress report
 
-Date: 2026-11-02 · Flutter 3.47.6 / Dart 3.13.5 · Windows
+Date: 2026-11-04 · Flutter 3.47.6 / Dart 3.13.5 · Windows
 
 ## Situation in one line
-The app compiles, analyzes clean, passes all 361 tests, and covers **Features 1–7**
+The app compiles, analyzes clean, passes all 373 tests, and covers **Features 1–7**
 plus **Stage 1 (exact-only equivalents)** and **Stage 2 (Phase B: bidi names,
-English search, catalog schema v2)**.
+English search, catalog schema v2, dose-safe parsing)**.
 ## What the app is
 Wafra helps people in Egypt find out-of-stock medicine (pilot: Kafr Az-Zayyat).
 Arabic default, RTL-first, English parity. Phase 1 ships real medicine data
@@ -45,8 +45,9 @@ Firebase, one flavour, `--dart-define` env, maps are list-only
 
 ### Feature 2 — search & availability
 - Home: brand header + logo, search entry, recents, common-medicine chips, safety note.
-- Search: live suggestions (highlighted match + "500 mg · tablet · 20"), filters
-  (In stock / Open now), barcode placeholder, ingredient-only fallback.
+- Search: live suggestions (highlighted match + "500 mg · Tablet · 20"), filters
+  (In stock / Open now), barcode button opening the scanner (Feature 5),
+  ingredient-only fallback.
 - Medicine page: facts + reference price, in-stock pill vs out-of-stock card,
   "Ask your pharmacist" chip, "Set restock alert", nearest list + List/Map toggle,
   muted *Unconfirmed* section, equivalents under the medical notice, Data & sources link.
@@ -108,7 +109,8 @@ Firebase, one flavour, `--dart-define` env, maps are list-only
 - Token audit, new components (`OfflineBanner`, skeletons, `TrustBadge`,
   `RatingStars`, `LanguageSwitcher`, `SuccessCheck`, `PressScale`,
   `StaggeredEntrance`), shared-axis transitions, dev gallery, 76 component
-  goldens and accessibility/reduced-motion/2.0× text-scale tests.
+  goldens plus 6 bidi goldens (82 total) and accessibility/reduced-motion/2.0×
+  text-scale tests.
 
 ### Stage 1 — exact-only equivalents
 - Equivalents require an identical active-ingredient set, an overlapping form
@@ -128,12 +130,19 @@ Firebase, one flavour, `--dart-define` env, maps are list-only
   `F.C.` = `FC`; mixed `بانادول 500` works. Rank: exact brand → brand prefix →
   brand / name / display contains → ingredient → Arabic alias → token-only.
 - **Schema v2 / rebuild**: 25,070 source rows → **25,066 kept**; `user_version` and
-  manifest `schemaVersion` = 2; `kCatalogDataVersion` = 2. Rows without a
-  scientific name show no ingredient line; unparsed strength/form products show
-  the cleaned English raw name. Recent searches migrated from `recent_searches_v1`
-  to `recent_searches_v2` with English display names.
+  manifest `schemaVersion` = 2; `kCatalogDataVersion` = 3 (bumped after the
+  dose/casing rebuild). Rows without a scientific name show no ingredient line;
+  unparsed strength/form products show the cleaned English raw name. Recent
+  searches migrated from `recent_searches_v1` to `recent_searches_v2` with English
+  display names.
+- **Dose-safe parsing**: European thousands separators are read as thousands only
+  for IU/UI/MCG counts — `50.000 I.U.` → `50000 iu`, `10.000 MCG` → `10000 mcg` —
+  while real decimals stay decimal (`1.102G` → `1102 mg`, `3.125MG`). Unit
+  conversions (`1.2G` → `1200 mg`, `1 GM` → `1000 mg`) and the display-name units
+  (`MIU`, `KG`, hyphenated brands) are covered by tests. 43 thousands-count tokens
+  audited with 0 wrong; unparseable doses stay as text, never a guessed number.
 
-### Tests (361 passing)
+### Tests (373 passing)
 - Auth providers, validators/phone, search (filters + ingredient-only), equivalents,
   catalog repository, ranking, medicine matching, Rx safety, widget tests for the new
   Feature 2 components, smoke tests (signed-in patient boots shell / first launch).
@@ -151,12 +160,21 @@ Firebase, one flavour, `--dart-define` env, maps are list-only
   v1→v2 migration, English search normalisation (`1g` / `1 gm` / `F.C.` / `FC` /
   mixed Arabic + digits), data-quality DB assertions, `cleanDisplayName`, and the
   build tool's schema-v2 fixture checks.
+- Stage 2 follow-up: thousands-separator IU/MCG parsing, decimal G/MG preservation,
+  `1.2G` → `1200 mg`, leading-number hyphen brands, `MIU`/`KG` and hyphen casing,
+  and same-brand `MedicineTile` pairs (Augmentin 625 mg vs 1 g; Nebcin 20 mg/2 ml
+  vs 80 mg/2 ml). 82 goldens pass without regeneration.
 
 ## Verification (latest)
 - `flutter analyze` → No issues found
-- `flutter test` → 361/361 passed
+- `flutter test` → 373/373 passed
+- `flutter test test/golden` → 82/82 passed (no `--update-goldens`)
 - `flutter build apk --debug` → built; APK contains `lib/{arm64-v8a,armeabi-v7a,x86_64}/libsqlite3.so`
   and the `drugs_v1.db` + curation JSON assets, confirming `package:sqlite3` native assets bundle.
+- Release APKs (`flutter build apk --release --split-per-abi
+  --dart-define=ALLOW_MOCKS_IN_RELEASE=true`): armeabi-v7a **34,335,417 B**
+  (32.7 MB), arm64-v8a **38,465,605 B** (36.7 MB), x86_64 **40,923,201 B**
+  (39.0 MB). Bundled catalog: 30,945,280 B; `kCatalogDataVersion` 3.
 
 ## How to run / check
 ```
@@ -166,8 +184,9 @@ flutter analyze
 flutter test
 flutter run        # emulator: Medium_Phone AVD (emulator-5554)
 ```
-Manual flow to try: sign in → OTP `123456` → role → search "بانادول" (highlighted
-suggestion) → medicine page (fresh stock + muted stale section) → toggle restock alert →
+Manual flow to try: sign in → OTP `123456` → role → search "بانادول" / "panadol" /
+"augmentin 1g" (highlighted suggestion) → medicine page (fresh stock + muted
+stale section) → toggle restock alert →
 "Search by active ingredient" fallback → Pharmacies tab → open a pharmacy →
 see "In stock here" → search a medicine → "Report wrong stock" → choose a reason
 (record marked "Needs check").
@@ -182,7 +201,7 @@ see "In stock here" → search a medicine → "Report wrong stock" → choose a 
 - Every data screen has loading / empty / error / offline / stale states.
 - Clean architecture per feature (data / domain / presentation), mock repos, Riverpod.
 
-## Blocked / ask-first items (from FIXUP_PROMPT.md)
+## Blocked / ask-first items (from `docs/archive/FIXUP_PROMPT.md`, historical)
 - Android applicationId / namespace (ask user for id — cannot change after publishing).
 - Launcher icon, Cairo font files.
 - `package:sqlite3` native assets bundle in a release APK — confirmed (release APK

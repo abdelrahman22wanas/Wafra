@@ -1,6 +1,6 @@
 # Wafra — project state
 
-Last updated: 2026-11-03 · Flutter 3.47.6 / Dart 3.13.5 · Windows
+Last updated: 2026-11-04 · Flutter 3.47.6 / Dart 3.13.5 · Windows
 
 ## What this is
 Wafra (وفرة) helps people in Egypt find medicine that is actually in stock
@@ -137,6 +137,30 @@ privacy behaviour unchanged and adds:
   armeabi-v7a **34,335,417 B** · arm64-v8a **38,465,605 B** · x86_64
   **40,923,201 B**; `assets/db/drugs_v1.db` 30,945,280 B. Version `0.1.4+5`,
   `applicationId`/`namespace` `com.example.wafra`.
+
+### Docs reconciliation (2026-11-04)
+- `CHANGES.md` already carried the full Stage 2 history (not the old
+  "v0.1.1+2, edited without a Flutter SDK" text); nothing was recreated.
+- `docs/ux/feature-2.md` now documents the real equivalents rule
+  (`MedicineMatching.exactAlternatives`: identical ingredient set + overlapping
+  form + overlapping normalised strength; combination strength components equal
+  the ingredient count; unparsed products are excluded; the separate related
+  list is never counted), the barcode button opening `/scan` (Feature 5), the
+  home rail resolving `assets/mock/top_medicines.json`, and the `MedicineTile`
+  **strength · form · pack** summary.
+- `docs/DATA_QUALITY.md` uses 25,066 kept rows as the denominator for every
+  share except the source-row line, fixes "Rows with a price" to 25,066, and
+  records `kCatalogDataVersion` = 3.
+- `docs/PROGRESS_REPORT.md` refreshed to 373 tests, `kCatalogDataVersion` 3, the
+  dose-parsing fix, 82 goldens and the current release APK sizes.
+- `docs/ux/feature-6.md` file names reconciled (`pharmacy_tools.dart`,
+  `pharmacy_hours_page.dart`); `FIXUP_PROMPT.md` moved to
+  `docs/archive/FIXUP_PROMPT.md` with the historical note.
+- Final pass: row counts re-checked against the manifest/build stats (unchanged),
+  portal search documented as English and Arabic, alert names documented as
+  `isolateLtr()`-wrapped, and `"panadol"` / `"augmentin 1g"` added to the manual
+  flow.
+- No code, ranking, safety or privacy behaviour changed.
 
 ### Stage 2 key files
 - Bidi: `lib/core/utils/bidi.dart`, `lib/core/widgets/drug_name.dart`.

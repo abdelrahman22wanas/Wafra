@@ -49,7 +49,9 @@ Saved:
 - **Recent alerts** section (`alertsRecentTitle`): the alert feed, newest first,
   each row "{medicine} is now available at {pharmacy}." with a relative
   timestamp, plus **Clear**. Empty states for both sections
-  (`alertsEmptyTitle` = "No medicines followed yet").
+  (`alertsEmptyTitle` = "No medicines followed yet"). Medicine names in the
+  follow list and alert rows are wrapped with `isolateLtr()` so Latin names stay
+  LTR inside the RTL layout.
 - Dev-only (**`kDebugMode`**) **Check now** button re-runs the monitor.
 
 ### Firing rules (strict)
@@ -75,7 +77,8 @@ ranking weights / tier order.
 - Title `alertsNotificationTitle`; body is the same "{medicine} is now available
   at {pharmacy}." localized at fire time via
   `AppLocalizations.delegate.load(ref.read(localeProvider))` (the monitor has no
-  `BuildContext`). No medical advice, no exclamation mark.
+  `BuildContext`). The medicine name is wrapped with `isolateLtr()` before it is
+  put into the notification text. No medical advice, no exclamation mark.
 
 ## Saved
 
