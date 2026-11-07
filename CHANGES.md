@@ -1,5 +1,35 @@
 # Changes in this revision (v0.1.4+5)
 
+## Pre-pilot packaging (2026-11-06)
+- **Android id**: `applicationId` and `namespace` are now
+  `io.github.abdelrahman22wanas.wafra` (was `com.example.wafra`). The Kotlin
+  source moved to `android/app/src/main/kotlin/io/github/abdelrahman22wanas/wafra/`
+  and the manifest activity uses the full class name. Keep this id forever and
+  use it as the iOS bundle id later.
+- **Cairo font**: added Regular 400 / SemiBold 600 / ExtraBold 800 under
+  `assets/fonts/` with the SIL OFL licence, declared in `pubspec.yaml`, and set
+  `AppTypography.fontFamily = 'Cairo'`. No golden pixels changed: the golden
+  harness deliberately overrides the family with the registered system
+  `GoldenFont`, so all **82/82** goldens still pass without regeneration.
+- **Launcher icon**: white pin on the Pine rounded square, generated from
+  `assets/logo/wafra_mark.svg` by `tool/generate_launcher_icons.py` — legacy,
+  round and adaptive (Pine background + foreground safe-zone PNGs).
+- **Privacy drafts**: `docs/PRIVACY_POLICY_en.md` and
+  `docs/PRIVACY_POLICY_ar.md` list every stored key and Android permission from
+  the code and the merged release manifest. `Env.privacyPolicyUrl` points at the
+  placeholder `https://example.com/wafra/privacy`.
+- **Release build**: armeabi-v7a **34,671,334 B**, arm64-v8a **38,801,522 B**,
+  x86_64 **41,259,114 B**; version `0.1.4+5`. `aapt2 dump permissions` shows
+  `CAMERA`, `POST_NOTIFICATIONS`, `VIBRATE`, `INTERNET` and
+  `ACCESS_NETWORK_STATE`. The last two are merged from Google ML Kit’s
+  `transport-backend-cct` dependency (pulled in by `mobile_scanner`), not from
+  Wafra code. Both privacy drafts now disclose ML Kit’s diagnostic metrics and
+  the network permissions. Removing that dependency is an open privacy decision
+  and was not changed in this packaging pass.
+- No ranking, safety or privacy behaviour changed. The drafts flag that the
+  in-app “Delete account” dialog claims to clear all local data while the code
+  clears only the session and onboarding flag.
+
 ## Docs reconciliation (2026-11-04)
 - **`CHANGES.md`**: the file already carries the full Stage 2 history (it is not
   the old "v0.1.1+2, edited without a Flutter SDK" text), so nothing was
@@ -426,8 +456,9 @@
 - Generated l10n files patched by hand for the new `medicineRxUnknown` key;
   `flutter gen-l10n` will overwrite them with identical output.
 
-## Not done yet
-Android package id (`com.example.wafra` placeholder), app icon and Cairo font
-files (bundled fonts still commented out in `pubspec.yaml`). Feature 7 added the
-missing components, skeleton loaders, page transitions, press feedback and golden
-tests — see the top of this file.
+## Later completed (pre-pilot packaging, 2026-11-06)
+Android package id is now `io.github.abdelrahman22wanas.wafra`, the launcher and
+adaptive icons are generated from the Wafra mark, and Cairo 400/600/800 is
+bundled and enabled in `pubspec.yaml`. Feature 7 added the missing components,
+skeleton loaders, page transitions, press feedback and golden tests — see the
+top of this file.

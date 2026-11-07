@@ -9,9 +9,10 @@
     <application
         android:label="wafra"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
         <activity
-            android:name=".MainActivity"
+            android:name="io.github.abdelrahman22wanas.wafra.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""

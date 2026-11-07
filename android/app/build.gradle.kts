@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.wafra"
+    namespace = "io.github.abdelrahman22wanas.wafra"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -17,8 +17,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.wafra"
+        // Permanent Android id; keep it in sync with the iOS bundle id later.
+        applicationId = "io.github.abdelrahman22wanas.wafra"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
