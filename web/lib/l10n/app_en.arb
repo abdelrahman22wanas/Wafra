@@ -1,0 +1,79 @@
+{
+  "@@locale": "en",
+  "portalAppTitle": "Wafra Admin",
+  "@portalAppTitle": {
+    "description": "Name of the admin web portal"
+  },
+  "portalAppTagline": "Operations portal",
+  "@portalAppTagline": {
+    "description": "Short subtitle shown in the app shell"
+  },
+  "portalNavLogin": "Login",
+  "@portalNavLogin": {
+    "description": "Navigation label for the login page"
+  },
+  "portalNavApprovals": "Pharmacy approvals",
+  "@portalNavApprovals": {
+    "description": "Navigation label for pharmacy approvals"
+  },
+  "portalNavDirectory": "Pharmacy directory",
+  "@portalNavDirectory": {
+    "description": "Navigation label for the pharmacy directory"
+  },
+  "portalNavCatalogue": "Catalogue quality",
+  "@portalNavCatalogue": {
+    "description": "Navigation label for catalogue quality"
+  },
+  "portalNavRxStatus": "Prescription status",
+  "@portalNavRxStatus": {
+    "description": "Navigation label for prescription status curation"
+  },
+  "portalNavEquivalence": "Equivalence review",
+  "@portalNavEquivalence": {
+    "description": "Navigation label for equivalence review"
+  },
+  "portalNavDashboard": "Shortage dashboard",
+  "@portalNavDashboard": {
+    "description": "Navigation label for the shortage dashboard"
+  },
+  "portalNavExport": "Export",
+  "@portalNavExport": {
+    "description": "Navigation label for data export"
+  },
+  "portalNavAudit": "Audit log",
+  "@portalNavAudit": {
+    "description": "Navigation label for the audit log"
+  },
+  "portalNavStaff": "Staff and roles",
+  "@portalNavStaff": {
+    "description": "Navigation label for staff and roles"
+  },
+  "portalNotImplemented": "Not implemented yet",
+  "@portalNotImplemented": {
+    "description": "Placeholder shown on pages that only exist in the shell"
+  },
+  "portalNotImplementedBody": "This page is part of the planned portal. It will be built in a later stage.",
+  "@portalNotImplementedBody": {
+    "description": "Explanation under the not-implemented placeholder"
+  },
+  "portalLanguage": "Language",
+  "@portalLanguage": {
+    "description": "Language switcher label"
+  },
+  "portalLanguageEnglish": "English",
+  "@portalLanguageEnglish": {
+    "description": "English language option"
+  },
+  "portalLanguageArabic": "العربية",
+  "@portalLanguageArabic": {
+    "description": "Arabic language option"
+  },
+  "portalMenu": "Menu",
+  "@portalMenu": {
+    "description": "Tooltip for the navigation drawer button"
+  },
+  "portalPreviewBanner": "Preview shell — no backend connection in this build.",
+  "@portalPreviewBanner": {
+    "description": "Banner clarifying that the shell is not connected"
+  }
+}

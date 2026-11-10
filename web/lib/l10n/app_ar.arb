@@ -1,0 +1,79 @@
+{
+  "@@locale": "ar",
+  "portalAppTitle": "إدارة وفرا",
+  "@portalAppTitle": {
+    "description": "Name of the admin web portal"
+  },
+  "portalAppTagline": "بوابة العمليات",
+  "@portalAppTagline": {
+    "description": "Short subtitle shown in the app shell"
+  },
+  "portalNavLogin": "تسجيل الدخول",
+  "@portalNavLogin": {
+    "description": "Navigation label for the login page"
+  },
+  "portalNavApprovals": "اعتماد الصيدليات",
+  "@portalNavApprovals": {
+    "description": "Navigation label for pharmacy approvals"
+  },
+  "portalNavDirectory": "دليل الصيدليات",
+  "@portalNavDirectory": {
+    "description": "Navigation label for the pharmacy directory"
+  },
+  "portalNavCatalogue": "جودة دليل الأدوية",
+  "@portalNavCatalogue": {
+    "description": "Navigation label for catalogue quality"
+  },
+  "portalNavRxStatus": "حالة الوصفات",
+  "@portalNavRxStatus": {
+    "description": "Navigation label for prescription status curation"
+  },
+  "portalNavEquivalence": "مراجعة التكافؤ",
+  "@portalNavEquivalence": {
+    "description": "Navigation label for equivalence review"
+  },
+  "portalNavDashboard": "لوحة النقص",
+  "@portalNavDashboard": {
+    "description": "Navigation label for the shortage dashboard"
+  },
+  "portalNavExport": "التصدير",
+  "@portalNavExport": {
+    "description": "Navigation label for data export"
+  },
+  "portalNavAudit": "سجل التدقيق",
+  "@portalNavAudit": {
+    "description": "Navigation label for the audit log"
+  },
+  "portalNavStaff": "الموظفون والأدوار",
+  "@portalNavStaff": {
+    "description": "Navigation label for staff and roles"
+  },
+  "portalNotImplemented": "لم يتم تنفيذه بعد",
+  "@portalNotImplemented": {
+    "description": "Placeholder shown on pages that only exist in the shell"
+  },
+  "portalNotImplementedBody": "هذه الصفحة جزء من البوابة المخططة وسيتم تنفيذها في مرحلة لاحقة.",
+  "@portalNotImplementedBody": {
+    "description": "Explanation under the not-implemented placeholder"
+  },
+  "portalLanguage": "اللغة",
+  "@portalLanguage": {
+    "description": "Language switcher label"
+  },
+  "portalLanguageEnglish": "English",
+  "@portalLanguageEnglish": {
+    "description": "English language option"
+  },
+  "portalLanguageArabic": "العربية",
+  "@portalLanguageArabic": {
+    "description": "Arabic language option"
+  },
+  "portalMenu": "القائمة",
+  "@portalMenu": {
+    "description": "Tooltip for the navigation drawer button"
+  },
+  "portalPreviewBanner": "نسخة تجريبية للواجهة — لا يوجد اتصال بالخادم في هذا الإصدار.",
+  "@portalPreviewBanner": {
+    "description": "Banner clarifying that the shell is not connected"
+  }
+}
