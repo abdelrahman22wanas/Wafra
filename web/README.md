@@ -35,3 +35,6 @@ flutter test
 - Colours are portal-local constants copied from the mobile theme. The portal
   does not import application code.
 - The portal plan lives at `docs/WEB_PORTAL_PLAN.md`.
+- Local Supabase: auth config changes in `supabase/config.toml` need
+  `supabase stop && supabase start`; `supabase db reset` alone does not reload
+  GoTrue.
