@@ -75,5 +75,193 @@
   "portalPreviewBanner": "نسخة تجريبية للواجهة — لا يوجد اتصال بالخادم في هذا الإصدار.",
   "@portalPreviewBanner": {
     "description": "Banner clarifying that the shell is not connected"
+  },
+  "portalAuthSignInTitle": "تسجيل الدخول إلى إدارة وفرا",
+  "@portalAuthSignInTitle": {
+    "description": "Title of the email and password login page"
+  },
+  "portalAuthSignInSubtitle": "استخدم حساب العمل المعتمد. الحسابات بالدعوة فقط.",
+  "@portalAuthSignInSubtitle": {
+    "description": "Explanation under the login title"
+  },
+  "portalAuthEmail": "البريد الإلكتروني",
+  "@portalAuthEmail": {
+    "description": "Email field label"
+  },
+  "portalAuthPassword": "كلمة المرور",
+  "@portalAuthPassword": {
+    "description": "Password field label"
+  },
+  "portalAuthSignIn": "تسجيل الدخول",
+  "@portalAuthSignIn": {
+    "description": "Login submit button"
+  },
+  "portalAuthSigningIn": "جارٍ تسجيل الدخول…",
+  "@portalAuthSigningIn": {
+    "description": "Login button label while the request is running"
+  },
+  "portalAuthInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "@portalAuthInvalidCredentials": {
+    "description": "Error when password sign-in is refused"
+  },
+  "portalAuthInvalidCode": "رمز التحقق غير صحيح. تحقق من الوقت في جهازك وحاول مرة أخرى.",
+  "@portalAuthInvalidCode": {
+    "description": "Error when a TOTP code is refused"
+  },
+  "portalAuthGenericError": "تعذّر إكمال الطلب. حاول مرة أخرى.",
+  "@portalAuthGenericError": {
+    "description": "Fallback authentication error"
+  },
+  "portalAuthInviteOnly": "لا يوجد تسجيل عام. تُنشأ الحسابات بدعوة من مالك البوابة.",
+  "@portalAuthInviteOnly": {
+    "description": "Note that the portal has no self-service registration"
+  },
+  "portalAuthSignOut": "تسجيل الخروج",
+  "@portalAuthSignOut": {
+    "description": "Sign-out button and tooltip"
+  },
+  "portalAuthSignedOut": "تم تسجيل الخروج.",
+  "@portalAuthSignedOut": {
+    "description": "Message after a deliberate sign-out"
+  },
+  "portalAuthIdleSignedOut": "تم تسجيل الخروج بعد 30 دقيقة من عدم النشاط.",
+  "@portalAuthIdleSignedOut": {
+    "description": "Message after the idle timeout"
+  },
+  "portalAuthSessionExpired": "انتهت الجلسة بعد 8 ساعات. سجّل الدخول مرة أخرى.",
+  "@portalAuthSessionExpired": {
+    "description": "Message after the absolute session lifetime"
+  },
+  "portalAuthSessionUnverifiable": "تعذّر التحقق من الجلسة. سجّل الدخول مرة أخرى.",
+  "@portalAuthSessionUnverifiable": {
+    "description": "Message when a restored session has no server sign-in time"
+  },
+  "portalAuthSetupTitle": "إعداد البوابة مطلوب",
+  "@portalAuthSetupTitle": {
+    "description": "Title shown when build-time Supabase defines are missing"
+  },
+  "portalAuthSetupBody": "لم يتم تمرير عنوان Supabase أو المفتاح القابل للنشر عند البناء. لن تُجرى أي اتصالات شبكية حتى يتم ضبطهما.",
+  "@portalAuthSetupBody": {
+    "description": "Explanation on the setup screen"
+  },
+  "portalAuthSetupMissingUrl": "SUPABASE_URL غير مضبوط.",
+  "@portalAuthSetupMissingUrl": {
+    "description": "Setup issue for a missing Supabase URL"
+  },
+  "portalAuthSetupInvalidUrl": "SUPABASE_URL يجب أن يكون رابط http أو https صالحًا.",
+  "@portalAuthSetupInvalidUrl": {
+    "description": "Setup issue for an invalid Supabase URL"
+  },
+  "portalAuthSetupMissingKey": "SUPABASE_PUBLISHABLE_KEY غير مضبوط.",
+  "@portalAuthSetupMissingKey": {
+    "description": "Setup issue for a missing publishable key"
+  },
+  "portalAuthSetupNoServiceKey": "استخدم المفتاح القابل للنشر فقط. لا تضع مفتاح service_role في المتصفح أو في المستودع.",
+  "@portalAuthSetupNoServiceKey": {
+    "description": "Security warning on the setup screen"
+  },
+  "portalAuthSetupClientUnavailable": "تعذّر تهيئة عميل المصادقة. تحقق من العنوان والمفتاح القابل للنشر.",
+  "@portalAuthSetupClientUnavailable": {
+    "description": "Setup error when Supabase initialisation failed"
+  },
+  "portalAuthSetupCommandLabel": "شغّل من مجلد web:",
+  "@portalAuthSetupCommandLabel": {
+    "description": "Label above the example build command"
+  },
+  "portalAuthTotpEnrollTitle": "إعداد التحقق بخطوتين",
+  "@portalAuthTotpEnrollTitle": {
+    "description": "Title of the TOTP enrolment page"
+  },
+  "portalAuthTotpEnrollBody": "امسح رمز QR بتطبيق المصادقة، ثم أدخل الرمز المكوّن من 6 أرقام.",
+  "@portalAuthTotpEnrollBody": {
+    "description": "Instructions on the TOTP enrolment page"
+  },
+  "portalAuthTotpPreparing": "جارٍ تجهيز المصادقة…",
+  "@portalAuthTotpPreparing": {
+    "description": "Loading label while a TOTP factor is created"
+  },
+  "portalAuthTotpSecretLabel": "أو أدخل هذا المفتاح يدويًا",
+  "@portalAuthTotpSecretLabel": {
+    "description": "Label above the TOTP secret"
+  },
+  "portalAuthTotpSecretHint": "احتفظ بهذا المفتاح خاصًا. لا تشاركه مع أي شخص.",
+  "@portalAuthTotpSecretHint": {
+    "description": "Warning under the TOTP secret"
+  },
+  "portalAuthTotpQrLabel": "رمز QR لتطبيق المصادقة",
+  "@portalAuthTotpQrLabel": {
+    "description": "Accessibility label for the TOTP QR code"
+  },
+  "portalAuthTotpCode": "رمز التحقق",
+  "@portalAuthTotpCode": {
+    "description": "TOTP code field label"
+  },
+  "portalAuthTotpVerify": "تحقق",
+  "@portalAuthTotpVerify": {
+    "description": "TOTP verify button"
+  },
+  "portalAuthTotpVerifying": "جارٍ التحقق…",
+  "@portalAuthTotpVerifying": {
+    "description": "TOTP verify button label while the request is running"
+  },
+  "portalAuthTotpEnrollmentFailed": "تعذّر بدء إعداد المصادقة.",
+  "@portalAuthTotpEnrollmentFailed": {
+    "description": "Error when TOTP enrolment cannot start"
+  },
+  "portalAuthTotpRetry": "إعادة المحاولة",
+  "@portalAuthTotpRetry": {
+    "description": "Retry button for TOTP enrolment"
+  },
+  "portalAuthTotpChallengeTitle": "التحقق بخطوتين",
+  "@portalAuthTotpChallengeTitle": {
+    "description": "Title of the TOTP challenge page"
+  },
+  "portalAuthTotpChallengeBody": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.",
+  "@portalAuthTotpChallengeBody": {
+    "description": "Instructions on the TOTP challenge page"
+  },
+  "portalAuthIdleWarningTitle": "ستنتهي الجلسة قريبًا",
+  "@portalAuthIdleWarningTitle": {
+    "description": "Title of the 25-minute idle warning"
+  },
+  "portalAuthIdleWarningBody": "لم يكن هناك نشاط لمدة 25 دقيقة. سيتم تسجيل الخروج تلقائيًا بعد 5 دقائق.",
+  "@portalAuthIdleWarningBody": {
+    "description": "Body of the 25-minute idle warning"
+  },
+  "portalAuthStaySignedIn": "متابعة الجلسة",
+  "@portalAuthStaySignedIn": {
+    "description": "Button that resets the idle timer"
+  },
+  "portalAuthStarting": "جارٍ التحقق من الجلسة…",
+  "@portalAuthStarting": {
+    "description": "Loading label while the session is restored"
+  },
+  "portalAuthSignedInAs": "مسجّل الدخول باسم",
+  "@portalAuthSignedInAs": {
+    "description": "Label before the signed-in email address"
+  },
+  "portalAuthUseDifferentAccount": "استخدام حساب آخر",
+  "@portalAuthUseDifferentAccount": {
+    "description": "Sign-out link on the TOTP pages"
+  },
+  "portalAuthEmailRequired": "أدخل البريد الإلكتروني.",
+  "@portalAuthEmailRequired": {
+    "description": "Login validation for an empty email"
+  },
+  "portalAuthEmailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
+  "@portalAuthEmailInvalid": {
+    "description": "Login validation for a malformed email"
+  },
+  "portalAuthPasswordRequired": "أدخل كلمة المرور.",
+  "@portalAuthPasswordRequired": {
+    "description": "Login validation for an empty password"
+  },
+  "portalAuthCodeRequired": "أدخل الرمز المكوّن من 6 أرقام.",
+  "@portalAuthCodeRequired": {
+    "description": "TOTP validation for an empty code"
+  },
+  "portalAuthCodeInvalidLength": "يجب أن يتكون الرمز من 6 أرقام.",
+  "@portalAuthCodeInvalidLength": {
+    "description": "TOTP validation for a code that is not six digits"
   }
 }

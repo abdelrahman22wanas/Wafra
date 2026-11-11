@@ -75,5 +75,193 @@
   "portalPreviewBanner": "Preview shell — no backend connection in this build.",
   "@portalPreviewBanner": {
     "description": "Banner clarifying that the shell is not connected"
+  },
+  "portalAuthSignInTitle": "Sign in to Wafra Admin",
+  "@portalAuthSignInTitle": {
+    "description": "Title of the email and password login page"
+  },
+  "portalAuthSignInSubtitle": "Use your approved staff account. Accounts are invite-only.",
+  "@portalAuthSignInSubtitle": {
+    "description": "Explanation under the login title"
+  },
+  "portalAuthEmail": "Email",
+  "@portalAuthEmail": {
+    "description": "Email field label"
+  },
+  "portalAuthPassword": "Password",
+  "@portalAuthPassword": {
+    "description": "Password field label"
+  },
+  "portalAuthSignIn": "Sign in",
+  "@portalAuthSignIn": {
+    "description": "Login submit button"
+  },
+  "portalAuthSigningIn": "Signing in…",
+  "@portalAuthSigningIn": {
+    "description": "Login button label while the request is running"
+  },
+  "portalAuthInvalidCredentials": "The email or password is incorrect.",
+  "@portalAuthInvalidCredentials": {
+    "description": "Error when password sign-in is refused"
+  },
+  "portalAuthInvalidCode": "That code is not valid. Check your device time and try again.",
+  "@portalAuthInvalidCode": {
+    "description": "Error when a TOTP code is refused"
+  },
+  "portalAuthGenericError": "The request could not be completed. Try again.",
+  "@portalAuthGenericError": {
+    "description": "Fallback authentication error"
+  },
+  "portalAuthInviteOnly": "There is no public sign-up. Accounts are created by invitation.",
+  "@portalAuthInviteOnly": {
+    "description": "Note that the portal has no self-service registration"
+  },
+  "portalAuthSignOut": "Sign out",
+  "@portalAuthSignOut": {
+    "description": "Sign-out button and tooltip"
+  },
+  "portalAuthSignedOut": "You have been signed out.",
+  "@portalAuthSignedOut": {
+    "description": "Message after a deliberate sign-out"
+  },
+  "portalAuthIdleSignedOut": "You were signed out after 30 minutes of inactivity.",
+  "@portalAuthIdleSignedOut": {
+    "description": "Message after the idle timeout"
+  },
+  "portalAuthSessionExpired": "The 8-hour session ended. Sign in again.",
+  "@portalAuthSessionExpired": {
+    "description": "Message after the absolute session lifetime"
+  },
+  "portalAuthSessionUnverifiable": "Your session could not be verified. Sign in again.",
+  "@portalAuthSessionUnverifiable": {
+    "description": "Message when a restored session has no server sign-in time"
+  },
+  "portalAuthSetupTitle": "Portal setup required",
+  "@portalAuthSetupTitle": {
+    "description": "Title shown when build-time Supabase defines are missing"
+  },
+  "portalAuthSetupBody": "The Supabase URL or publishable key was not provided at build time. No network calls are made until both are set.",
+  "@portalAuthSetupBody": {
+    "description": "Explanation on the setup screen"
+  },
+  "portalAuthSetupMissingUrl": "SUPABASE_URL is not set.",
+  "@portalAuthSetupMissingUrl": {
+    "description": "Setup issue for a missing Supabase URL"
+  },
+  "portalAuthSetupInvalidUrl": "SUPABASE_URL must be a valid http or https URL.",
+  "@portalAuthSetupInvalidUrl": {
+    "description": "Setup issue for an invalid Supabase URL"
+  },
+  "portalAuthSetupMissingKey": "SUPABASE_PUBLISHABLE_KEY is not set.",
+  "@portalAuthSetupMissingKey": {
+    "description": "Setup issue for a missing publishable key"
+  },
+  "portalAuthSetupNoServiceKey": "Use the publishable key only. Never put a service_role key in the browser or the repository.",
+  "@portalAuthSetupNoServiceKey": {
+    "description": "Security warning on the setup screen"
+  },
+  "portalAuthSetupClientUnavailable": "The authentication client could not be initialised. Check the URL and publishable key.",
+  "@portalAuthSetupClientUnavailable": {
+    "description": "Setup error when Supabase initialisation failed"
+  },
+  "portalAuthSetupCommandLabel": "Run from the web directory:",
+  "@portalAuthSetupCommandLabel": {
+    "description": "Label above the example build command"
+  },
+  "portalAuthTotpEnrollTitle": "Set up two-factor authentication",
+  "@portalAuthTotpEnrollTitle": {
+    "description": "Title of the TOTP enrolment page"
+  },
+  "portalAuthTotpEnrollBody": "Scan the QR code with an authenticator app, then enter the 6-digit code it shows.",
+  "@portalAuthTotpEnrollBody": {
+    "description": "Instructions on the TOTP enrolment page"
+  },
+  "portalAuthTotpPreparing": "Preparing authenticator…",
+  "@portalAuthTotpPreparing": {
+    "description": "Loading label while a TOTP factor is created"
+  },
+  "portalAuthTotpSecretLabel": "Or enter this key manually",
+  "@portalAuthTotpSecretLabel": {
+    "description": "Label above the TOTP secret"
+  },
+  "portalAuthTotpSecretHint": "Keep this key private. Do not share it.",
+  "@portalAuthTotpSecretHint": {
+    "description": "Warning under the TOTP secret"
+  },
+  "portalAuthTotpQrLabel": "Authenticator QR code",
+  "@portalAuthTotpQrLabel": {
+    "description": "Accessibility label for the TOTP QR code"
+  },
+  "portalAuthTotpCode": "Verification code",
+  "@portalAuthTotpCode": {
+    "description": "TOTP code field label"
+  },
+  "portalAuthTotpVerify": "Verify",
+  "@portalAuthTotpVerify": {
+    "description": "TOTP verify button"
+  },
+  "portalAuthTotpVerifying": "Verifying…",
+  "@portalAuthTotpVerifying": {
+    "description": "TOTP verify button label while the request is running"
+  },
+  "portalAuthTotpEnrollmentFailed": "Could not start authenticator setup.",
+  "@portalAuthTotpEnrollmentFailed": {
+    "description": "Error when TOTP enrolment cannot start"
+  },
+  "portalAuthTotpRetry": "Try again",
+  "@portalAuthTotpRetry": {
+    "description": "Retry button for TOTP enrolment"
+  },
+  "portalAuthTotpChallengeTitle": "Two-factor verification",
+  "@portalAuthTotpChallengeTitle": {
+    "description": "Title of the TOTP challenge page"
+  },
+  "portalAuthTotpChallengeBody": "Enter the 6-digit code from your authenticator app.",
+  "@portalAuthTotpChallengeBody": {
+    "description": "Instructions on the TOTP challenge page"
+  },
+  "portalAuthIdleWarningTitle": "Your session is about to end",
+  "@portalAuthIdleWarningTitle": {
+    "description": "Title of the 25-minute idle warning"
+  },
+  "portalAuthIdleWarningBody": "There has been no activity for 25 minutes. You will be signed out automatically in 5 minutes.",
+  "@portalAuthIdleWarningBody": {
+    "description": "Body of the 25-minute idle warning"
+  },
+  "portalAuthStaySignedIn": "Stay signed in",
+  "@portalAuthStaySignedIn": {
+    "description": "Button that resets the idle timer"
+  },
+  "portalAuthStarting": "Checking your session…",
+  "@portalAuthStarting": {
+    "description": "Loading label while the session is restored"
+  },
+  "portalAuthSignedInAs": "Signed in as",
+  "@portalAuthSignedInAs": {
+    "description": "Label before the signed-in email address"
+  },
+  "portalAuthUseDifferentAccount": "Use a different account",
+  "@portalAuthUseDifferentAccount": {
+    "description": "Sign-out link on the TOTP pages"
+  },
+  "portalAuthEmailRequired": "Enter your email.",
+  "@portalAuthEmailRequired": {
+    "description": "Login validation for an empty email"
+  },
+  "portalAuthEmailInvalid": "Enter a valid email address.",
+  "@portalAuthEmailInvalid": {
+    "description": "Login validation for a malformed email"
+  },
+  "portalAuthPasswordRequired": "Enter your password.",
+  "@portalAuthPasswordRequired": {
+    "description": "Login validation for an empty password"
+  },
+  "portalAuthCodeRequired": "Enter the 6-digit code.",
+  "@portalAuthCodeRequired": {
+    "description": "TOTP validation for an empty code"
+  },
+  "portalAuthCodeInvalidLength": "The code must be 6 digits.",
+  "@portalAuthCodeInvalidLength": {
+    "description": "TOTP validation for a code that is not six digits"
   }
 }

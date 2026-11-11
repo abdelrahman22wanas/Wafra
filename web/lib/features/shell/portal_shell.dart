@@ -83,11 +83,23 @@ class PortalShell extends StatefulWidget {
   const PortalShell({
     required this.locale,
     required this.onLocaleChanged,
+    required this.userEmail,
+    required this.idleWarning,
+    required this.onStaySignedIn,
+    required this.onSignOut,
+    required this.onBeforeNavigate,
+    required this.onActivity,
     super.key,
   });
 
   final Locale locale;
   final ValueChanged<Locale> onLocaleChanged;
+  final String? userEmail;
+  final bool idleWarning;
+  final VoidCallback onStaySignedIn;
+  final VoidCallback onSignOut;
+  final bool Function() onBeforeNavigate;
+  final VoidCallback onActivity;
 
   @override
   State<PortalShell> createState() => _PortalShellState();
@@ -98,6 +110,10 @@ class _PortalShellState extends State<PortalShell> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   void _select(int index) {
+    if (!widget.onBeforeNavigate()) {
+      return;
+    }
+    widget.onActivity();
     setState(() => _selectedIndex = index);
     if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
       Navigator.of(context).pop();
@@ -140,6 +156,21 @@ class _PortalShellState extends State<PortalShell> {
                 onPressed: () => _scaffoldKey.currentState?.openDrawer(),
               ),
         actions: [
+          if (isWide && widget.userEmail != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Tooltip(
+                message: '${l10n.portalAuthSignedInAs} ${widget.userEmail}',
+                child: Center(
+                  child: Text(
+                    widget.userEmail!,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: PortalColors.muted,
+                        ),
+                  ),
+                ),
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: PopupMenuButton<Locale>(
@@ -170,6 +201,13 @@ class _PortalShellState extends State<PortalShell> {
               ),
             ),
           ),
+          IconButton(
+            key: const Key('portalSignOut'),
+            tooltip: l10n.portalAuthSignOut,
+            icon: const Icon(Icons.logout),
+            onPressed: widget.onSignOut,
+          ),
+          const SizedBox(width: 8),
         ],
       ),
       drawer: isWide
@@ -210,10 +248,85 @@ class _PortalShellState extends State<PortalShell> {
 
   Widget _content(AppLocalizations l10n) {
     final destination = kPortalDestinations[_selectedIndex];
-    return _PlaceholderPage(
+    final page = _PlaceholderPage(
       title: destination.label(l10n),
       icon: destination.selectedIcon,
       banner: l10n.portalPreviewBanner,
+    );
+
+    if (!widget.idleWarning) {
+      return page;
+    }
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+          child: _IdleWarningBanner(
+            onStaySignedIn: widget.onStaySignedIn,
+          ),
+        ),
+        Expanded(child: page),
+      ],
+    );
+  }
+}
+
+class _IdleWarningBanner extends StatelessWidget {
+  const _IdleWarningBanner({required this.onStaySignedIn});
+
+  final VoidCallback onStaySignedIn;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return Container(
+      key: const Key('idleWarning'),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: PortalColors.warningBg,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.warning_amber_rounded,
+            size: 20,
+            color: PortalColors.warningText,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.portalAuthIdleWarningTitle,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: PortalColors.warningText,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  l10n.portalAuthIdleWarningBody,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: PortalColors.warningText,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          TextButton(
+            key: const Key('staySignedIn'),
+            onPressed: onStaySignedIn,
+            child: Text(l10n.portalAuthStaySignedIn),
+          ),
+        ],
+      ),
     );
   }
 }

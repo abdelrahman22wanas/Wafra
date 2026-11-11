@@ -67,4 +67,163 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get portalPreviewBanner =>
       'Preview shell — no backend connection in this build.';
+
+  @override
+  String get portalAuthSignInTitle => 'Sign in to Wafra Admin';
+
+  @override
+  String get portalAuthSignInSubtitle =>
+      'Use your approved staff account. Accounts are invite-only.';
+
+  @override
+  String get portalAuthEmail => 'Email';
+
+  @override
+  String get portalAuthPassword => 'Password';
+
+  @override
+  String get portalAuthSignIn => 'Sign in';
+
+  @override
+  String get portalAuthSigningIn => 'Signing in…';
+
+  @override
+  String get portalAuthInvalidCredentials =>
+      'The email or password is incorrect.';
+
+  @override
+  String get portalAuthInvalidCode =>
+      'That code is not valid. Check your device time and try again.';
+
+  @override
+  String get portalAuthGenericError =>
+      'The request could not be completed. Try again.';
+
+  @override
+  String get portalAuthInviteOnly =>
+      'There is no public sign-up. Accounts are created by invitation.';
+
+  @override
+  String get portalAuthSignOut => 'Sign out';
+
+  @override
+  String get portalAuthSignedOut => 'You have been signed out.';
+
+  @override
+  String get portalAuthIdleSignedOut =>
+      'You were signed out after 30 minutes of inactivity.';
+
+  @override
+  String get portalAuthSessionExpired =>
+      'The 8-hour session ended. Sign in again.';
+
+  @override
+  String get portalAuthSessionUnverifiable =>
+      'Your session could not be verified. Sign in again.';
+
+  @override
+  String get portalAuthSetupTitle => 'Portal setup required';
+
+  @override
+  String get portalAuthSetupBody =>
+      'The Supabase URL or publishable key was not provided at build time. No network calls are made until both are set.';
+
+  @override
+  String get portalAuthSetupMissingUrl => 'SUPABASE_URL is not set.';
+
+  @override
+  String get portalAuthSetupInvalidUrl =>
+      'SUPABASE_URL must be a valid http or https URL.';
+
+  @override
+  String get portalAuthSetupMissingKey =>
+      'SUPABASE_PUBLISHABLE_KEY is not set.';
+
+  @override
+  String get portalAuthSetupNoServiceKey =>
+      'Use the publishable key only. Never put a service_role key in the browser or the repository.';
+
+  @override
+  String get portalAuthSetupClientUnavailable =>
+      'The authentication client could not be initialised. Check the URL and publishable key.';
+
+  @override
+  String get portalAuthSetupCommandLabel => 'Run from the web directory:';
+
+  @override
+  String get portalAuthTotpEnrollTitle => 'Set up two-factor authentication';
+
+  @override
+  String get portalAuthTotpEnrollBody =>
+      'Scan the QR code with an authenticator app, then enter the 6-digit code it shows.';
+
+  @override
+  String get portalAuthTotpPreparing => 'Preparing authenticator…';
+
+  @override
+  String get portalAuthTotpSecretLabel => 'Or enter this key manually';
+
+  @override
+  String get portalAuthTotpSecretHint =>
+      'Keep this key private. Do not share it.';
+
+  @override
+  String get portalAuthTotpQrLabel => 'Authenticator QR code';
+
+  @override
+  String get portalAuthTotpCode => 'Verification code';
+
+  @override
+  String get portalAuthTotpVerify => 'Verify';
+
+  @override
+  String get portalAuthTotpVerifying => 'Verifying…';
+
+  @override
+  String get portalAuthTotpEnrollmentFailed =>
+      'Could not start authenticator setup.';
+
+  @override
+  String get portalAuthTotpRetry => 'Try again';
+
+  @override
+  String get portalAuthTotpChallengeTitle => 'Two-factor verification';
+
+  @override
+  String get portalAuthTotpChallengeBody =>
+      'Enter the 6-digit code from your authenticator app.';
+
+  @override
+  String get portalAuthIdleWarningTitle => 'Your session is about to end';
+
+  @override
+  String get portalAuthIdleWarningBody =>
+      'There has been no activity for 25 minutes. You will be signed out automatically in 5 minutes.';
+
+  @override
+  String get portalAuthStaySignedIn => 'Stay signed in';
+
+  @override
+  String get portalAuthStarting => 'Checking your session…';
+
+  @override
+  String get portalAuthSignedInAs => 'Signed in as';
+
+  @override
+  String get portalAuthUseDifferentAccount => 'Use a different account';
+
+  @override
+  String get portalAuthEmailRequired => 'Enter your email.';
+
+  @override
+  String get portalAuthEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get portalAuthPasswordRequired => 'Enter your password.';
+
+  @override
+  String get portalAuthCodeRequired => 'Enter the 6-digit code.';
+
+  @override
+  String get portalAuthCodeInvalidLength => 'The code must be 6 digits.';
 }

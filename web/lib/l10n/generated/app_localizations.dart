@@ -211,6 +211,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preview shell — no backend connection in this build.'**
   String get portalPreviewBanner;
+
+  /// Title of the email and password login page
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to Wafra Admin'**
+  String get portalAuthSignInTitle;
+
+  /// Explanation under the login title
+  ///
+  /// In en, this message translates to:
+  /// **'Use your approved staff account. Accounts are invite-only.'**
+  String get portalAuthSignInSubtitle;
+
+  /// Email field label
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get portalAuthEmail;
+
+  /// Password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get portalAuthPassword;
+
+  /// Login submit button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get portalAuthSignIn;
+
+  /// Login button label while the request is running
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get portalAuthSigningIn;
+
+  /// Error when password sign-in is refused
+  ///
+  /// In en, this message translates to:
+  /// **'The email or password is incorrect.'**
+  String get portalAuthInvalidCredentials;
+
+  /// Error when a TOTP code is refused
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not valid. Check your device time and try again.'**
+  String get portalAuthInvalidCode;
+
+  /// Fallback authentication error
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be completed. Try again.'**
+  String get portalAuthGenericError;
+
+  /// Note that the portal has no self-service registration
+  ///
+  /// In en, this message translates to:
+  /// **'There is no public sign-up. Accounts are created by invitation.'**
+  String get portalAuthInviteOnly;
+
+  /// Sign-out button and tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get portalAuthSignOut;
+
+  /// Message after a deliberate sign-out
+  ///
+  /// In en, this message translates to:
+  /// **'You have been signed out.'**
+  String get portalAuthSignedOut;
+
+  /// Message after the idle timeout
+  ///
+  /// In en, this message translates to:
+  /// **'You were signed out after 30 minutes of inactivity.'**
+  String get portalAuthIdleSignedOut;
+
+  /// Message after the absolute session lifetime
+  ///
+  /// In en, this message translates to:
+  /// **'The 8-hour session ended. Sign in again.'**
+  String get portalAuthSessionExpired;
+
+  /// Message when a restored session has no server sign-in time
+  ///
+  /// In en, this message translates to:
+  /// **'Your session could not be verified. Sign in again.'**
+  String get portalAuthSessionUnverifiable;
+
+  /// Title shown when build-time Supabase defines are missing
+  ///
+  /// In en, this message translates to:
+  /// **'Portal setup required'**
+  String get portalAuthSetupTitle;
+
+  /// Explanation on the setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'The Supabase URL or publishable key was not provided at build time. No network calls are made until both are set.'**
+  String get portalAuthSetupBody;
+
+  /// Setup issue for a missing Supabase URL
+  ///
+  /// In en, this message translates to:
+  /// **'SUPABASE_URL is not set.'**
+  String get portalAuthSetupMissingUrl;
+
+  /// Setup issue for an invalid Supabase URL
+  ///
+  /// In en, this message translates to:
+  /// **'SUPABASE_URL must be a valid http or https URL.'**
+  String get portalAuthSetupInvalidUrl;
+
+  /// Setup issue for a missing publishable key
+  ///
+  /// In en, this message translates to:
+  /// **'SUPABASE_PUBLISHABLE_KEY is not set.'**
+  String get portalAuthSetupMissingKey;
+
+  /// Security warning on the setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Use the publishable key only. Never put a service_role key in the browser or the repository.'**
+  String get portalAuthSetupNoServiceKey;
+
+  /// Setup error when Supabase initialisation failed
+  ///
+  /// In en, this message translates to:
+  /// **'The authentication client could not be initialised. Check the URL and publishable key.'**
+  String get portalAuthSetupClientUnavailable;
+
+  /// Label above the example build command
+  ///
+  /// In en, this message translates to:
+  /// **'Run from the web directory:'**
+  String get portalAuthSetupCommandLabel;
+
+  /// Title of the TOTP enrolment page
+  ///
+  /// In en, this message translates to:
+  /// **'Set up two-factor authentication'**
+  String get portalAuthTotpEnrollTitle;
+
+  /// Instructions on the TOTP enrolment page
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code with an authenticator app, then enter the 6-digit code it shows.'**
+  String get portalAuthTotpEnrollBody;
+
+  /// Loading label while a TOTP factor is created
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing authenticator…'**
+  String get portalAuthTotpPreparing;
+
+  /// Label above the TOTP secret
+  ///
+  /// In en, this message translates to:
+  /// **'Or enter this key manually'**
+  String get portalAuthTotpSecretLabel;
+
+  /// Warning under the TOTP secret
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this key private. Do not share it.'**
+  String get portalAuthTotpSecretHint;
+
+  /// Accessibility label for the TOTP QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticator QR code'**
+  String get portalAuthTotpQrLabel;
+
+  /// TOTP code field label
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get portalAuthTotpCode;
+
+  /// TOTP verify button
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get portalAuthTotpVerify;
+
+  /// TOTP verify button label while the request is running
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying…'**
+  String get portalAuthTotpVerifying;
+
+  /// Error when TOTP enrolment cannot start
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start authenticator setup.'**
+  String get portalAuthTotpEnrollmentFailed;
+
+  /// Retry button for TOTP enrolment
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get portalAuthTotpRetry;
+
+  /// Title of the TOTP challenge page
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor verification'**
+  String get portalAuthTotpChallengeTitle;
+
+  /// Instructions on the TOTP challenge page
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator app.'**
+  String get portalAuthTotpChallengeBody;
+
+  /// Title of the 25-minute idle warning
+  ///
+  /// In en, this message translates to:
+  /// **'Your session is about to end'**
+  String get portalAuthIdleWarningTitle;
+
+  /// Body of the 25-minute idle warning
+  ///
+  /// In en, this message translates to:
+  /// **'There has been no activity for 25 minutes. You will be signed out automatically in 5 minutes.'**
+  String get portalAuthIdleWarningBody;
+
+  /// Button that resets the idle timer
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get portalAuthStaySignedIn;
+
+  /// Loading label while the session is restored
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your session…'**
+  String get portalAuthStarting;
+
+  /// Label before the signed-in email address
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as'**
+  String get portalAuthSignedInAs;
+
+  /// Sign-out link on the TOTP pages
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different account'**
+  String get portalAuthUseDifferentAccount;
+
+  /// Login validation for an empty email
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email.'**
+  String get portalAuthEmailRequired;
+
+  /// Login validation for a malformed email
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get portalAuthEmailInvalid;
+
+  /// Login validation for an empty password
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get portalAuthPasswordRequired;
+
+  /// TOTP validation for an empty code
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code.'**
+  String get portalAuthCodeRequired;
+
+  /// TOTP validation for a code that is not six digits
+  ///
+  /// In en, this message translates to:
+  /// **'The code must be 6 digits.'**
+  String get portalAuthCodeInvalidLength;
 }
 
 class _AppLocalizationsDelegate

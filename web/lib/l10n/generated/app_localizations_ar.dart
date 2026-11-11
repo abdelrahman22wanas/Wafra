@@ -67,4 +67,160 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get portalPreviewBanner =>
       'نسخة تجريبية للواجهة — لا يوجد اتصال بالخادم في هذا الإصدار.';
+
+  @override
+  String get portalAuthSignInTitle => 'تسجيل الدخول إلى إدارة وفرا';
+
+  @override
+  String get portalAuthSignInSubtitle =>
+      'استخدم حساب العمل المعتمد. الحسابات بالدعوة فقط.';
+
+  @override
+  String get portalAuthEmail => 'البريد الإلكتروني';
+
+  @override
+  String get portalAuthPassword => 'كلمة المرور';
+
+  @override
+  String get portalAuthSignIn => 'تسجيل الدخول';
+
+  @override
+  String get portalAuthSigningIn => 'جارٍ تسجيل الدخول…';
+
+  @override
+  String get portalAuthInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get portalAuthInvalidCode =>
+      'رمز التحقق غير صحيح. تحقق من الوقت في جهازك وحاول مرة أخرى.';
+
+  @override
+  String get portalAuthGenericError => 'تعذّر إكمال الطلب. حاول مرة أخرى.';
+
+  @override
+  String get portalAuthInviteOnly =>
+      'لا يوجد تسجيل عام. تُنشأ الحسابات بدعوة من مالك البوابة.';
+
+  @override
+  String get portalAuthSignOut => 'تسجيل الخروج';
+
+  @override
+  String get portalAuthSignedOut => 'تم تسجيل الخروج.';
+
+  @override
+  String get portalAuthIdleSignedOut =>
+      'تم تسجيل الخروج بعد 30 دقيقة من عدم النشاط.';
+
+  @override
+  String get portalAuthSessionExpired =>
+      'انتهت الجلسة بعد 8 ساعات. سجّل الدخول مرة أخرى.';
+
+  @override
+  String get portalAuthSessionUnverifiable =>
+      'تعذّر التحقق من الجلسة. سجّل الدخول مرة أخرى.';
+
+  @override
+  String get portalAuthSetupTitle => 'إعداد البوابة مطلوب';
+
+  @override
+  String get portalAuthSetupBody =>
+      'لم يتم تمرير عنوان Supabase أو المفتاح القابل للنشر عند البناء. لن تُجرى أي اتصالات شبكية حتى يتم ضبطهما.';
+
+  @override
+  String get portalAuthSetupMissingUrl => 'SUPABASE_URL غير مضبوط.';
+
+  @override
+  String get portalAuthSetupInvalidUrl =>
+      'SUPABASE_URL يجب أن يكون رابط http أو https صالحًا.';
+
+  @override
+  String get portalAuthSetupMissingKey => 'SUPABASE_PUBLISHABLE_KEY غير مضبوط.';
+
+  @override
+  String get portalAuthSetupNoServiceKey =>
+      'استخدم المفتاح القابل للنشر فقط. لا تضع مفتاح service_role في المتصفح أو في المستودع.';
+
+  @override
+  String get portalAuthSetupClientUnavailable =>
+      'تعذّر تهيئة عميل المصادقة. تحقق من العنوان والمفتاح القابل للنشر.';
+
+  @override
+  String get portalAuthSetupCommandLabel => 'شغّل من مجلد web:';
+
+  @override
+  String get portalAuthTotpEnrollTitle => 'إعداد التحقق بخطوتين';
+
+  @override
+  String get portalAuthTotpEnrollBody =>
+      'امسح رمز QR بتطبيق المصادقة، ثم أدخل الرمز المكوّن من 6 أرقام.';
+
+  @override
+  String get portalAuthTotpPreparing => 'جارٍ تجهيز المصادقة…';
+
+  @override
+  String get portalAuthTotpSecretLabel => 'أو أدخل هذا المفتاح يدويًا';
+
+  @override
+  String get portalAuthTotpSecretHint =>
+      'احتفظ بهذا المفتاح خاصًا. لا تشاركه مع أي شخص.';
+
+  @override
+  String get portalAuthTotpQrLabel => 'رمز QR لتطبيق المصادقة';
+
+  @override
+  String get portalAuthTotpCode => 'رمز التحقق';
+
+  @override
+  String get portalAuthTotpVerify => 'تحقق';
+
+  @override
+  String get portalAuthTotpVerifying => 'جارٍ التحقق…';
+
+  @override
+  String get portalAuthTotpEnrollmentFailed => 'تعذّر بدء إعداد المصادقة.';
+
+  @override
+  String get portalAuthTotpRetry => 'إعادة المحاولة';
+
+  @override
+  String get portalAuthTotpChallengeTitle => 'التحقق بخطوتين';
+
+  @override
+  String get portalAuthTotpChallengeBody =>
+      'أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.';
+
+  @override
+  String get portalAuthIdleWarningTitle => 'ستنتهي الجلسة قريبًا';
+
+  @override
+  String get portalAuthIdleWarningBody =>
+      'لم يكن هناك نشاط لمدة 25 دقيقة. سيتم تسجيل الخروج تلقائيًا بعد 5 دقائق.';
+
+  @override
+  String get portalAuthStaySignedIn => 'متابعة الجلسة';
+
+  @override
+  String get portalAuthStarting => 'جارٍ التحقق من الجلسة…';
+
+  @override
+  String get portalAuthSignedInAs => 'مسجّل الدخول باسم';
+
+  @override
+  String get portalAuthUseDifferentAccount => 'استخدام حساب آخر';
+
+  @override
+  String get portalAuthEmailRequired => 'أدخل البريد الإلكتروني.';
+
+  @override
+  String get portalAuthEmailInvalid => 'أدخل بريدًا إلكترونيًا صالحًا.';
+
+  @override
+  String get portalAuthPasswordRequired => 'أدخل كلمة المرور.';
+
+  @override
+  String get portalAuthCodeRequired => 'أدخل الرمز المكوّن من 6 أرقام.';
+
+  @override
+  String get portalAuthCodeInvalidLength => 'يجب أن يتكون الرمز من 6 أرقام.';
 }

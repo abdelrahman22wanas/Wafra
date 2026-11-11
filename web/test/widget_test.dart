@@ -1,20 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wafra_admin/app.dart';
+import 'package:wafra_admin/features/auth/portal_auth_client.dart';
+
+import 'fakes/fake_portal_auth_client.dart';
+import 'support/test_app.dart';
 
 String _pageTitle(WidgetTester tester) {
   final text = tester.widget<Text>(find.byKey(const Key('portalPageTitle')));
   return text.data!;
 }
 
+FakePortalAuthClient _signedInClient() {
+  return FakePortalAuthClient(
+    hasSession: true,
+    level: PortalAssuranceLevel.aal2,
+    hasVerifiedTotp: true,
+    signedInAt: DateTime.utc(2026, 1, 1, 9),
+  );
+}
+
 void main() {
   testWidgets('shell starts in Arabic and lists every destination',
       (tester) async {
-    await tester.pumpWidget(const WafraAdminApp());
+    await tester.pumpWidget(buildTestApp(client: _signedInClient()));
+    await tester.pumpAndSettle();
 
     expect(find.text('إدارة وفرا'), findsOneWidget);
     expect(find.text('لم يتم تنفيذه بعد'), findsOneWidget);
     expect(_pageTitle(tester), 'تسجيل الدخول');
+    expect(find.byKey(const Key('portalSignOut')), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
@@ -36,7 +50,9 @@ void main() {
   });
 
   testWidgets('navigation switches the placeholder page', (tester) async {
-    await tester.pumpWidget(const WafraAdminApp());
+    await tester.pumpWidget(buildTestApp(client: _signedInClient()));
+    await tester.pumpAndSettle();
+
     await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
 
@@ -49,7 +65,8 @@ void main() {
 
   testWidgets('language switch renders English and flips direction',
       (tester) async {
-    await tester.pumpWidget(const WafraAdminApp());
+    await tester.pumpWidget(buildTestApp(client: _signedInClient()));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('العربية').last);
     await tester.pumpAndSettle();
@@ -71,7 +88,8 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(const WafraAdminApp());
+    await tester.pumpWidget(buildTestApp(client: _signedInClient()));
+    await tester.pumpAndSettle();
 
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byIcon(Icons.menu), findsNothing);
