@@ -4,7 +4,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(26);
+select plan(30);
 
 -- Fixtures -----------------------------------------------------------------
 
@@ -559,6 +559,118 @@ select is(
   0::bigint,
   'pharmacy_stock_updates has no update/delete policy'
 );
+
+-- AAL enforcement ----------------------------------------------------------
+
+select set_config(
+  'request.jwt.claims',
+  jsonb_build_object(
+    'sub', '55555555-5555-5555-5555-555555555555',
+    'role', 'authenticated',
+    'aal', 'aal1'
+  )::text,
+  true
+);
+set local role authenticated;
+
+select throws_ok(
+  'select public.portal_me()',
+  '42501',
+  'mfa_required',
+  'aal1 portal_me raises mfa_required'
+);
+
+reset role;
+
+select lives_ok(
+  $test$
+  do $do$
+  declare
+    v_value_before   jsonb;
+    v_updated_before timestamptz;
+    v_audit_before   bigint;
+    v_value_after    jsonb;
+    v_updated_after  timestamptz;
+    v_audit_after    bigint;
+  begin
+    select value, updated_at
+      into v_value_before, v_updated_before
+    from public.portal_settings
+    where key = 'dashboard.min_group_size';
+
+    select count(*) into v_audit_before from public.portal_audit_log;
+
+    perform set_config(
+      'request.jwt.claims',
+      jsonb_build_object(
+        'sub', '55555555-5555-5555-5555-555555555555',
+        'role', 'authenticated',
+        'aal', 'aal1'
+      )::text,
+      true
+    );
+    execute 'set local role authenticated';
+
+    begin
+      perform public.portal_settings_set(
+        'dashboard.min_group_size',
+        '12'::jsonb,
+        gen_random_uuid()
+      );
+      raise exception 'aal1 settings write unexpectedly succeeded';
+    exception
+      when sqlstate '42501' then
+        if sqlerrm <> 'mfa_required' then
+          raise exception 'expected mfa_required, got %', sqlerrm;
+        end if;
+    end;
+
+    execute 'reset role';
+
+    select value, updated_at
+      into v_value_after, v_updated_after
+    from public.portal_settings
+    where key = 'dashboard.min_group_size';
+
+    select count(*) into v_audit_after from public.portal_audit_log;
+
+    if v_value_after is distinct from v_value_before
+       or v_updated_after is distinct from v_updated_before
+       or v_audit_after <> v_audit_before then
+      raise exception 'aal1 settings write changed data';
+    end if;
+  end
+  $do$;
+  $test$,
+  'aal1 portal_settings_set raises mfa_required and changes nothing'
+);
+
+select set_config(
+  'request.jwt.claims',
+  jsonb_build_object(
+    'sub', '55555555-5555-5555-5555-555555555555',
+    'role', 'authenticated',
+    'aal', 'aal2'
+  )::text,
+  true
+);
+set local role authenticated;
+
+select is(
+  (
+    select array_agg(k order by k)
+    from jsonb_object_keys(public.portal_me()) k
+  ),
+  array['display_name', 'id', 'is_active', 'mfa_enrolled', 'permissions', 'role'],
+  'aal2 portal_me returns exactly the documented keys'
+);
+
+select lives_ok(
+  'select * from public.portal_approvals_queue()',
+  'aal2 portal_approvals_queue succeeds'
+);
+
+reset role;
 
 select * from finish();
 rollback;
