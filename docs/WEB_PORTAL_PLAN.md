@@ -182,6 +182,15 @@ own proposal. A curator can propose but never review or publish.
   `admin.wafra.app`), with `noindex`, HSTS, a strict CSP, `frame-ancestors
   'none'`, and no third-party analytics or advertising scripts. An IP allowlist
   or VPN is recommended for the pilot.
+- **Owner bootstrap.** No owner account is seeded in a hosted project. In the
+  Supabase dashboard, create the auth user under Authentication > Users (the
+  email and password are entered there, never in git). The SQL editor runs with
+  elevated rights: insert the matching `portal_users` row only after the auth
+  user exists, and copy its UUID exactly. Use `role = 'owner'` and
+  `is_active = true`. For local development only,
+  `supabase/scripts/seed_local_owner.ps1` creates `owner@wafra.local`; run it
+  after each `supabase db reset`. It reads the password from
+  `WAFRA_LOCAL_OWNER_PASSWORD` (see `.env.example`), which is never committed.
 
 ### 2.6 PII access rules
 
