@@ -2073,6 +2073,23 @@ has a recommendation, but none is silently assumed.
     `portal_pharmacy_update` and `portal_catalogue_issue_update` when those
     functions land in Phase B. Phase A covers `portal_settings_set` and
     `portal_approval_decide`.
+18. **Real TOTP/AAL end-to-end test.** The pgTAP AAL tests (27–30) simulate
+    `request.jwt.claims` with `set_config`; they prove the database functions
+    read and enforce the `aal` claim, not that GoTrue issues `aal2` only after
+    a real TOTP verification. The real check was run manually against the local
+    stack in Phase B Step 4: password sign-in produced `aal1`; `portal_me` was
+    refused with HTTP 403, code `42501`, `mfa_required`; a TOTP factor was
+    enrolled and verified with a generated code; the new JWT was `aal2` with
+    `amr=password,totp`; a token refresh kept `aal2`; `portal_me` succeeded;
+    and the factor was removed afterwards. This is not automated in CI yet.
+    Add it to the release checklist or an integration suite before launch. Do
+    not read "AAL tests pass" as "MFA works end to end".
+
+    A manual browser check with a physical phone authenticator is still
+    outstanding before Phase B Step 5. It must record the phone/device and
+    authenticator app, the browser, that the 25-minute idle warning appears,
+    and that sign-out happens at 30 minutes. The widget tests use a fake clock
+    and do not prove the real browser timers.
 
 ---
 
