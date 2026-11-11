@@ -344,6 +344,11 @@ portal_settings_get(p_key text) returns jsonb
 portal_settings_set(p_key text, p_value jsonb, p_request_id uuid) returns void
 ```
 
+`portal_settings_get` returns
+`{ "key": text, "value": jsonb, "updated_at": timestamptz }`. The `updated_at`
+value is the optimistic-concurrency token that `portal_settings_set` expects;
+a settings form must send it back unchanged as `p_expected_updated_at`.
+
 `portal_audit_write` is internal: execute is revoked from `public` and
 `authenticated`. `portal_audit_guard` is the internal trigger that rejects
 update/delete on `portal_audit_log` for client roles; it is not callable by
@@ -417,6 +422,52 @@ profile already verified at a different pharmacy
 (`already_verified_elsewhere`). `portal_approval_detail` requires
 `approvals.read`; a non-null `p_reveal_reason` additionally requires
 `approvals.reveal_contact`.
+
+`portal_approval_detail` returns a JSON object with exactly these keys.
+
+| Path | JSON type | Notes |
+| --- | --- | --- |
+| `profile.id` | string (uuid) | |
+| `profile.display_name` | string or null | |
+| `profile.phone` | string or null | Full E.164 only with a reveal reason; otherwise masked |
+| `profile.phone_masked` | string or null | Always masked |
+| `profile.role` | string | `patient` or `pharmacist` |
+| `profile.role_confirmed_at` | string (timestamptz) or null | |
+| `profile.pharmacy_id` | string or null | |
+| `profile.pharmacy_verified` | boolean | |
+| `profile.pharmacy_verified_at` | string (timestamptz) or null | |
+| `profile.created_at` | string (timestamptz) | |
+| `profile.updated_at` | string (timestamptz) | |
+| `requests[].id` | string (uuid) | |
+| `requests[].profile_id` | string (uuid) | |
+| `requests[].pharmacy_id` | string or null | |
+| `requests[].pharmacy_name` | string or null | |
+| `requests[].status` | string | `pending`, `needs_info`, `approved`, `rejected`, `withdrawn` |
+| `requests[].source` | string | `request` or `legacy` |
+| `requests[].evidence_url` | string or null | |
+| `requests[].note` | string or null | |
+| `requests[].submitted_at` | string (timestamptz) | |
+| `requests[].reviewed_by` | string (uuid) or null | |
+| `requests[].reviewed_at` | string (timestamptz) or null | |
+| `requests[].review_note` | string or null | |
+| `audit[].id` | number (bigint) | |
+| `audit[].occurred_at` | string (timestamptz) | |
+| `audit[].actor_id` | string (uuid) or null | |
+| `audit[].actor_name` | string or null | |
+| `audit[].actor_role` | string or null | `owner`, `admin`, `reviewer`, `curator`, `analyst` |
+| `audit[].action` | string | |
+| `audit[].entity_type` | string | |
+| `audit[].entity_id` | string or null | |
+| `audit[].before` | object (jsonb) or null | |
+| `audit[].after` | object (jsonb) or null | |
+| `audit[].note` | string or null | |
+| `audit[].outcome` | string | `success` or `failure` |
+
+`requests` is ordered by `submitted_at desc, id desc`. `audit` contains the
+latest 50 `portal_audit_log` rows with `entity_type = 'profile'` and
+`entity_id = profile_id`, ordered by `occurred_at desc, id desc`. `phone` is
+the full E.164 value only when `p_reveal_reason` is non-null and the caller
+holds `approvals.reveal_contact`; otherwise it equals `phone_masked`.
 
 #### 3.3.4 Directory
 
@@ -1170,6 +1221,8 @@ without it.
 - Deactivate/reactivate; no self-deactivation; deactivation revokes sessions.
 - Settings (owner only): `dashboard.min_group_size` (minimum 10),
   `export.retention_days` (minimum 7), `audit.retention_days` (minimum 365).
+  - Reads use `portal_settings_get`, which returns `{ key, value, updated_at }`;
+    the form sends `updated_at` back as `p_expected_updated_at`.
 - Every change is audited.
 
 **Backend.**
@@ -2002,6 +2055,15 @@ has a recommendation, but none is silently assumed.
     app sees verification on its next profile fetch.
 15. **Hash-chain audit evidence.** Optional hardening; decide before a
     regulated audit requirement appears.
+16. **Mobile verification-request submission.** The portal table and approval
+    functions exist, but no mobile-side insert or Edge Function is defined in
+    `0001`–`0017`. Without it, no real pharmacist can enter the approval queue;
+    Phase A relies on legacy rows. This is a blocker for the pilot, not for
+    Stage 2.
+17. **Deferred stale-row tests.** Add stale-row tests for
+    `portal_pharmacy_update` and `portal_catalogue_issue_update` when those
+    functions land in Phase B. Phase A covers `portal_settings_set` and
+    `portal_approval_decide`.
 
 ---
 
