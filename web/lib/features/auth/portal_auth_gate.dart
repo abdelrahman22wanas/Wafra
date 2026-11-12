@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../shell/portal_shell.dart';
 import 'login_page.dart';
+import 'portal_access_page.dart';
 import 'portal_auth_controller.dart';
 import 'totp_challenge_page.dart';
 import 'totp_enrollment_page.dart';
@@ -44,6 +45,18 @@ class PortalAuthGate extends StatelessWidget {
               controller: controller,
               locale: locale,
               onLocaleChanged: onLocaleChanged,
+            ),
+          PortalAuthStage.noAccess => PortalAccessPage(
+              controller: controller,
+              locale: locale,
+              onLocaleChanged: onLocaleChanged,
+              retryable: false,
+            ),
+          PortalAuthStage.accessCheckFailed => PortalAccessPage(
+              controller: controller,
+              locale: locale,
+              onLocaleChanged: onLocaleChanged,
+              retryable: true,
             ),
           PortalAuthStage.ready => Listener(
               behavior: HitTestBehavior.translucent,

@@ -493,6 +493,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The code must be 6 digits.'**
   String get portalAuthCodeInvalidLength;
+
+  /// Title when portal_me refuses the account
+  ///
+  /// In en, this message translates to:
+  /// **'No portal access'**
+  String get portalAuthNoAccessTitle;
+
+  /// Neutral no-access explanation that does not reveal the reason
+  ///
+  /// In en, this message translates to:
+  /// **'This account is not authorized to use the portal. Sign out and use an approved account.'**
+  String get portalAuthNoAccessBody;
+
+  /// Title when the portal_me access check cannot be completed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify portal access'**
+  String get portalAuthAccessErrorTitle;
+
+  /// Retryable access-check error that does not reveal the reason
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not be reached. Check your connection and try again.'**
+  String get portalAuthAccessErrorBody;
+
+  /// Retry button for a failed access check
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get portalAuthAccessRetry;
 }
 
 class _AppLocalizationsDelegate

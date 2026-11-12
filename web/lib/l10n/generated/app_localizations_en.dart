@@ -226,4 +226,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get portalAuthCodeInvalidLength => 'The code must be 6 digits.';
+
+  @override
+  String get portalAuthNoAccessTitle => 'No portal access';
+
+  @override
+  String get portalAuthNoAccessBody =>
+      'This account is not authorized to use the portal. Sign out and use an approved account.';
+
+  @override
+  String get portalAuthAccessErrorTitle => 'Could not verify portal access';
+
+  @override
+  String get portalAuthAccessErrorBody =>
+      'The server could not be reached. Check your connection and try again.';
+
+  @override
+  String get portalAuthAccessRetry => 'Try again';
 }

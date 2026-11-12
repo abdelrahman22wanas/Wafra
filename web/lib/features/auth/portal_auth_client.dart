@@ -54,6 +54,17 @@ enum PortalAuthError {
   generic,
 }
 
+/// Result of asking the database whether the session may enter the portal.
+///
+/// [denied] covers a missing portal user, an inactive user or any other
+/// non-network refusal. The UI must not reveal which one it was.
+enum PortalAccessResult {
+  granted,
+  mfaRequired,
+  denied,
+  retryable,
+}
+
 class PortalAuthException implements Exception {
   const PortalAuthException(this.error);
 
@@ -78,6 +89,9 @@ abstract class PortalAuthClient {
 
   /// Reads the current session, AAL and TOTP factors.
   Future<PortalSession> readSession();
+
+  /// Calls `portal_me` and classifies the result without exposing the reason.
+  Future<PortalAccessResult> checkPortalAccess();
 
   /// Creates a new TOTP factor and returns its QR URI and secret.
   Future<PortalTotpEnrollment> enrollTotp();

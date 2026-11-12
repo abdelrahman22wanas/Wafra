@@ -11,6 +11,7 @@ class FakePortalAuthClient implements PortalAuthClient {
     this.failEnrollment = false,
     this.expectedCode = '123456',
     this.signedInAt,
+    this.portalAccess = PortalAccessResult.granted,
   });
 
   bool hasSession;
@@ -21,10 +22,12 @@ class FakePortalAuthClient implements PortalAuthClient {
   bool failEnrollment;
   String expectedCode;
   DateTime? signedInAt;
+  PortalAccessResult portalAccess;
 
   int restoreCalls = 0;
   int signInCalls = 0;
   int readSessionCalls = 0;
+  int accessCheckCalls = 0;
   int enrollCalls = 0;
   int verifyEnrollmentCalls = 0;
   int challengeCalls = 0;
@@ -71,6 +74,12 @@ class FakePortalAuthClient implements PortalAuthClient {
       totpFactorId: hasVerifiedTotp ? 'factor-1' : null,
       signedInAt: signedInAt,
     );
+  }
+
+  @override
+  Future<PortalAccessResult> checkPortalAccess() async {
+    accessCheckCalls++;
+    return portalAccess;
   }
 
   @override

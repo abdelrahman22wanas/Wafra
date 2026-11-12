@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "portalAppTitle": "إدارة وفرا",
+  "portalAppTitle": "إدارة وفرة",
   "@portalAppTitle": {
     "description": "Name of the admin web portal"
   },
@@ -263,5 +263,25 @@
   "portalAuthCodeInvalidLength": "يجب أن يتكون الرمز من 6 أرقام.",
   "@portalAuthCodeInvalidLength": {
     "description": "TOTP validation for a code that is not six digits"
+  },
+  "portalAuthNoAccessTitle": "لا يمكن الوصول إلى البوابة",
+  "@portalAuthNoAccessTitle": {
+    "description": "Title when portal_me refuses the account"
+  },
+  "portalAuthNoAccessBody": "هذا الحساب غير مصرّح له بالوصول إلى البوابة. سجّل الخروج واستخدم حسابًا معتمدًا.",
+  "@portalAuthNoAccessBody": {
+    "description": "Neutral no-access explanation that does not reveal the reason"
+  },
+  "portalAuthAccessErrorTitle": "تعذّر التحقق من صلاحية الوصول",
+  "@portalAuthAccessErrorTitle": {
+    "description": "Title when the portal_me access check cannot be completed"
+  },
+  "portalAuthAccessErrorBody": "تعذّر الاتصال بالخادم. تحقق من الشبكة وحاول مرة أخرى.",
+  "@portalAuthAccessErrorBody": {
+    "description": "Retryable access-check error that does not reveal the reason"
+  },
+  "portalAuthAccessRetry": "إعادة المحاولة",
+  "@portalAuthAccessRetry": {
+    "description": "Retry button for a failed access check"
   }
 }

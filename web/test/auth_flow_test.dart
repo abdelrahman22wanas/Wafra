@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wafra_admin/core/config/portal_config.dart';
 import 'package:wafra_admin/features/auth/portal_auth_client.dart';
+import 'package:wafra_admin/features/shell/portal_shell.dart';
 
 import 'fakes/fake_portal_auth_client.dart';
 import 'fakes/fake_portal_clock.dart';
@@ -141,6 +142,7 @@ void main() {
 
     expect(find.byKey(const Key('authChallengeScreen')), findsOneWidget);
     expect(find.byKey(const Key('portalPageTitle')), findsNothing);
+    expect(client.accessCheckCalls, 0);
 
     await tester.enterText(find.byKey(const Key('totpCode')), '123456');
     await tester.tap(find.byKey(const Key('totpVerify')));
@@ -149,6 +151,84 @@ void main() {
     expect(find.byKey(const Key('portalPageTitle')), findsOneWidget);
     expect(client.level, PortalAssuranceLevel.aal2);
     expect(client.challengeCalls, 1);
+  });
+
+  testWidgets('aal2 with no portal role sees no-access, not the shell',
+      (tester) async {
+    final client = _aal2Client()
+      ..portalAccess = PortalAccessResult.denied;
+
+    await tester.pumpWidget(buildTestApp(client: client));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('authNoAccessScreen')), findsOneWidget);
+    expect(find.byKey(const Key('noAccessSignOut')), findsOneWidget);
+    expect(find.byKey(const Key('portalPageTitle')), findsNothing);
+    expect(find.byType(PortalShell), findsNothing);
+    expect(client.accessCheckCalls, 1);
+
+    await tester.tap(find.byKey(const Key('noAccessSignOut')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('authLoginScreen')), findsOneWidget);
+    expect(client.signOutCalls, 1);
+  });
+
+  testWidgets('aal2 inactive portal user sees no-access, not the shell',
+      (tester) async {
+    final client = _aal2Client()
+      ..portalAccess = PortalAccessResult.denied;
+
+    await tester.pumpWidget(buildTestApp(client: client));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('authNoAccessScreen')), findsOneWidget);
+    expect(find.byKey(const Key('portalPageTitle')), findsNothing);
+    expect(find.byType(PortalShell), findsNothing);
+    expect(client.accessCheckCalls, 1);
+  });
+
+  testWidgets('portal_me mfa_required returns to the TOTP challenge',
+      (tester) async {
+    final client = _aal2Client()
+      ..portalAccess = PortalAccessResult.mfaRequired;
+
+    await tester.pumpWidget(buildTestApp(client: client));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('authChallengeScreen')), findsOneWidget);
+    expect(find.byKey(const Key('portalPageTitle')), findsNothing);
+    expect(find.byType(PortalShell), findsNothing);
+    expect(client.accessCheckCalls, 1);
+
+    client.portalAccess = PortalAccessResult.granted;
+    await tester.enterText(find.byKey(const Key('totpCode')), '123456');
+    await tester.tap(find.byKey(const Key('totpVerify')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('portalPageTitle')), findsOneWidget);
+    expect(client.accessCheckCalls, 2);
+  });
+
+  testWidgets('portal_me network failure shows a retryable error and retries',
+      (tester) async {
+    final client = _aal2Client()
+      ..portalAccess = PortalAccessResult.retryable;
+
+    await tester.pumpWidget(buildTestApp(client: client));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('authAccessErrorScreen')), findsOneWidget);
+    expect(find.byKey(const Key('accessRetry')), findsOneWidget);
+    expect(find.byKey(const Key('portalPageTitle')), findsNothing);
+    expect(find.byType(PortalShell), findsNothing);
+
+    client.portalAccess = PortalAccessResult.granted;
+    await tester.tap(find.byKey(const Key('accessRetry')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('portalPageTitle')), findsOneWidget);
+    expect(client.accessCheckCalls, 2);
   });
 
   testWidgets('invalid TOTP code keeps the challenge open', (tester) async {

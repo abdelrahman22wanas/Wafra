@@ -86,6 +86,24 @@ class SupabasePortalAuthClient implements PortalAuthClient {
   }
 
   @override
+  Future<PortalAccessResult> checkPortalAccess() async {
+    try {
+      await _client.rpc('portal_me');
+      return PortalAccessResult.granted;
+    } on PostgrestException catch (error) {
+      if (error.code == '42501' && error.message == 'mfa_required') {
+        return PortalAccessResult.mfaRequired;
+      }
+      if (error.code == '42501' || error.code == 'P0002') {
+        return PortalAccessResult.denied;
+      }
+      return PortalAccessResult.retryable;
+    } catch (_) {
+      return PortalAccessResult.retryable;
+    }
+  }
+
+  @override
   Future<PortalTotpEnrollment> enrollTotp() async {
     try {
       final factors = await _client.auth.mfa.listFactors();

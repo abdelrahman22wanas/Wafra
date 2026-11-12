@@ -263,5 +263,25 @@
   "portalAuthCodeInvalidLength": "The code must be 6 digits.",
   "@portalAuthCodeInvalidLength": {
     "description": "TOTP validation for a code that is not six digits"
+  },
+  "portalAuthNoAccessTitle": "No portal access",
+  "@portalAuthNoAccessTitle": {
+    "description": "Title when portal_me refuses the account"
+  },
+  "portalAuthNoAccessBody": "This account is not authorized to use the portal. Sign out and use an approved account.",
+  "@portalAuthNoAccessBody": {
+    "description": "Neutral no-access explanation that does not reveal the reason"
+  },
+  "portalAuthAccessErrorTitle": "Could not verify portal access",
+  "@portalAuthAccessErrorTitle": {
+    "description": "Title when the portal_me access check cannot be completed"
+  },
+  "portalAuthAccessErrorBody": "The server could not be reached. Check your connection and try again.",
+  "@portalAuthAccessErrorBody": {
+    "description": "Retryable access-check error that does not reveal the reason"
+  },
+  "portalAuthAccessRetry": "Try again",
+  "@portalAuthAccessRetry": {
+    "description": "Retry button for a failed access check"
   }
 }

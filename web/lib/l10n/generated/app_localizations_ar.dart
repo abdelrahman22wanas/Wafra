@@ -10,7 +10,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get portalAppTitle => 'إدارة وفرا';
+  String get portalAppTitle => 'إدارة وفرة';
 
   @override
   String get portalAppTagline => 'بوابة العمليات';
@@ -223,4 +223,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get portalAuthCodeInvalidLength => 'يجب أن يتكون الرمز من 6 أرقام.';
+
+  @override
+  String get portalAuthNoAccessTitle => 'لا يمكن الوصول إلى البوابة';
+
+  @override
+  String get portalAuthNoAccessBody =>
+      'هذا الحساب غير مصرّح له بالوصول إلى البوابة. سجّل الخروج واستخدم حسابًا معتمدًا.';
+
+  @override
+  String get portalAuthAccessErrorTitle => 'تعذّر التحقق من صلاحية الوصول';
+
+  @override
+  String get portalAuthAccessErrorBody =>
+      'تعذّر الاتصال بالخادم. تحقق من الشبكة وحاول مرة أخرى.';
+
+  @override
+  String get portalAuthAccessRetry => 'إعادة المحاولة';
 }

@@ -10,6 +10,8 @@ enum PortalAuthStage {
   signedOut,
   enrollmentRequired,
   challengeRequired,
+  noAccess,
+  accessCheckFailed,
   ready,
 }
 
@@ -172,6 +174,27 @@ class PortalAuthController extends ChangeNotifier {
     }
   }
 
+  /// Retries a failed `portal_me` check after a network or server error.
+  Future<void> retryAccessCheck() async {
+    if (_stage != PortalAuthStage.accessCheckFailed) {
+      return;
+    }
+
+    _error = null;
+    _busy = true;
+    _notify();
+
+    try {
+      await _evaluateSession();
+    } catch (_) {
+      _stopTicker();
+      _setStage(PortalAuthStage.accessCheckFailed);
+    } finally {
+      _busy = false;
+      _notify();
+    }
+  }
+
   Future<void> signOut({PortalSignOutReason? reason}) async {
     _resetSession();
     _signOutReason = reason;
@@ -255,10 +278,7 @@ class PortalAuthController extends ChangeNotifier {
     }
 
     if (session.level == PortalAssuranceLevel.aal2) {
-      _lastActivity = clock.now();
-      _idleWarning = false;
-      _setStage(PortalAuthStage.ready);
-      _startTicker();
+      await _checkPortalAccess();
       return;
     }
 
@@ -268,6 +288,38 @@ class PortalAuthController extends ChangeNotifier {
     } else {
       _setStage(PortalAuthStage.enrollmentRequired);
       await _beginEnrollment();
+    }
+  }
+
+  Future<void> _checkPortalAccess() async {
+    PortalAccessResult access;
+    try {
+      access = await client.checkPortalAccess();
+    } catch (_) {
+      _stopTicker();
+      _setStage(PortalAuthStage.accessCheckFailed);
+      return;
+    }
+
+    switch (access) {
+      case PortalAccessResult.granted:
+        _lastActivity = clock.now();
+        _idleWarning = false;
+        _setStage(PortalAuthStage.ready);
+        _startTicker();
+        return;
+      case PortalAccessResult.mfaRequired:
+        _stopTicker();
+        _setStage(PortalAuthStage.challengeRequired);
+        return;
+      case PortalAccessResult.denied:
+        _stopTicker();
+        _setStage(PortalAuthStage.noAccess);
+        return;
+      case PortalAccessResult.retryable:
+        _stopTicker();
+        _setStage(PortalAuthStage.accessCheckFailed);
+        return;
     }
   }
 
