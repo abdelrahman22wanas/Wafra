@@ -4,7 +4,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(31);
+select plan(32);
 
 -- Fixtures -----------------------------------------------------------------
 
@@ -675,6 +675,23 @@ select is(
 select lives_ok(
   'select * from public.portal_approvals_queue()',
   'aal2 portal_approvals_queue succeeds'
+);
+
+-- An inactive portal user cannot use portal permissions --------------------
+
+reset role;
+
+update public.portal_users
+   set is_active = false
+ where id = '55555555-5555-5555-5555-555555555555';
+
+set local role authenticated;
+
+select throws_ok(
+  'select * from public.portal_approvals_queue()',
+  '42501',
+  'permission_denied',
+  'aal2 inactive owner cannot read approvals queue'
 );
 
 reset role;
