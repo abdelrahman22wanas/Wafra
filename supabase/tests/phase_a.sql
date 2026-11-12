@@ -4,7 +4,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(30);
+select plan(31);
 
 -- Fixtures -----------------------------------------------------------------
 
@@ -578,6 +578,13 @@ select throws_ok(
   '42501',
   'mfa_required',
   'aal1 portal_me raises mfa_required'
+);
+
+select throws_ok(
+  'select public.portal_has_permission(''portal.access'')',
+  '42501',
+  'permission denied for function portal_has_permission',
+  'aal1 cannot execute the internal portal_has_permission helper'
 );
 
 reset role;
