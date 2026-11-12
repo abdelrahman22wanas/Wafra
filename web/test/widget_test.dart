@@ -25,7 +25,7 @@ void main() {
     await tester.pumpWidget(buildTestApp(client: _signedInClient()));
     await tester.pumpAndSettle();
 
-    expect(find.text('إدارة وفرا'), findsOneWidget);
+    expect(find.text('إدارة وفرة'), findsOneWidget);
     expect(find.text('لم يتم تنفيذه بعد'), findsOneWidget);
     expect(_pageTitle(tester), 'تسجيل الدخول');
     expect(find.byKey(const Key('portalSignOut')), findsOneWidget);
