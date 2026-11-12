@@ -44,6 +44,11 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Generated desktop platform folders (this is a web-only project)
+/linux/
+/macos/
+/windows/
+
 # Local environment and secrets
 .env
 .env.*
