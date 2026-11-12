@@ -2091,6 +2091,10 @@ has a recommendation, but none is silently assumed.
     and that sign-out happens at 30 minutes. The widget tests use a fake clock
     and do not prove the real browser timers.
 
+    Partial Chrome timer run (disposable no-role account): aborted before the 25-minute warning. No warning or reset result recorded. 30-minute sign-out not claimed. Browser, server and test account cleaned up. Item 18 remains open.
+
+    e0955ed fails widget_test.dart in isolation (title expectation fixed in 660488d). Branch HEAD is green. History not rewritten.
+
 ---
 
 ## Appendix A — New table DDL sketches
