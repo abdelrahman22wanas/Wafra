@@ -47,4 +47,37 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('recent_searches_v1'), isNull);
   });
+
+  test('adding a search preserves existing entries', () async {
+    SharedPreferences.setMockInitialValues({
+      'recent_searches_v2': ['Panadol Extra', 'Augmentin'],
+    });
+    final c = container();
+    addTearDown(c.dispose);
+
+    await c.read(recentSearchesProvider.future);
+    await c.read(recentSearchesProvider.notifier).addSearch('Brufen');
+
+    expect(await c.read(recentSearchesProvider.future), [
+      'Brufen',
+      'Panadol Extra',
+      'Augmentin',
+    ]);
+  });
+
+  test('removing a search preserves the other entries', () async {
+    SharedPreferences.setMockInitialValues({
+      'recent_searches_v2': ['Panadol Extra', 'Augmentin', 'Brufen'],
+    });
+    final c = container();
+    addTearDown(c.dispose);
+
+    await c.read(recentSearchesProvider.future);
+    await c.read(recentSearchesProvider.notifier).removeSearch('Augmentin');
+
+    expect(await c.read(recentSearchesProvider.future), [
+      'Panadol Extra',
+      'Brufen',
+    ]);
+  });
 }
