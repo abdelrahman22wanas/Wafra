@@ -382,6 +382,9 @@ on-device models, all ABIs — works offline).
   Riverpod.
 
 ## Ask-first / open items
+- Platform scope: Android is the supported pilot target. The `web/` target is a
+  mock-data UI preview (it always uses `MockCatalogRepository`), and iOS is not
+  configured (no `ios/` directory).
 - Android `applicationId` / `namespace` is still the placeholder `com.example.wafra`
   (cannot change after publishing).
 - Launcher icon and Cairo font files are still placeholders.

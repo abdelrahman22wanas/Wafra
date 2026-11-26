@@ -7,6 +7,13 @@ equivalent medicines with the same active ingredient. Pilot city: Kafr Az-Zayyat
 Phase 1: real medicine data (Egyptian drug database, CC0), with **mock
 pharmacies and stock reports** (clearly labelled in the app).
 
+## Platforms
+
+- **Android** is the supported pilot target (release APKs are built for it).
+- **Web** exists as a UI preview and always uses the in-memory **mock** catalog;
+  it does not use the bundled 25k-row SQLite database.
+- **iOS** is not configured yet (there is no `ios/` directory).
+
 ## Data
 
 Medicines come from the bundled Egyptian drug database (CC0), built offline into
