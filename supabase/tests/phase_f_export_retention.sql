@@ -11,7 +11,22 @@
 
 \set ON_ERROR_STOP on
 
-select plan(8);
+select plan(9);
+
+-- Fixture: an owner used by the authorize-expiry check.
+do $$
+declare
+  v_owner uuid := 'f0000000-0000-4000-8000-f00000000009'::uuid;
+begin
+  insert into auth.users (id, phone, aud, created_at, updated_at)
+  values (v_owner, '+201000000209', 'authenticated', now(), now())
+  on conflict (id) do nothing;
+
+  insert into public.portal_users (id, display_name, role, is_active)
+  values (v_owner, 'Phase F Owner', 'owner', true)
+  on conflict (id) do nothing;
+end;
+$$;
 
 -- ============================================================================
 -- Helpers
@@ -162,3 +177,48 @@ select ok(
 select ok(
   pg_temp.pf_auth_denied(),
   'purge: authenticated cannot execute the retention function');
+
+-- ============================================================================
+-- Download authorization refuses an overdue ready job (0026)
+-- ============================================================================
+
+create or replace function pg_temp.pf_authorize_expired()
+returns text
+language plpgsql as $$
+declare
+  v_owner uuid := 'f0000000-0000-4000-8000-f00000000009'::uuid;
+  v_err text;
+begin
+  reset role;
+  insert into public.portal_export_jobs
+    (id, kind, status, requested_by, filters, storage_path, checksum,
+     created_at, completed_at, expires_at)
+  values
+    ('f0000000-0000-4000-8000-f00000000010', 'directory_csv', 'ready',
+     v_owner, '{}'::jsonb, 'portal-exports/f10.csv', 'ck10',
+     now() - interval '10 days', now() - interval '10 days', now() - interval '1 day')
+  on conflict (id) do update
+    set status = 'ready',
+        requested_by = excluded.requested_by,
+        storage_path = excluded.storage_path,
+        checksum = excluded.checksum,
+        expires_at = excluded.expires_at;
+
+  begin
+    perform set_config('request.jwt.claims',
+      json_build_object('sub', v_owner, 'aal', 'aal2')::text, true);
+    set local role authenticated;
+    perform public.portal_export_authorize(
+      'f0000000-0000-4000-8000-f00000000010', null);
+    v_err := 'no_error';
+  exception when others then
+    v_err := sqlstate;
+  end;
+  reset role;
+  return v_err;
+end $$;
+
+select is(
+  pg_temp.pf_authorize_expired(),
+  '42501',
+  'authorize: an overdue ready job is refused before the purge runs');
