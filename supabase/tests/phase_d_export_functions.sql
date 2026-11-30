@@ -34,11 +34,13 @@ begin
     (v_admin, 'Phase D Admin', 'admin', true)
   on conflict (id) do nothing;
 
-  -- Idempotency: clear any export jobs left by a previous `supabase test db`
-  -- run so the rate-limit and one-running rules start fresh. (test db does
-  -- not roll back between runs.) The audit log is append-only by design, so
-  -- only the export queue is cleaned.
-  delete from public.portal_export_jobs where requested_by in (v_owner, v_admin);
+  -- Idempotency: the export queue has no production seed and this file owns it
+  -- for the duration of the run, so clear every job left by a previous
+  -- `supabase test db` run. (test db does not roll back between runs.) The
+  -- audit log is append-only by design, so only the export queue is cleaned.
+  -- Clearing all rows keeps the portal_export_list count assertion
+  -- deterministic even though an owner sees every user's jobs.
+  delete from public.portal_export_jobs;
 end;
 $$;
 
