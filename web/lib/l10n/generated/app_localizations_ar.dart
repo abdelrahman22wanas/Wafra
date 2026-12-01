@@ -239,6 +239,94 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر الاتصال بالخادم. تحقق من الشبكة وحاول مرة أخرى.';
 
   @override
++  @override
+  String get curationUnavailable => "خدمة المراجعة الدوائية غير مهيأة في هذا الإصدار.";
+  @override
+  String get curationLoadError => "تعذر تحميل مقترحات المراجعة الدوائية.";
+  @override
+  String get curationDetailError => "تعذر تحميل تفاصيل هذا المقترح.";
+  @override
+  String get curationRxStatus => "حالة الصرف";
+  @override
+  String get curationEquivalence => "تكافؤ الأدوية";
+  @override
+  String get curationProposals => "مقترحات المراجعة";
+  @override
+  String get curationNewProposal => "مقترح جديد";
+  @override
+  String get curationNoProposals => "لا توجد مقترحات.";
+  @override
+  String get curationDraft => "مسودة";
+  @override
+  String get curationSubmitted => "مُرسل للمراجعة";
+  @override
+  String get curationApproved => "مقبول";
+  @override
+  String get curationRejected => "مرفوض";
+  @override
+  String get curationPublished => "منشور";
+  @override
+  String get curationWithdrawn => "مسحوب";
+  @override
+  String get curationProposedBy => "قدمه";
+  @override
+  String get curationBundleVersion => "إصدار الحزمة";
+  @override
+  String get curationTitle => "العنوان (ثلاثة أحرف على الأقل)";
+  @override
+  String get curationRationale => "المبرر";
+  @override
+  String get curationAddItem => "إضافة عنصر";
+  @override
+  String get curationItemType => "نوع التغيير";
+  @override
+  String get curationRxSet => "تحديد حالة الصرف";
+  @override
+  String get curationExclude => "استثناء من التكافؤ";
+  @override
+  String get curationPrefer => "تفضيل علامة تجارية";
+  @override
+  String get curationMatchKey => "مفتاح مطابقة الدواء أو العلامة";
+  @override
+  String get curationValueJson => "القيمة (كائن JSON)";
+  @override
+  String get curationSourceUrl => "رابط المصدر (مطلوب لهذا التغيير)";
+  @override
+  String get curationDeleteItem => "حذف العنصر";
+  @override
+  String get curationDeleteItemTitle => "هل تريد حذف هذا العنصر من المسودة؟";
+  @override
+  String get curationSaveError => "تعذر حفظ تغيير المراجعة. تحقق من الصلاحيات وحاول مجدداً.";
+  @override
+  String get curationStaleBase => "يعتمد المقترح على إصدار أقدم. راجع الحزمة المقترحة مقارنة بالإصدار الحالي قبل النشر.";
+  @override
+  String get curationPayloadInvalid => "لم تجتز الحزمة الناتجة التحقق، ولا يمكن نشرها.";
+  @override
+  String get curationItems => "عناصر المقترح";
+  @override
+  String get curationNoItems => "أضف عنصراً واحداً على الأقل قبل الإرسال.";
+  @override
+  String get curationProposedBundle => "معاينة الحزمة الناتجة";
+  @override
+  String get curationSubmit => "إرسال للمراجعة";
+  @override
+  String get curationWithdraw => "سحب المقترح";
+  @override
+  String get curationWithdrawTitle => "هل تريد سحب هذا المقترح؟";
+  @override
+  String get curationApproveTitle => "هل تريد الموافقة على هذا المقترح؟";
+  @override
+  String get curationRejectTitle => "هل تريد رفض هذا المقترح؟";
+  @override
+  String get curationPublishTitle => "هل تريد نشر هذا المقترح المعتمد؟";
+  @override
+  String get curationReviewNoteRequired => "سبب المراجعة (مطلوب)";
+  @override
+  String get curationReviewNoteOptional => "ملاحظة (اختيارية)";
+  @override
+  String get curationReviewApprove => "موافقة";
+  @override
+  String get curationPublish => "نشر الحزمة";
   String get portalAuthAccessRetry => 'إعادة المحاولة';
 
   @override
