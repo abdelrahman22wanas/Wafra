@@ -9,7 +9,7 @@
 
 \set ON_ERROR_STOP on
 
-select plan(8);
+select plan(10);
 
 -- ============================================================================
 -- Fixture: guarantee at least one published release with a correct checksum,
@@ -94,6 +94,21 @@ begin
   return v->>'ok';
 end $$;
 
+create or replace function pg_temp.pe_validate_item(
+  p_kind public.curation_kind,
+  p_type public.curation_item_type,
+  p_key text,
+  p_value jsonb
+)
+returns text
+language plpgsql as $$
+declare v jsonb;
+begin
+  reset role;
+  v := public.portal_validate_curation_item(p_kind, p_type, p_key, p_value);
+  return v->>'ok';
+end $$;
+
 -- ============================================================================
 -- curation_bundle
 -- ============================================================================
@@ -155,3 +170,19 @@ select is(
   }'::jsonb),
   'true',
   'validator accepts a valid payload');
+
+-- ============================================================================
+-- Item validation (regression: 0027 fixed an unescaped string that raised
+-- 42703 instead of returning ok=false for an rx_set without a status)
+-- ============================================================================
+
+select is(
+  pg_temp.pe_validate_item('rx_status', 'rx_set', 'PANADOL', '{}'::jsonb),
+  'false',
+  'item validator: rx_set without status returns ok=false, not a SQL error');
+
+select is(
+  pg_temp.pe_validate_item('rx_status', 'rx_set', 'PANADOL',
+                           '{"status": "otc"}'::jsonb),
+  'true',
+  'item validator: rx_set with a valid status passes');
