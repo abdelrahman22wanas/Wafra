@@ -333,4 +333,75 @@ class AppLocalizationsAr extends AppLocalizations {
   String get approvalRejected => 'مرفوض';
   @override
   String get approvalWithdrawn => 'تم سحب الطلب';
+  @override
+  String get catalogueUnavailable =>
+      "خدمة الدليل الدوائي غير مهيأة في هذا الإصدار.";
+  @override
+  String get catalogueLoadError => "تعذر تحميل بيانات الدليل الدوائي.";
+  @override
+  String get catalogueNoBuilds => "لم يتم نشر أي إصدار من الدليل بعد.";
+  @override
+  String get catalogueBuild => "إصدار الدليل الدوائي";
+  @override
+  String get catalogueVersion => "الإصدار";
+  @override
+  String get catalogueRows => "عدد الأدوية";
+  @override
+  String get catalogueSchema => "إصدار المخطط";
+  @override
+  String get catalogueSource => "مصدر البيانات";
+  @override
+  String get catalogueLicense => "ترخيص المصدر";
+  @override
+  String get catalogueChecksum => "بصمة التحقق";
+  @override
+  String get catalogueQualityMetrics => "مقاييس الجودة";
+  @override
+  String get catalogueNoMetrics => "لا تتوفر مقاييس جودة لهذا الإصدار.";
+  @override
+  String get catalogueNotMeasured => "لم يتم القياس";
+  @override
+  String get catalogueDenominator => "الصفوف التي تم فحصها";
+  @override
+  String get catalogueIssueQueue => "قائمة مشكلات الدليل";
+  @override
+  String get catalogueNewIssue => "مشكلة جديدة";
+  @override
+  String get catalogueMedicineId => "معرّف الدواء (مطلوب)";
+  @override
+  String get catalogueIssueType => "نوع المشكلة (مطلوب)";
+  @override
+  String get catalogueSeverity => "الخطورة";
+  @override
+  String get catalogueMinor => "بسيطة";
+  @override
+  String get catalogueModerate => "متوسطة";
+  @override
+  String get catalogueMajor => "عالية";
+  @override
+  String get catalogueNoteOptional => "ملاحظة (اختيارية)";
+  @override
+  String get catalogueSaveError => "تعذر حفظ التغيير في الدليل.";
+  @override
+  String get catalogueFilterStatus => "تصفية حسب الحالة";
+  @override
+  String get catalogueAllStatuses => "كل الحالات";
+  @override
+  String get catalogueOpen => "مفتوحة";
+  @override
+  String get catalogueTriaged => "قيد المراجعة";
+  @override
+  String get catalogueResolved => "تم حلها";
+  @override
+  String get catalogueWontFix => "لن يتم إصلاحها";
+  @override
+  String get catalogueNoIssues => "لا توجد مشكلات في الدليل.";
+  @override
+  String get catalogueNoMedicineId => "لا يوجد معرّف للدواء";
+  @override
+  String get catalogueAssignedTo => "مسندة إلى";
+  @override
+  String get catalogueMarkTriaged => "وضعها قيد المراجعة";
+  @override
+  String get catalogueResolve => "حل المشكلة";
 }

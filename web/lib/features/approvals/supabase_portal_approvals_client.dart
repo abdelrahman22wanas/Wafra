@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/request_id.dart';
 import 'portal_approvals_client.dart';
 
 class SupabasePortalApprovalsClient implements PortalApprovalsClient {
@@ -45,7 +46,7 @@ class SupabasePortalApprovalsClient implements PortalApprovalsClient {
         'p_decision': decision,
         'p_pharmacy_id': pharmacyId,
         'p_note': note,
-        'p_request_id': null,
+        'p_request_id': newPortalRequestId(),
         'p_expected_updated_at': null,
       },
     );

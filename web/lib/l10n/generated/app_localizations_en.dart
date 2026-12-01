@@ -339,4 +339,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get approvalRejected => 'Rejected';
   @override
   String get approvalWithdrawn => 'Withdrawn';
+  @override
+  String get catalogueUnavailable =>
+      "Catalogue service is not configured for this build.";
+  @override
+  String get catalogueLoadError => "Could not load catalogue data.";
+  @override
+  String get catalogueNoBuilds =>
+      "No catalogue builds have been published yet.";
+  @override
+  String get catalogueBuild => "Catalogue build";
+  @override
+  String get catalogueVersion => "Version";
+  @override
+  String get catalogueRows => "Medicine rows";
+  @override
+  String get catalogueSchema => "Schema version";
+  @override
+  String get catalogueSource => "Source dataset";
+  @override
+  String get catalogueLicense => "Source licence";
+  @override
+  String get catalogueChecksum => "Checksum";
+  @override
+  String get catalogueQualityMetrics => "Quality metrics";
+  @override
+  String get catalogueNoMetrics =>
+      "No quality metrics are available for this build.";
+  @override
+  String get catalogueNotMeasured => "Not measured";
+  @override
+  String get catalogueDenominator => "Rows checked";
+  @override
+  String get catalogueIssueQueue => "Catalogue issue queue";
+  @override
+  String get catalogueNewIssue => "New issue";
+  @override
+  String get catalogueMedicineId => "Medicine ID (required)";
+  @override
+  String get catalogueIssueType => "Issue type (required)";
+  @override
+  String get catalogueSeverity => "Severity";
+  @override
+  String get catalogueMinor => "Minor";
+  @override
+  String get catalogueModerate => "Moderate";
+  @override
+  String get catalogueMajor => "Major";
+  @override
+  String get catalogueNoteOptional => "Note (optional)";
+  @override
+  String get catalogueSaveError => "Could not save the catalogue change.";
+  @override
+  String get catalogueFilterStatus => "Filter by status";
+  @override
+  String get catalogueAllStatuses => "All statuses";
+  @override
+  String get catalogueOpen => "Open";
+  @override
+  String get catalogueTriaged => "Triaged";
+  @override
+  String get catalogueResolved => "Resolved";
+  @override
+  String get catalogueWontFix => "Won't fix";
+  @override
+  String get catalogueNoIssues => "No catalogue issues found.";
+  @override
+  String get catalogueNoMedicineId => "No medicine ID";
+  @override
+  String get catalogueAssignedTo => "Assigned to";
+  @override
+  String get catalogueMarkTriaged => "Mark as triaged";
+  @override
+  String get catalogueResolve => "Resolve";
 }

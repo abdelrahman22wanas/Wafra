@@ -569,6 +569,41 @@ abstract class AppLocalizations {
   String get approvalApproved;
   String get approvalRejected;
   String get approvalWithdrawn;
+  String get catalogueUnavailable;
+  String get catalogueLoadError;
+  String get catalogueNoBuilds;
+  String get catalogueBuild;
+  String get catalogueVersion;
+  String get catalogueRows;
+  String get catalogueSchema;
+  String get catalogueSource;
+  String get catalogueLicense;
+  String get catalogueChecksum;
+  String get catalogueQualityMetrics;
+  String get catalogueNoMetrics;
+  String get catalogueNotMeasured;
+  String get catalogueDenominator;
+  String get catalogueIssueQueue;
+  String get catalogueNewIssue;
+  String get catalogueMedicineId;
+  String get catalogueIssueType;
+  String get catalogueSeverity;
+  String get catalogueMinor;
+  String get catalogueModerate;
+  String get catalogueMajor;
+  String get catalogueNoteOptional;
+  String get catalogueSaveError;
+  String get catalogueFilterStatus;
+  String get catalogueAllStatuses;
+  String get catalogueOpen;
+  String get catalogueTriaged;
+  String get catalogueResolved;
+  String get catalogueWontFix;
+  String get catalogueNoIssues;
+  String get catalogueNoMedicineId;
+  String get catalogueAssignedTo;
+  String get catalogueMarkTriaged;
+  String get catalogueResolve;
 }
 
 class _AppLocalizationsDelegate
