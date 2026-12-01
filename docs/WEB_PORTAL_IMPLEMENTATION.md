@@ -19,11 +19,14 @@ Everything listed here is covered by `supabase db reset` + `supabase test db`.
 | `0026_export_authorize_expiry.sql` | §3.3.8 | authorise refuses an overdue ready job before the purge runs |
 | `0027_curation_validator_fixes.sql` | §3.3.6 | fixes the `rx_set` validation message; marks payload helpers STABLE |
 | `0028_catalogue_schema.sql` | §3.2.3 | `catalogue_builds`, `catalogue_quality_metrics`, `catalogue_medicines`; RLS deny-by-default, service-role DML only |
+| `0029_portal_read_repoint.sql` | §3.3.5–3.3.6 | repoints `portal_catalogue_builds`, `portal_catalogue_quality`, `portal_catalogue_issue_list`, `portal_curation_history` at the 0020/0028 tables |
 
 ## Function surface
 
-- **Reads** (§3.3.4–3.3.7): directory/catalogue/curation/dashboard reads are in
-  the Phase B PR (`phase-b-read-functions`), not in this branch.
+- **Reads** (§3.3.4–3.3.7): the 14 Phase B reads (`0019`) are merged on `web`.
+  Four catalogue/curation reads were repointed at the workflow tables by
+  `0029`; `portal_catalogue_search`, `portal_curation_current_release` and
+  `portal_curation_diff` still approximate stock data (see below).
 - **Writes** (§3.3.4–3.3.6): 14 functions, `SECURITY DEFINER`,
   `search_path = public, pg_temp`, permission-checked, audited in-transaction,
   idempotent on `p_request_id`.
@@ -39,6 +42,7 @@ Everything listed here is covered by `supabase db reset` + `supabase test db`.
 | File | Tests | Focus |
 | --- | --- | --- |
 | `phase_a.sql` | 32 | permission matrix, audit append-only, last-owner, settings, approvals |
+| `phase_b_read_functions.sql` | 49 | read-function denial paths, happy paths, JWT-claim role switching |
 | `phase_c_write_functions.sql` | 8 | write-function denial paths, happy paths, four-eyes, publish versioning |
 | `phase_d_export_functions.sql` | 9 | export denial paths, kind validation, rate limit, one-running, cancel/authorize |
 | `phase_e_curation_bundle.sql` | 10 | anon bundle read, up-to-date/behind, checksum, payload + item validation |
@@ -62,10 +66,14 @@ append-only and is never cleared.
   `curation-bundle` (ETag wrapper).
 - **Portal UI** (plan phases 2–5): the `web/` shell has navigation and auth;
   feature pages are still placeholders.
-- **Read-function rework**: the Phase B reads (`0019`, PR #26) were written
-  before the catalogue mirror existed and approximate catalogue/curation reads
-  against stock data. They should be repointed at `catalogue_builds` /
-  `catalogue_quality_metrics` / `catalogue_medicines` once both branches land.
+- **Read-function rework**: `0029` repointed four reads
+  (`portal_catalogue_builds`, `portal_catalogue_quality`,
+  `portal_catalogue_issue_list`, `portal_curation_history`). Still deferred:
+  - `portal_catalogue_search` — plan key `scientific_name` has no source column
+    in `catalogue_medicines`, and `pack_size` is documented as int but the
+    mirror stores text.
+  - `portal_curation_current_release` / `portal_curation_diff` — documented as
+    `returns jsonb`, not the current table shapes.
 - **Mobile bundle fetch** (plan phase 6): app-side change, explicitly out of
   scope for this plan.
 - **Hardening** (plan phase 7): pen test, load test, monitoring, runbook.
