@@ -12,6 +12,7 @@ import 'features/auth/setup_required_page.dart';
 import 'features/directory/portal_directory_client.dart';
 import 'features/approvals/portal_approvals_client.dart';
 import 'features/catalogue/portal_catalogue_client.dart';
+import 'features/curation/portal_curation_client.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// Root of the Wafra admin web portal.
@@ -27,6 +28,7 @@ class WafraAdminApp extends StatefulWidget {
     this.directoryClient,
     this.approvalsClient,
     this.catalogueClient,
+    this.curationClient,
     this.clock = const SystemPortalClock(),
   });
 
@@ -35,6 +37,7 @@ class WafraAdminApp extends StatefulWidget {
   final PortalDirectoryClient? directoryClient;
   final PortalApprovalsClient? approvalsClient;
   final PortalCatalogueClient? catalogueClient;
+  final PortalCurationClient? curationClient;
   final PortalClock clock;
 
   @override
@@ -92,6 +95,7 @@ class _WafraAdminAppState extends State<WafraAdminApp> {
               directoryClient: widget.directoryClient,
               approvalsClient: widget.approvalsClient,
               catalogueClient: widget.catalogueClient,
+              curationClient: widget.curationClient,
               locale: _locale,
               onLocaleChanged: _changeLocale,
             ),

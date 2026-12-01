@@ -522,6 +522,50 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Try again'**
++  String get curationUnavailable;
+  String get curationLoadError;
+  String get curationDetailError;
+  String get curationRxStatus;
+  String get curationEquivalence;
+  String get curationProposals;
+  String get curationNewProposal;
+  String get curationNoProposals;
+  String get curationDraft;
+  String get curationSubmitted;
+  String get curationApproved;
+  String get curationRejected;
+  String get curationPublished;
+  String get curationWithdrawn;
+  String get curationProposedBy;
+  String get curationBundleVersion;
+  String get curationTitle;
+  String get curationRationale;
+  String get curationAddItem;
+  String get curationItemType;
+  String get curationRxSet;
+  String get curationExclude;
+  String get curationPrefer;
+  String get curationMatchKey;
+  String get curationValueJson;
+  String get curationSourceUrl;
+  String get curationDeleteItem;
+  String get curationDeleteItemTitle;
+  String get curationSaveError;
+  String get curationStaleBase;
+  String get curationPayloadInvalid;
+  String get curationItems;
+  String get curationNoItems;
+  String get curationProposedBundle;
+  String get curationSubmit;
+  String get curationWithdraw;
+  String get curationWithdrawTitle;
+  String get curationApproveTitle;
+  String get curationRejectTitle;
+  String get curationPublishTitle;
+  String get curationReviewNoteRequired;
+  String get curationReviewNoteOptional;
+  String get curationReviewApprove;
+  String get curationPublish;
   String get portalAuthAccessRetry;
 
   String get portalCancel;

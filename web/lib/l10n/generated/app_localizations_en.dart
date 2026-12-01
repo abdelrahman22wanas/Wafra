@@ -242,6 +242,94 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server could not be reached. Check your connection and try again.';
 
   @override
++  @override
+  String get curationUnavailable => "Curation service is not configured for this build.";
+  @override
+  String get curationLoadError => "Could not load curation proposals.";
+  @override
+  String get curationDetailError => "Could not load this proposal’s details.";
+  @override
+  String get curationRxStatus => "Prescription status";
+  @override
+  String get curationEquivalence => "Medicine equivalence";
+  @override
+  String get curationProposals => "Curation proposals";
+  @override
+  String get curationNewProposal => "New proposal";
+  @override
+  String get curationNoProposals => "No proposals found.";
+  @override
+  String get curationDraft => "Draft";
+  @override
+  String get curationSubmitted => "Submitted";
+  @override
+  String get curationApproved => "Approved";
+  @override
+  String get curationRejected => "Rejected";
+  @override
+  String get curationPublished => "Published";
+  @override
+  String get curationWithdrawn => "Withdrawn";
+  @override
+  String get curationProposedBy => "Proposed by";
+  @override
+  String get curationBundleVersion => "Bundle version";
+  @override
+  String get curationTitle => "Title (at least 3 characters)";
+  @override
+  String get curationRationale => "Rationale";
+  @override
+  String get curationAddItem => "Add item";
+  @override
+  String get curationItemType => "Change type";
+  @override
+  String get curationRxSet => "Set prescription status";
+  @override
+  String get curationExclude => "Exclude equivalence";
+  @override
+  String get curationPrefer => "Prefer brand";
+  @override
+  String get curationMatchKey => "Medicine / brand match key";
+  @override
+  String get curationValueJson => "Value (JSON object)";
+  @override
+  String get curationSourceUrl => "Source URL (required for this change)";
+  @override
+  String get curationDeleteItem => "Delete item";
+  @override
+  String get curationDeleteItemTitle => "Delete this draft item?";
+  @override
+  String get curationSaveError => "Could not save the curation change. Check permissions and try again.";
+  @override
+  String get curationStaleBase => "The proposal is based on an older release. Review the proposed bundle against the current release before publishing.";
+  @override
+  String get curationPayloadInvalid => "The resulting bundle does not pass validation and cannot be published.";
+  @override
+  String get curationItems => "Proposal items";
+  @override
+  String get curationNoItems => "Add at least one item before submitting.";
+  @override
+  String get curationProposedBundle => "Resulting bundle preview";
+  @override
+  String get curationSubmit => "Submit for review";
+  @override
+  String get curationWithdraw => "Withdraw proposal";
+  @override
+  String get curationWithdrawTitle => "Withdraw this proposal?";
+  @override
+  String get curationApproveTitle => "Approve this proposal?";
+  @override
+  String get curationRejectTitle => "Reject this proposal?";
+  @override
+  String get curationPublishTitle => "Publish this approved proposal?";
+  @override
+  String get curationReviewNoteRequired => "Review reason (required)";
+  @override
+  String get curationReviewNoteOptional => "Note (optional)";
+  @override
+  String get curationReviewApprove => "Approve";
+  @override
+  String get curationPublish => "Publish bundle";
   String get portalAuthAccessRetry => 'Try again';
 
   @override

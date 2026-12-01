@@ -8,6 +8,8 @@ import '../approvals/portal_approvals_client.dart';
 import '../approvals/portal_approvals_page.dart';
 import '../catalogue/portal_catalogue_client.dart';
 import '../catalogue/portal_catalogue_page.dart';
+import '../curation/portal_curation_client.dart';
+import '../curation/portal_curation_page.dart';
 
 class PortalDestination {
   const PortalDestination({
@@ -98,6 +100,7 @@ class PortalShell extends StatefulWidget {
     this.directoryClient,
     this.approvalsClient,
     this.catalogueClient,
+    this.curationClient,
     super.key,
   });
 
@@ -112,6 +115,7 @@ class PortalShell extends StatefulWidget {
   final PortalDirectoryClient? directoryClient;
   final PortalApprovalsClient? approvalsClient;
   final PortalCatalogueClient? catalogueClient;
+  final PortalCurationClient? curationClient;
 
   @override
   State<PortalShell> createState() => _PortalShellState();
@@ -258,7 +262,12 @@ class _PortalShellState extends State<PortalShell> {
 
   Widget _content(AppLocalizations l10n) {
     final destination = kPortalDestinations[_selectedIndex];
-    final page = _selectedIndex == 3
+    final page = _selectedIndex == 4 || _selectedIndex == 5
+        ? PortalCurationPage(
+            client: widget.curationClient,
+            initialKind: _selectedIndex == 4 ? 'rx_status' : 'equivalence',
+          )
+        : _selectedIndex == 3
         ? PortalCataloguePage(client: widget.catalogueClient)
         : _selectedIndex == 1
         ? PortalApprovalsPage(client: widget.approvalsClient)
