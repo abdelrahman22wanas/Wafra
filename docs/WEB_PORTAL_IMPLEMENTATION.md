@@ -18,6 +18,7 @@ Everything listed here is covered by `supabase db reset` + `supabase test db`.
 | `0025_export_storage_retention.sql` | §3.2.5, §3.4 | private `portal-exports` bucket (no Storage policy), `portal_export_purge_expired` |
 | `0026_export_authorize_expiry.sql` | §3.3.8 | authorise refuses an overdue ready job before the purge runs |
 | `0027_curation_validator_fixes.sql` | §3.3.6 | fixes the `rx_set` validation message; marks payload helpers STABLE |
+| `0028_catalogue_schema.sql` | §3.2.3 | `catalogue_builds`, `catalogue_quality_metrics`, `catalogue_medicines`; RLS deny-by-default, service-role DML only |
 
 ## Function surface
 
@@ -42,10 +43,13 @@ Everything listed here is covered by `supabase db reset` + `supabase test db`.
 | `phase_d_export_functions.sql` | 9 | export denial paths, kind validation, rate limit, one-running, cancel/authorize |
 | `phase_e_curation_bundle.sql` | 10 | anon bundle read, up-to-date/behind, checksum, payload + item validation |
 | `phase_f_export_retention.sql` | 9 | bucket privacy, purge semantics, audit, overdue download refusal |
+| `phase_g_catalogue_schema.sql` | 8 | mirror tables, RLS/no policies, cascade, uniqueness, portal roles denied, service_role writes |
 
-Every file sets JWT claims with `set_config('request.jwt.claims', ...)` and
-switches to the `authenticated` role, so the security-definer grants are
-exercised as a real client would.
+The portal-facing files set JWT claims with `set_config('request.jwt.claims', ...)`
+and switch to the `authenticated` role, so the security-definer grants are
+exercised as a real client would. The catalogue-mirror file instead asserts the
+privilege boundary directly (`authenticated`/`anon` denied, `service_role` can
+write).
 
 The files are re-runnable: `supabase test db` does not roll back, so each
 write-heavy file clears the state it owns at the start. The audit log is
@@ -58,6 +62,10 @@ append-only and is never cleared.
   `curation-bundle` (ETag wrapper).
 - **Portal UI** (plan phases 2–5): the `web/` shell has navigation and auth;
   feature pages are still placeholders.
+- **Read-function rework**: the Phase B reads (`0019`, PR #26) were written
+  before the catalogue mirror existed and approximate catalogue/curation reads
+  against stock data. They should be repointed at `catalogue_builds` /
+  `catalogue_quality_metrics` / `catalogue_medicines` once both branches land.
 - **Mobile bundle fetch** (plan phase 6): app-side change, explicitly out of
   scope for this plan.
 - **Hardening** (plan phase 7): pen test, load test, monitoring, runbook.
