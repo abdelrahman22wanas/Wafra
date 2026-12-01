@@ -240,4 +240,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get portalAuthAccessRetry => 'إعادة المحاولة';
+
+  @override
+  String get portalCancel => 'إلغاء';
+  @override
+  String get portalConfirm => 'تأكيد';
+  @override
+  String get directorySearchHint => 'ابحث بالاسم أو العنوان أو المعرّف';
+  @override
+  String get directoryRefresh => 'تحديث الدليل';
+  @override
+  String get directoryUnavailable => 'خدمة الدليل غير مهيأة في هذا الإصدار.';
+  @override
+  String get directoryLoadError => 'تعذر تحميل دليل الصيدليات.';
+  @override
+  String get directoryRetry => 'إعادة المحاولة';
+  @override
+  String get directoryEmpty => 'لا توجد صيدليات تطابق البحث.';
+  @override
+  String get directoryResults => 'صيدليات';
+  @override
+  String get directoryLoadMore => 'تحميل المزيد';
+  @override
+  String get directoryNoAddress => 'لا يوجد عنوان';
+  @override
+  String get directorySampleData => 'بيانات تجريبية';
+  @override
+  String get directoryVerified => 'تم التحقق';
+  @override
+  String get directoryPending => 'لم يتم التحقق';
+  @override
+  String get directoryVerify => 'تحقق';
+  @override
+  String get directoryUnverify => 'إلغاء التحقق';
+  @override
+  String get directoryVerifyTitle => 'هل تريد التحقق من هذه الصيدلية؟';
+  @override
+  String get directoryUnverifyTitle => 'هل تريد إلغاء التحقق من الصيدلية؟';
+  @override
+  String get directoryReasonLabel => 'السبب (مطلوب)';
+  @override
+  String get directorySaveError =>
+      'تعذر حفظ التغيير. حدّث الصفحة وحاول مجدداً.';
 }

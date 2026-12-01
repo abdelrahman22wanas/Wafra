@@ -243,4 +243,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get portalAuthAccessRetry => 'Try again';
+
+  @override
+  String get portalCancel => 'Cancel';
+  @override
+  String get portalConfirm => 'Confirm';
+  @override
+  String get directorySearchHint => 'Search pharmacies by name, address, or ID';
+  @override
+  String get directoryRefresh => 'Refresh directory';
+  @override
+  String get directoryUnavailable =>
+      'The directory service is not configured for this build.';
+  @override
+  String get directoryLoadError => 'Could not load the pharmacy directory.';
+  @override
+  String get directoryRetry => 'Try again';
+  @override
+  String get directoryEmpty => 'No pharmacies match your search.';
+  @override
+  String get directoryResults => 'pharmacies';
+  @override
+  String get directoryLoadMore => 'Load more';
+  @override
+  String get directoryNoAddress => 'No address';
+  @override
+  String get directorySampleData => 'Sample data';
+  @override
+  String get directoryVerified => 'Verified';
+  @override
+  String get directoryPending => 'Not verified';
+  @override
+  String get directoryVerify => 'Verify';
+  @override
+  String get directoryUnverify => 'Remove verification';
+  @override
+  String get directoryVerifyTitle => 'Verify this pharmacy?';
+  @override
+  String get directoryUnverifyTitle => 'Remove pharmacy verification?';
+  @override
+  String get directoryReasonLabel => 'Reason (required)';
+  @override
+  String get directorySaveError =>
+      'The change could not be saved. Refresh and try again.';
 }

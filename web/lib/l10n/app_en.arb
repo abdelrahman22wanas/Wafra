@@ -280,6 +280,26 @@
   "@portalAuthAccessErrorBody": {
     "description": "Retryable access-check error that does not reveal the reason"
   },
+  "portalCancel": "Cancel",
+  "portalConfirm": "Confirm",
+  "directorySearchHint": "Search pharmacies by name, address, or ID",
+  "directoryRefresh": "Refresh directory",
+  "directoryUnavailable": "The directory service is not configured for this build.",
+  "directoryLoadError": "Could not load the pharmacy directory.",
+  "directoryRetry": "Try again",
+  "directoryEmpty": "No pharmacies match your search.",
+  "directoryResults": "pharmacies",
+  "directoryLoadMore": "Load more",
+  "directoryNoAddress": "No address",
+  "directorySampleData": "Sample data",
+  "directoryVerified": "Verified",
+  "directoryPending": "Not verified",
+  "directoryVerify": "Verify",
+  "directoryUnverify": "Remove verification",
+  "directoryVerifyTitle": "Verify this pharmacy?",
+  "directoryUnverifyTitle": "Remove pharmacy verification?",
+  "directoryReasonLabel": "Reason (required)",
+  "directorySaveError": "The change could not be saved. Refresh and try again.",
   "portalAuthAccessRetry": "Try again",
   "@portalAuthAccessRetry": {
     "description": "Retry button for a failed access check"
