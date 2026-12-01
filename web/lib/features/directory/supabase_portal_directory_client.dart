@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/request_id.dart';
 import 'portal_directory_client.dart';
 
 class SupabasePortalDirectoryClient implements PortalDirectoryClient {
@@ -36,7 +37,7 @@ class SupabasePortalDirectoryClient implements PortalDirectoryClient {
         'p_pharmacy_id': pharmacyId,
         'p_verified': verified,
         'p_reason': reason,
-        'p_request_id': null,
+        'p_request_id': newPortalRequestId(),
       },
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../directory/portal_directory_client.dart';
 import '../approvals/portal_approvals_client.dart';
+import '../catalogue/portal_catalogue_client.dart';
 import '../shell/portal_shell.dart';
 import 'login_page.dart';
 import 'portal_access_page.dart';
@@ -21,6 +22,7 @@ class PortalAuthGate extends StatelessWidget {
     required this.onLocaleChanged,
     this.directoryClient,
     this.approvalsClient,
+    this.catalogueClient,
     super.key,
   });
 
@@ -29,6 +31,7 @@ class PortalAuthGate extends StatelessWidget {
   final ValueChanged<Locale> onLocaleChanged;
   final PortalDirectoryClient? directoryClient;
   final PortalApprovalsClient? approvalsClient;
+  final PortalCatalogueClient? catalogueClient;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +74,7 @@ class PortalAuthGate extends StatelessWidget {
               locale: locale,
               directoryClient: directoryClient,
               approvalsClient: approvalsClient,
+              catalogueClient: catalogueClient,
               onLocaleChanged: onLocaleChanged,
               userEmail: controller.email,
               idleWarning: controller.idleWarning,

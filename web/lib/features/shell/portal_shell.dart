@@ -6,6 +6,8 @@ import '../directory/portal_directory_client.dart';
 import '../directory/portal_directory_page.dart';
 import '../approvals/portal_approvals_client.dart';
 import '../approvals/portal_approvals_page.dart';
+import '../catalogue/portal_catalogue_client.dart';
+import '../catalogue/portal_catalogue_page.dart';
 
 class PortalDestination {
   const PortalDestination({
@@ -95,6 +97,7 @@ class PortalShell extends StatefulWidget {
     required this.onActivity,
     this.directoryClient,
     this.approvalsClient,
+    this.catalogueClient,
     super.key,
   });
 
@@ -108,6 +111,7 @@ class PortalShell extends StatefulWidget {
   final VoidCallback onActivity;
   final PortalDirectoryClient? directoryClient;
   final PortalApprovalsClient? approvalsClient;
+  final PortalCatalogueClient? catalogueClient;
 
   @override
   State<PortalShell> createState() => _PortalShellState();
@@ -254,7 +258,9 @@ class _PortalShellState extends State<PortalShell> {
 
   Widget _content(AppLocalizations l10n) {
     final destination = kPortalDestinations[_selectedIndex];
-    final page = _selectedIndex == 1
+    final page = _selectedIndex == 3
+        ? PortalCataloguePage(client: widget.catalogueClient)
+        : _selectedIndex == 1
         ? PortalApprovalsPage(client: widget.approvalsClient)
         : _selectedIndex == 2
         ? PortalDirectoryPage(client: widget.directoryClient)
