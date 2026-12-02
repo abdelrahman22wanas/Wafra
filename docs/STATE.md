@@ -399,6 +399,12 @@ on-device models, all ABIs — works offline).
   diagnostics component. Wafra code makes no network calls, and the privacy
   drafts disclose ML Kit’s metrics. Decide whether to keep this dependency or
   remove/disable it before publishing; changing it requires re-testing scanning.
+- Platform scope: Android is the supported pilot target. The `web/` target is a
+  mock-data UI preview (it always uses `MockCatalogRepository`), and iOS is not
+  configured (no `ios/` directory).
+- The permanent Android `applicationId` / `namespace` is
+  `io.github.abdelrahman22wanas.wafra`; keep it unchanged after publishing.
+- Cairo 400/600/800 fonts and the Wafra launcher icons are now bundled.
 - Any safety, privacy or ranking change — ask first.
 - Release APKs are signed with the Android debug key (`build.gradle.kts` still
   has the signing TODO). Create a release keystore before distributing outside

@@ -22,6 +22,11 @@ void main() {
     expect(stats.keptRows, 200 - stats.duplicateRows);
     expect(stats.keptRows, greaterThan(150));
     expect(stats.priceNull, 0);
+    expect(stats.pricePresent + stats.priceNull, stats.keptRows);
+    expect(stats.rowsWithoutScientific, lessThanOrEqualTo(stats.keptRows));
+    expect(stats.strengthUnparsed, lessThanOrEqualTo(stats.keptRows));
+    expect(stats.formUnparsedAfterRoute, lessThanOrEqualTo(stats.keptRows));
+    expect(stats.formViaRoute, lessThanOrEqualTo(stats.keptRows));
 
     final db = sqlite3.open(dbPath);
     try {
@@ -63,5 +68,29 @@ void main() {
     } finally {
       db.close();
     }
+  });
+
+  test('counts quality metrics only for kept rows', () async {
+    final tmp = Directory.systemTemp.createTempSync('wafra_stats_');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+
+    final csv = File('${tmp.path}${Platform.pathSeparator}dupes.csv')
+      ..writeAsStringSync(
+        'commercial_name_en,commercial_name_ar,scientific_name,manufacturer,'
+        'drug_class,route,price_egp\n'
+        'DUPE 500 MG TABLET,دوب,PARACETAMOL,ACME,analgesic,ORAL,10.0\n'
+        'DUPE 500 MG TABLET,دوب,PARACETAMOL,ACME,analgesic,ORAL,10.0\n'
+        'UNIQUE 250 MG TABLET,يونيك,PARACETAMOL,ACME,analgesic,ORAL,20.0\n',
+      );
+    final dbPath = '${tmp.path}${Platform.pathSeparator}dupes.db';
+
+    final stats = await buildDrugDatabase(csvPath: csv.path, dbPath: dbPath);
+
+    expect(stats.sourceRows, 3);
+    expect(stats.duplicateRows, 1);
+    expect(stats.keptRows, 2);
+    expect(stats.pricePresent, 2);
+    expect(stats.priceNull, 0);
+    expect(stats.pricePresent + stats.priceNull, stats.keptRows);
   });
 }

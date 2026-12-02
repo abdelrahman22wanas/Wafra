@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter/foundation.dart' show kDebugMode, kReleaseMode;
 
 /// Compile-time environment configuration.
 ///
@@ -24,7 +24,9 @@ class Env {
 
   /// When true, repositories are backed by local mock data.
   ///
-  /// Phase 1 always runs against mocks.
+  /// Phase 1 always runs against mocks. This flag is informational for now:
+  /// it must not be used to bypass [assertReleaseSafe], because the auth flow
+  /// is still local and accepts [devOtpCode] regardless of this value.
   static const bool useMocks = bool.fromEnvironment(
     'USE_MOCKS',
     defaultValue: true,
@@ -54,17 +56,25 @@ class Env {
     defaultValue: 'https://example.com/wafra/privacy',
   );
 
-  /// Throws in release builds that would ship mocks or the dev OTP without an
-  /// explicit `--dart-define=ALLOW_MOCKS_IN_RELEASE=true`.
-  static void assertReleaseSafe() {
-    if (kReleaseMode && useMocks && !allowMocksInRelease) {
+  /// Throws in release builds that would ship the local mock auth/data stack
+  /// without an explicit `--dart-define=ALLOW_MOCKS_IN_RELEASE=true`.
+  ///
+  /// [isRelease] and [mocksAllowed] are injectable for tests; production call
+  /// sites should use the defaults.
+  static void assertReleaseSafe({bool? isRelease, bool? mocksAllowed}) {
+    final release = isRelease ?? kReleaseMode;
+    final allowed = mocksAllowed ?? allowMocksInRelease;
+    if (release && !allowed) {
       throw StateError(
-        'Release build is using mock data and the dev OTP code. Build with '
-        '--dart-define=USE_MOCKS=false, or add '
-        '--dart-define=ALLOW_MOCKS_IN_RELEASE=true for a closed pilot.',
+        'Release build is still using the mock auth/data stack. Add '
+        '--dart-define=ALLOW_MOCKS_IN_RELEASE=true for a closed pilot, or wire '
+        'the real backend before shipping.',
       );
     }
   }
+
+  /// Whether development-only OTP hints may be shown.
+  static bool get showDevOtpHint => kDebugMode;
 
   static bool get isDev => flavor == 'dev';
   static bool get isProd => flavor == 'prod';
