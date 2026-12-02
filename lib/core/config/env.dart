@@ -22,6 +22,19 @@ class Env {
     defaultValue: 'https://api.wafra.example/v1',
   );
 
+  /// Public Supabase project URL used only for the anonymous curation bundle
+  /// read. Leave empty to keep the app fully offline with bundled data.
+  static const String curationSupabaseUrl = String.fromEnvironment(
+    'SUPABASE_URL',
+    defaultValue: '',
+  );
+
+  /// Supabase anon key. This is a public client key, never a service-role key.
+  static const String curationSupabaseAnonKey = String.fromEnvironment(
+    'SUPABASE_ANON_KEY',
+    defaultValue: '',
+  );
+
   /// When true, repositories are backed by local mock data.
   ///
   /// Phase 1 always runs against mocks.

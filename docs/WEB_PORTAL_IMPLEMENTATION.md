@@ -84,6 +84,24 @@ append-only and is never cleared.
   - `portal_catalogue_search` — plan key `scientific_name` has no source column
     in `catalogue_medicines`, and `pack_size` is documented as int but the
     mirror stores text.
-- **Mobile bundle fetch** (plan phase 6): app-side change, explicitly out of
-  scope for this plan.
+- **Mobile bundle fetch** (plan phase 6): implemented on
+  `mobile/phase-6-curation-bundle` and submitted as a separate draft PR. It
+  keeps bundled overrides available offline, validates cached and fetched
+  bundles as a unit, and applies newer releases in the background. Configure
+  `SUPABASE_URL` and `SUPABASE_ANON_KEY` with Dart defines to enable fetching;
+  without them the app stays offline. Focused repository tests were added, but
+  could not be run in this environment because Flutter is not installed.
 - **Hardening** (plan phase 7): pen test, load test, monitoring, runbook.
+
+## Phase checklist
+
+| Phase | Status | Notes |
+| --- | --- | --- |
+| 1–4 | Done; awaiting PR review/merge | Backend, approvals, directory, catalogue and curation work is present in the open phase PR stack. |
+| 5 | Done; awaiting PR review/merge | Dashboard and export are in draft PRs #40–#41. |
+| 6 | Implemented; draft PR, not merged | Mobile cache/fetch/fallback and focused tests are on `mobile/phase-6-curation-bundle`. Flutter validation and a configured staging v2 fetch remain to verify. |
+| 7 | Not started | Security review, load and restore testing, monitoring, runbook, privacy updates and pilot sign-off. |
+
+The current stopping point is Phase 6 implementation submitted for review. The
+next planned work is Phase 7 hardening after the Phase 6 review and staging
+validation.
