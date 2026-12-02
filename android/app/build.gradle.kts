@@ -1,8 +1,63 @@
+import java.util.Properties
+import java.util.Base64
+import java.net.URI
+import org.gradle.api.GradleException
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+val signingPropertiesFile = rootProject.file("key.properties")
+val signingProperties = Properties().apply {
+    if (signingPropertiesFile.isFile) {
+        signingPropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun signingValue(property: String, environmentVariable: String): String? =
+    signingProperties.getProperty(property)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(environmentVariable)?.takeIf { it.isNotBlank() }
+
+val releaseStorePath = signingValue("storeFile", "WAFRA_RELEASE_STORE_FILE")
+val releaseStorePassword = signingValue("storePassword", "WAFRA_RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = signingValue("keyAlias", "WAFRA_RELEASE_KEY_ALIAS")
+val releaseKeyPassword = signingValue("keyPassword", "WAFRA_RELEASE_KEY_PASSWORD")
+val releaseSigningReady = releaseStorePath != null &&
+    releaseStorePassword != null &&
+    releaseKeyAlias != null &&
+    releaseKeyPassword != null &&
+    rootProject.file(releaseStorePath).isFile
+
+val releasePrivacyPolicyUrl = providers.gradleProperty("dart-defines").orNull
+    .orEmpty()
+    .split(',')
+    .asSequence()
+    .mapNotNull { encoded ->
+        runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) }
+            .getOrNull()
+    }
+    .firstOrNull { it.startsWith("PRIVACY_POLICY_URL=") }
+    ?.substringAfter('=')
+
+fun isReleasePrivacyPolicyUrl(value: String?): Boolean {
+    val uri = value?.let { runCatching { URI(it) }.getOrNull() } ?: return false
+    val host = uri.host?.lowercase() ?: return false
+    return uri.scheme.equals("https", ignoreCase = true) &&
+        uri.userInfo == null &&
+        uri.path.isNotBlank() &&
+        host != "example.com" &&
+        host != "example.net" &&
+        host != "example.org" &&
+        !host.endsWith(".example") &&
+        host != "localhost" &&
+        !host.endsWith(".localhost") &&
+        !host.endsWith(".test") &&
+        !host.endsWith(".invalid")
+}
+
+val releasePrivacyPolicyReady = isReleasePrivacyPolicyUrl(releasePrivacyPolicyUrl)
 
 android {
     namespace = "io.github.abdelrahman22wanas.wafra"
@@ -31,12 +86,45 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            if (releaseSigningReady) {
+                storeFile = rootProject.file(releaseStorePath!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+val validateReleaseConfiguration by tasks.registering {
+    doLast {
+        if (!releaseSigningReady) {
+            throw GradleException(
+                "Release signing is not configured. Add android/key.properties " +
+                    "or set WAFRA_RELEASE_STORE_FILE, WAFRA_RELEASE_STORE_PASSWORD, " +
+                    "WAFRA_RELEASE_KEY_ALIAS, and WAFRA_RELEASE_KEY_PASSWORD."
+            )
+        }
+        if (!releasePrivacyPolicyReady) {
+            throw GradleException(
+                "Release needs a non-placeholder HTTPS privacy policy URL. " +
+                    "Pass --dart-define=PRIVACY_POLICY_URL=https://your-domain/policy."
+            )
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name == "assembleRelease" || name == "bundleRelease") {
+        dependsOn(validateReleaseConfiguration)
     }
 }
 
