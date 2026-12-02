@@ -38,7 +38,8 @@ class LocalNotificationService implements NotificationService {
 
   // System-level strings (shown in Android settings, not the app UI).
   static const String channelName = 'Wafra stock alerts';
-  static const String channelDescription = 'تنبيهات توفر الأدوية / medicine alerts';
+  static const String channelDescription =
+      'تنبيهات توفر الأدوية / medicine alerts';
 
   static const AndroidNotificationDetails _details = AndroidNotificationDetails(
     channelId,
@@ -60,7 +61,7 @@ class LocalNotificationService implements NotificationService {
     try {
       await _plugin.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_stat_wafra'),
           iOS: DarwinInitializationSettings(),
         ),
       );

@@ -48,9 +48,8 @@ class Env {
 
   /// Public privacy-policy URL opened from the login screen.
   ///
-  /// Placeholder only: host `docs/PRIVACY_POLICY_en.md` /
-  /// `docs/PRIVACY_POLICY_ar.md` and replace this URL (or pass
-  /// `--dart-define=PRIVACY_POLICY_URL=...`) before publishing.
+  /// Placeholder only. Set a publicly hosted policy with
+  /// `--dart-define=PRIVACY_POLICY_URL=https://...` before release builds.
   static const String privacyPolicyUrl = String.fromEnvironment(
     'PRIVACY_POLICY_URL',
     defaultValue: 'https://example.com/wafra/privacy',
@@ -61,7 +60,11 @@ class Env {
   ///
   /// [isRelease] and [mocksAllowed] are injectable for tests; production call
   /// sites should use the defaults.
-  static void assertReleaseSafe({bool? isRelease, bool? mocksAllowed}) {
+  static void assertReleaseSafe({
+    bool? isRelease,
+    bool? mocksAllowed,
+    String? policyUrl,
+  }) {
     final release = isRelease ?? kReleaseMode;
     final allowed = mocksAllowed ?? allowMocksInRelease;
     if (release && !allowed) {
@@ -71,6 +74,34 @@ class Env {
         'the real backend before shipping.',
       );
     }
+    if (release && !isReleasePrivacyPolicyUrl(policyUrl ?? privacyPolicyUrl)) {
+      throw StateError(
+        'Release build needs a public HTTPS privacy policy URL. Add '
+        '--dart-define=PRIVACY_POLICY_URL=https://your-domain/policy before '
+        'building.',
+      );
+    }
+  }
+
+  /// Rejects known placeholder domains and non-HTTPS URLs for release builds.
+  static bool isReleasePrivacyPolicyUrl(String value) {
+    final uri = Uri.tryParse(value.trim());
+    if (uri == null ||
+        uri.scheme != 'https' ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty ||
+        uri.path.isEmpty) {
+      return false;
+    }
+    final host = uri.host.toLowerCase();
+    return host != 'example.com' &&
+        host != 'example.net' &&
+        host != 'example.org' &&
+        !host.endsWith('.example') &&
+        host != 'localhost' &&
+        !host.endsWith('.localhost') &&
+        !host.endsWith('.test') &&
+        !host.endsWith('.invalid');
   }
 
   /// Whether development-only OTP hints may be shown.
