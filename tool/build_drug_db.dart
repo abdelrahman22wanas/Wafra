@@ -59,6 +59,9 @@ class _DrugRow {
     required this.price,
     required this.form,
     required this.strength,
+    required this.hasIngredients,
+    required this.brandMissing,
+    required this.formViaRoute,
     required this.packSize,
     required this.ingredientsJson,
     required this.scientific,
@@ -82,6 +85,9 @@ class _DrugRow {
   final double? price;
   final String? form;
   final String? strength;
+  final bool hasIngredients;
+  final bool brandMissing;
+  final bool formViaRoute;
   final int? packSize;
   final String ingredientsJson;
   final String scientific;
@@ -169,10 +175,8 @@ List<List<String>> _parseCsv(String text) {
   return rows;
 }
 
-_DrugRow? _buildRow(List<String> columns, DbBuildStats stats) {
+_DrugRow? _buildRow(List<String> columns) {
   if (columns.length < 7) {
-    final name = columns.isNotEmpty ? columns[0] : '';
-    stats.recordUnparsed(_patternOf(name, name));
     return null;
   }
   final nameEn = columns[0].trim();
@@ -187,36 +191,13 @@ _DrugRow? _buildRow(List<String> columns, DbBuildStats stats) {
   final brand = parsed.brand.isEmpty ? nameEn : parsed.brand;
 
   final ingredients = MedicineParser.parseIngredients(scientific);
-  if (ingredients.isEmpty) {
-    stats.rowsWithoutScientific++;
-    stats.recordUnparsed(_patternOf(nameEn, brand));
-  }
-  if (parsed.strength == null) {
-    stats.strengthUnparsed++;
-    stats.recordUnparsed(_patternOf(nameEn, brand));
-  }
-  if (parsed.form == null) {
-    stats.formUnparsedAfterRoute++;
-    stats.formUnparsedEvenAfterRoute++;
-    stats.recordUnparsed(_patternOf(nameEn, brand));
-  } else if (parsed.formViaRoute) {
-    stats.formViaRoute++;
-  }
-
-  if (brand.isEmpty || brand == nameEn && _looksFullyUnparsed(nameEn)) {
-    stats.rowsWithoutBrand++;
-  }
+  final hasIngredients = ingredients.isNotEmpty;
+  final brandMissing =
+      brand.isEmpty || (brand == nameEn && _looksFullyUnparsed(nameEn));
 
   double? price;
   if (priceText.isNotEmpty) {
     price = double.tryParse(priceText);
-    if (price == null) {
-      stats.priceNull++;
-    } else {
-      stats.pricePresent++;
-    }
-  } else {
-    stats.priceNull++;
   }
 
   final ingredientNames = ingredients
@@ -264,6 +245,9 @@ _DrugRow? _buildRow(List<String> columns, DbBuildStats stats) {
     price: price,
     form: parsed.form?.name,
     strength: parsed.strength,
+    hasIngredients: hasIngredients,
+    brandMissing: brandMissing,
+    formViaRoute: parsed.formViaRoute,
     packSize: parsed.packSize,
     ingredientsJson: ingredientsJson,
     scientific: scientific,
@@ -363,7 +347,7 @@ Future<DbBuildStats> buildDrugDatabase({
   final drugRows = <_DrugRow>[];
   for (final columns in rows.skip(1)) {
     stats.sourceRows++;
-    final row = _buildRow(columns, stats);
+    final row = _buildRow(columns);
     if (row == null) {
       continue;
     }
@@ -374,6 +358,34 @@ Future<DbBuildStats> buildDrugDatabase({
     drugRows.add(row);
   }
   stats.keptRows = drugRows.length;
+
+  // Kept-row quality metrics are accumulated only after duplicates are
+  // dropped, so every count is relative to the rows actually shipped.
+  for (final row in drugRows) {
+    if (!row.hasIngredients) {
+      stats.rowsWithoutScientific++;
+      stats.recordUnparsed(_patternOf(row.nameEn, row.brand));
+    }
+    if (row.strength == null) {
+      stats.strengthUnparsed++;
+      stats.recordUnparsed(_patternOf(row.nameEn, row.brand));
+    }
+    if (row.form == null) {
+      stats.formUnparsedAfterRoute++;
+      stats.formUnparsedEvenAfterRoute++;
+      stats.recordUnparsed(_patternOf(row.nameEn, row.brand));
+    } else if (row.formViaRoute) {
+      stats.formViaRoute++;
+    }
+    if (row.brandMissing) {
+      stats.rowsWithoutBrand++;
+    }
+    if (row.price == null) {
+      stats.priceNull++;
+    } else {
+      stats.pricePresent++;
+    }
+  }
 
   if (File(dbPath).existsSync()) {
     File(dbPath).deleteSync();
@@ -505,15 +517,15 @@ Future<void> main(List<String> args) async {
   stdout.writeln('no scientific:   ${stats.rowsWithoutScientific}');
   stdout.writeln(
     'price null:      ${stats.priceNull}'
-    ' (${pct(stats.priceNull.toDouble(), stats.sourceRows.toDouble())})',
+    ' (${pct(stats.priceNull.toDouble(), stats.keptRows.toDouble())})',
   );
   stdout.writeln(
     'strength unparsed: ${stats.strengthUnparsed}'
-    ' (${pct(stats.strengthUnparsed.toDouble(), stats.sourceRows.toDouble())})',
+    ' (${pct(stats.strengthUnparsed.toDouble(), stats.keptRows.toDouble())})',
   );
   stdout.writeln(
     'form unparsed (after route): ${stats.formUnparsedAfterRoute}'
-    ' (${pct(stats.formUnparsedAfterRoute.toDouble(), stats.sourceRows.toDouble())})',
+    ' (${pct(stats.formUnparsedAfterRoute.toDouble(), stats.keptRows.toDouble())})',
   );
   stdout.writeln('form via route:  ${stats.formViaRoute}');
   stdout.writeln('db size:         $dbSize bytes');
