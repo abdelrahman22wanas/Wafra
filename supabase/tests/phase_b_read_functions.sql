@@ -191,7 +191,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{}',true);
     set local role authenticated;
-    perform public.portal_catalogue_quality(10);
+    perform public.portal_catalogue_quality('00000000-0000-4000-8000-000000000000'::uuid);
     return false;
   exception when others then
     return true;
@@ -203,7 +203,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{"sub":"22222222-2222-2222-2222-222222222222","aal":"aal1"}',true);
     set local role authenticated;
-    perform public.portal_catalogue_quality(10);
+    perform public.portal_catalogue_quality('00000000-0000-4000-8000-000000000000'::uuid);
     return false;
   exception when others then
     return true;
@@ -239,7 +239,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{}',true);
     set local role authenticated;
-    perform public.portal_catalogue_issue_list(10, 0);
+    perform public.portal_catalogue_issue_list(null, null, 10, 0);
     return false;
   exception when others then
     return true;
@@ -251,7 +251,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{"sub":"22222222-2222-2222-2222-222222222222","aal":"aal1"}',true);
     set local role authenticated;
-    perform public.portal_catalogue_issue_list(10, 0);
+    perform public.portal_catalogue_issue_list(null, null, 10, 0);
     return false;
   exception when others then
     return true;
@@ -479,7 +479,7 @@ language plpgsql volatile as $$
 begin
   perform set_config('request.jwt.claims','{"sub":"44444444-4444-4444-4444-444444444444","aal":"aal2"}',true);
   set local role authenticated;
-  perform count(*) from public.portal_catalogue_quality(10);
+  perform count(*) from public.portal_catalogue_quality('00000000-0000-4000-8000-000000000000'::uuid);
   return true;
 end $$;
 
@@ -497,7 +497,7 @@ language plpgsql volatile as $$
 begin
   perform set_config('request.jwt.claims','{"sub":"44444444-4444-4444-4444-444444444444","aal":"aal2"}',true);
   set local role authenticated;
-  perform count(*) from public.portal_catalogue_issue_list(10, 0);
+  perform count(*) from public.portal_catalogue_issue_list(null, null, 10, 0);
   return true;
 end $$;
 
