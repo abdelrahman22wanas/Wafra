@@ -3,6 +3,8 @@
 The application source is licensed under the MIT License; see [`LICENSE`](LICENSE).
 Third-party assets and datasets retain their own licenses, including the Cairo
 font license in `assets/fonts/OFL.txt` and the catalog’s CC0 source terms.
+See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for sources, versions,
+and license details.
 
 Mobile app (Flutter) that helps people in Egypt find medicine that is out of
 stock: which nearby pharmacy has it now, with a "last confirmed" time, and
