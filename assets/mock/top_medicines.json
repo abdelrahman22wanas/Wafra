@@ -38,7 +38,6 @@
     { "name": "CONGESTAL", "category": "cold", "rx": false},
     { "name": "FLU", "category": "cold", "rx": false},
     { "name": "PANADOL COLD", "category": "cold", "rx": false},
-    { "name": "CATAFLAM", "category": "children", "rx": false},
     { "name": "PANADOL SUSP", "category": "children", "rx": false},
     { "name": "BRUFEN SUSP", "category": "children", "rx": false},
     { "name": "CLEXANE", "category": "blood_thinner", "rx": true},
