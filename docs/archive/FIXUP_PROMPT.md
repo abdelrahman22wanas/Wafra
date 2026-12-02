@@ -1,4 +1,6 @@
-> **Historical.** All steps are done except applicationId, launcher icon and Cairo fonts.
+> **Historical.** All steps are done, including the applicationId, launcher icon
+> and Cairo fonts (2026-11-06). The id is now
+> `io.github.abdelrahman22wanas.wafra`.
 
 # Wafra: continue-from-here prompt
 
@@ -36,6 +38,7 @@ STEPS
 1. Housekeeping
    - Change the Android applicationId / namespace from com.example.wafra (ASK me for the id first;
      it cannot change after publishing). Update the Kotlin package folder and manifest.
+     Done: `io.github.abdelrahman22wanas.wafra`.
    - Replace the default launcher icon with the Wafra mark (white pin on Pine rounded square).
    - Declare Cairo (400/600/800) once I add the .ttf files to assets/fonts, then set
      AppTypography.fontFamily = 'Cairo'.

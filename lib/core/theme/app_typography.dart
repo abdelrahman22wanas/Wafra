@@ -9,15 +9,13 @@ import 'package:flutter/material.dart';
 ///
 /// Arabic text gets about 10% more line height ([arabicLineHeightFactor]).
 ///
-/// Cairo is the intended UI font but its files are not in the repo yet, so the
-/// family itself is not declared. We rely on [fontFamilyFallback] to pick the
-/// best available Arabic-capable font on each platform. Once the `.ttf` files
-/// are dropped into `assets/fonts/` and declared in `pubspec.yaml`, set
-/// [fontFamily] to `'Cairo'` here (single line) and nothing else changes.
+/// Cairo is the UI font (Regular 400 / SemiBold 600 / ExtraBold 800, declared
+/// in `pubspec.yaml`). [fontFamilyFallback] keeps Arabic readable on any
+/// platform if a glyph is missing from the bundled font.
 class AppTypography {
   const AppTypography._();
 
-  static const String? fontFamily = null;
+  static const String fontFamily = 'Cairo';
 
   static const List<String> fontFamilyFallback = <String>[
     'Cairo',
@@ -55,6 +53,9 @@ class AppTypography {
       labelMedium: style(13, 18, FontWeight.w600),
       labelSmall: style(12, 16, FontWeight.w500),
     );
-    return base.apply(fontFamilyFallback: fontFamilyFallback);
+    return base.apply(
+      fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
+    );
   }
 }

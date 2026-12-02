@@ -42,15 +42,14 @@ flutter:
     - assets/logo/
     - assets/mock/
 
-  # Cairo font files (Regular 400 / SemiBold 600 / ExtraBold 800) are declared
-  # here once they are dropped into assets/fonts/. Until then the theme falls
-  # back to the platform Arabic font via fontFamilyFallback.
-  # fonts:
-  #   - family: Cairo
-  #     fonts:
-  #       - asset: assets/fonts/Cairo-Regular.ttf
-  #         weight: 400
-  #       - asset: assets/fonts/Cairo-SemiBold.ttf
-  #         weight: 600
-  #       - asset: assets/fonts/Cairo-ExtraBold.ttf
-  #         weight: 800
+  # Cairo (SIL Open Font License, assets/fonts/OFL.txt) is the UI font.
+  # Regular 400 / SemiBold 600 / ExtraBold 800.
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+          weight: 800

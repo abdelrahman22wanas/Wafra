@@ -1,11 +1,13 @@
 # Wafra (وفرة) — progress report
 
-Date: 2026-11-04 · Flutter 3.47.6 / Dart 3.13.5 · Windows
+Date: 2026-11-06 · Flutter 3.47.6 / Dart 3.13.5 · Windows
 
 ## Situation in one line
-The app compiles, analyzes clean, passes all 373 tests, and covers **Features 1–7**
+The app compiles, analyzes clean, passes all 373 tests, covers **Features 1–7**
 plus **Stage 1 (exact-only equivalents)** and **Stage 2 (Phase B: bidi names,
-English search, catalog schema v2, dose-safe parsing)**.
+English search, catalog schema v2, dose-safe parsing)**, and is packaged for a
+closed pre-pilot: permanent Android id, bundled Cairo font, launcher icon and
+privacy-policy drafts.
 ## What the app is
 Wafra helps people in Egypt find out-of-stock medicine (pilot: Kafr Az-Zayyat).
 Arabic default, RTL-first, English parity. Phase 1 ships real medicine data
@@ -172,9 +174,17 @@ Firebase, one flavour, `--dart-define` env, maps are list-only
 - `flutter build apk --debug` → built; APK contains `lib/{arm64-v8a,armeabi-v7a,x86_64}/libsqlite3.so`
   and the `drugs_v1.db` + curation JSON assets, confirming `package:sqlite3` native assets bundle.
 - Release APKs (`flutter build apk --release --split-per-abi
-  --dart-define=ALLOW_MOCKS_IN_RELEASE=true`): armeabi-v7a **34,335,417 B**
-  (32.7 MB), arm64-v8a **38,465,605 B** (36.7 MB), x86_64 **40,923,201 B**
-  (39.0 MB). Bundled catalog: 30,945,280 B; `kCatalogDataVersion` 3.
+  --dart-define=ALLOW_MOCKS_IN_RELEASE=true`): armeabi-v7a **34,671,334 B**
+  (33.1 MB), arm64-v8a **38,801,522 B** (37.0 MB), x86_64 **41,259,114 B**
+  (39.3 MB). Bundled catalog: 30,945,280 B; `kCatalogDataVersion` 3.
+- Release manifest (`aapt2 dump permissions` on the arm64-v8a APK):
+  `CAMERA`, `POST_NOTIFICATIONS`, `VIBRATE`, `INTERNET`,
+  `ACCESS_NETWORK_STATE`, plus the app-internal
+  `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. `INTERNET` and
+  `ACCESS_NETWORK_STATE` are merged from Google ML Kit’s
+  `transport-backend-cct` diagnostics dependency; Wafra’s Dart code makes no
+  network calls. Disclosed in both privacy drafts; removing the dependency is an
+  open privacy decision.
 
 ## How to run / check
 ```
@@ -201,17 +211,50 @@ see "In stock here" → search a medicine → "Report wrong stock" → choose a 
 - Every data screen has loading / empty / error / offline / stale states.
 - Clean architecture per feature (data / domain / presentation), mock repos, Riverpod.
 
-## Blocked / ask-first items (from `docs/archive/FIXUP_PROMPT.md`, historical)
-- Android applicationId / namespace (ask user for id — cannot change after publishing).
-- Launcher icon, Cairo font files.
+## Pre-pilot packaging (2026-11-06)
+- Android `applicationId` / `namespace` **`io.github.abdelrahman22wanas.wafra`**
+  (from the owner's GitHub username; no owned domain). Kotlin source moved and
+  the manifest activity updated. This id is permanent — reuse it as the iOS
+  bundle id.
+- **Cairo** 400/600/800 bundled in `assets/fonts/` (SIL OFL) and declared in
+  `pubspec.yaml`; `AppTypography.fontFamily = 'Cairo'`. The golden harness pins
+  its own registered system font, so **no golden pixels changed**: 82/82 still
+  pass without `--update-goldens`.
+- **Launcher icon**: white pin on the Pine rounded square, generated from
+  `assets/logo/wafra_mark.svg` by `tool/generate_launcher_icons.py`; legacy,
+  round and adaptive (`mipmap-anydpi-v26`).
+- **Privacy drafts**: `docs/PRIVACY_POLICY_en.md` and `_ar.md` enumerate every
+  stored key and Android permission from the code and the merged release
+  manifest, including the ML Kit network permissions. `Env.privacyPolicyUrl` is
+  the placeholder `https://example.com/wafra/privacy`.
+- **Release build**: armeabi-v7a **34,671,334 B**, arm64-v8a **38,801,522 B**,
+  x86_64 **41,259,114 B**; version `0.1.4+5`. The merged manifest adds
+  `INTERNET` and `ACCESS_NETWORK_STATE` from Google ML Kit’s
+  `transport-backend-cct` dependency (via `mobile_scanner`); Wafra code makes no
+  network calls. Both privacy drafts disclose this and ML Kit’s diagnostic
+  metrics.
+- No ranking, safety or privacy behaviour changed.
+
+## Blocked / ask-first items
+- The “Delete account” dialog says it clears all local data, but
+  `AuthRepository.wipeLocalData()` clears only the session and onboarding flag.
+  Fix the wipe (or the copy) before publishing the privacy policy.
+- The release APK requests `INTERNET` and `ACCESS_NETWORK_STATE` via Google ML
+  Kit’s `transport-backend-cct` dependency. Wafra code makes no network calls;
+  the privacy drafts disclose ML Kit metrics. Decide whether to keep the
+  dependency or remove/disable it before publishing (requires re-testing the
+  scanner).
+- Replace the controller/contact placeholders in the privacy drafts and host
+  them at `Env.privacyPolicyUrl` before publishing.
 - `package:sqlite3` native assets bundle in a release APK — confirmed (release APK
   contains `libsqlite3.so` for all three ABIs).
 - Safety/privacy/ranking changes — always ask first.
+- Release APKs are signed with the debug key; create a release keystore before
+  distributing outside the closed pilot.
 
 ## Next step
-Features 1–7 and Stage 1/Stage 2 are done. Future work: a push backend so
-Feature 4 alerts fire across devices, a verified barcode mapping service so
-Feature 5 links are not just personal/device-only, and a backend that binds
-pharmacy accounts to real pharmacies so Feature 6 edits/reports/hours sync.
-Housekeeping: replace the placeholder app icon and bundle the Cairo font files,
-then re-generate the goldens.
+Features 1–7 and Stage 1/Stage 2 are done and the pre-pilot build is tagged
+`pre-pilot-1`. Future work: a push backend so Feature 4 alerts fire across
+devices, a verified barcode mapping service so Feature 5 links are not just
+personal/device-only, and a backend that binds pharmacy accounts to real
+pharmacies so Feature 6 edits/reports/hours sync.

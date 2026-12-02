@@ -46,11 +46,14 @@ class Env {
     defaultValue: false,
   );
 
-  /// Public privacy-policy URL opened from the login screen. Placeholder until
-  /// the real policy is hosted; overridable with `--dart-define`.
+  /// Public privacy-policy URL opened from the login screen.
+  ///
+  /// Placeholder only: host `docs/PRIVACY_POLICY_en.md` /
+  /// `docs/PRIVACY_POLICY_ar.md` and replace this URL (or pass
+  /// `--dart-define=PRIVACY_POLICY_URL=...`) before publishing.
   static const String privacyPolicyUrl = String.fromEnvironment(
     'PRIVACY_POLICY_URL',
-    defaultValue: 'https://wafra.example/privacy',
+    defaultValue: 'https://example.com/wafra/privacy',
   );
 
   /// Throws in release builds that would ship the local mock auth/data stack

@@ -1,6 +1,6 @@
 # Wafra — project state
 
-Last updated: 2026-11-04 · Flutter 3.47.6 / Dart 3.13.5 · Windows
+Last updated: 2026-11-06 · Flutter 3.47.6 / Dart 3.13.5 · Windows
 
 ## What this is
 Wafra (وفرة) helps people in Egypt find medicine that is actually in stock
@@ -11,6 +11,10 @@ list-only ("Open in Google Maps").
 
 ## Current state
 - `flutter analyze` clean · `flutter test` 373/373 green · debug + release APKs build.
+- **Pre-pilot packaging is done** (2026-11-06): Android id
+  `io.github.abdelrahman22wanas.wafra`, bundled Cairo 400/600/800, new
+  legacy/round/adaptive launcher icon, and English/Arabic privacy drafts.
+  See `CHANGES.md`.
 - Features 1, 2, 2b, 3, 4, 5, 6 and 7 are done. Paused after Feature 7 per plan.
 - **Stage 2 (Phase B) is done and its acceptance checks are complete**: bidi-safe
   drug names, English search normalisation, a catalog data-quality rebuild
@@ -134,9 +138,14 @@ privacy behaviour unchanged and adds:
   pixel-identical. This round changed no golden pixels:
   `flutter test test/golden` is **82/82** without `--update-goldens`.
 - **Release APKs** (`--split-per-abi --dart-define=ALLOW_MOCKS_IN_RELEASE=true`):
-  armeabi-v7a **34,335,417 B** · arm64-v8a **38,465,605 B** · x86_64
-  **40,923,201 B**; `assets/db/drugs_v1.db` 30,945,280 B. Version `0.1.4+5`,
-  `applicationId`/`namespace` `com.example.wafra`.
+  armeabi-v7a **34,671,334 B** · arm64-v8a **38,801,522 B** · x86_64
+  **41,259,114 B**; `assets/db/drugs_v1.db` 30,945,280 B. Version `0.1.4+5`,
+  `applicationId`/`namespace` `io.github.abdelrahman22wanas.wafra`. The release
+  manifest requests `CAMERA`, `POST_NOTIFICATIONS`, `VIBRATE`, `INTERNET` and
+  `ACCESS_NETWORK_STATE`; the last two come from Google ML Kit’s
+  `transport-backend-cct` dependency, not from Wafra code. `INTERNET` and
+  `ACCESS_NETWORK_STATE` are disclosed in the privacy drafts; whether to remove
+  the ML Kit diagnostics dependency is an open privacy decision.
 
 ### Docs reconciliation (2026-11-04)
 - `CHANGES.md` already carried the full Stage 2 history (not the old
@@ -382,23 +391,34 @@ on-device models, all ABIs — works offline).
   Riverpod.
 
 ## Ask-first / open items
+- The in-app “Delete account” dialog says it clears all local data, but
+  `AuthRepository.wipeLocalData()` clears only the session and onboarding flag.
+  Fix the wipe (or the copy) before publishing the privacy policy.
+- The release APK requests `INTERNET` and `ACCESS_NETWORK_STATE` because the
+  bundled Google ML Kit barcode scanner includes the `transport-backend-cct`
+  diagnostics component. Wafra code makes no network calls, and the privacy
+  drafts disclose ML Kit’s metrics. Decide whether to keep this dependency or
+  remove/disable it before publishing; changing it requires re-testing scanning.
 - Platform scope: Android is the supported pilot target. The `web/` target is a
   mock-data UI preview (it always uses `MockCatalogRepository`), and iOS is not
   configured (no `ios/` directory).
-- Android `applicationId` / `namespace` is still the placeholder `com.example.wafra`
-  (cannot change after publishing).
-- Launcher icon and Cairo font files are still placeholders.
+- The permanent Android `applicationId` / `namespace` is
+  `io.github.abdelrahman22wanas.wafra`; keep it unchanged after publishing.
+- Cairo 400/600/800 fonts and the Wafra launcher icons are now bundled.
 - Any safety, privacy or ranking change — ask first.
+- Release APKs are signed with the Android debug key (`build.gradle.kts` still
+  has the signing TODO). Create a release keystore before distributing outside
+  the closed pilot.
 - The 48 h dispute expiry and the 0.25 reliability input are policy choices; a
   future backend should also require 2 independent reporters before flagging.
 
 ## Next step
-Stage 2 (Phase B) and its follow-up acceptance checks are done. Feature 7
-(design-system audit, component gallery, golden + accessibility + reduced-motion
-tests) remains complete. Consider a push
-backend so Feature 4 alerts can fire across devices, a verified barcode mapping
-service so Feature 5 links are not just personal/device-only, and a backend that
-links pharmacy accounts to real pharmacies so Feature 6 stops using the
-phone-hash binding and its edits/reports/hours sync across devices. Open
-housekeeping: replace the placeholder app icon and bundle the Cairo font files
-(then re-generate the goldens).
+Stage 2 (Phase B) and its follow-up acceptance checks are done, and the
+pre-pilot build is tagged `pre-pilot-1`. Feature 7 (design-system audit,
+component gallery, golden + accessibility + reduced-motion tests) remains
+complete. Consider a push backend so Feature 4 alerts can fire across devices, a
+verified barcode mapping service so Feature 5 links are not just
+personal/device-only, and a backend that links pharmacy accounts to real
+pharmacies so Feature 6 stops using the phone-hash binding and its
+edits/reports/hours sync across devices. Before publishing, fix the
+delete-account wipe/copy mismatch and fill in the privacy-policy placeholders.
