@@ -910,6 +910,18 @@ admin, owner).
   - source rows **25,070**.
 - Coverage: metrics reported / expected metric keys. Missing metrics show
   “not measured”, never zero.
+
+For catalogue manifest `schemaVersion: 2`, the canonical metric keys are
+`source_rows`, `kept_rows`, `duplicate_rows`, `rows_without_scientific`,
+`strength_unparsed`, `form_unparsed_after_route`, `form_via_route`,
+`price_present`, and `price_null`. `db_size_bytes` remains build metadata, not a
+quality metric. The contract is versioned by `catalogue_builds.schema_version`;
+add a new contract for a new schema and preserve previous rows for historical
+builds. A metric is covered only when its key is expected, `measured` is true,
+and `metric_value` is non-null. Missing, null-valued, or explicitly unmeasured
+keys remain in the denominator and display “not measured”. Unknown extra keys
+are accepted by ingestion but excluded from coverage. An unsupported schema
+has no guessed denominator and reports coverage as unavailable.
 - Medicine search over the read-only mirror.
 - Issue queue: `open`, `triaged`, `resolved`, `wont_fix`; severity, assignee,
   note and resolved-in-build link.

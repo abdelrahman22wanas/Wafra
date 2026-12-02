@@ -75,9 +75,12 @@ append-only and is never cleared.
   export pages are implemented in the current feature branch. Audit, staff and
   settings pages remain placeholders.
 - **Phase 5 dashboard completeness**: issue #39 is implemented on the open
-  dashboard completion PR; the gate stays pending review and merge. Catalogue
-  quality coverage currently means measured recorded metrics / recorded
-  metrics because the plan does not define a canonical expected metric-key set.
+  dashboard completion PR; the gate stays pending review and merge. Issue #42
+  now has a schema-versioned catalogue metric contract on the portal hardening
+  branch: schema 2 expects nine documented keys; missing, null, and unmeasured
+  values count as uncovered, and unknown keys are excluded. The migration adds
+  database regression coverage, but it has not run locally because Docker is
+  unavailable in this environment. Review and database CI remain required.
 - **Read-function rework**: `0029` repointed four reads
   (`portal_catalogue_builds`, `portal_catalogue_quality`,
   `portal_catalogue_issue_list`, `portal_curation_history`). Still deferred:
@@ -85,23 +88,30 @@ append-only and is never cleared.
     in `catalogue_medicines`, and `pack_size` is documented as int but the
     mirror stores text.
 - **Mobile bundle fetch** (plan phase 6): implemented on
-  `mobile/phase-6-curation-bundle` and submitted as a separate draft PR. It
+  `mobile/phase-6-curation-bundle` and merged by PR #43 into
+  `portal/phase-5-dashboard-complete`. It
   keeps bundled overrides available offline, validates cached and fetched
   bundles as a unit, and applies newer releases in the background. Configure
   `SUPABASE_URL` and `SUPABASE_ANON_KEY` with Dart defines to enable fetching;
   without them the app stays offline. Focused repository tests were added, but
   could not be run in this environment because Flutter is not installed.
-- **Hardening** (plan phase 7): pen test, load test, monitoring, runbook.
+- **Hardening** (plan phase 7): release safeguards (#45) and the launch
+  evidence checklist/incident runbook (#46) are merged to `main`. Pen/load
+  tests, monitoring, backup/restore evidence, retention schedule, staff
+  training, signing credentials, and a published privacy URL remain open
+  release gates.
 
 ## Phase checklist
 
 | Phase | Status | Notes |
 | --- | --- | --- |
-| 1–4 | Done; awaiting PR review/merge | Backend, approvals, directory, catalogue and curation work is present in the open phase PR stack. |
-| 5 | Done; awaiting PR review/merge | Dashboard and export are in draft PRs #40–#41. |
-| 6 | Implemented; draft PR, not merged | Mobile cache/fetch/fallback and focused tests are on `mobile/phase-6-curation-bundle`. Flutter validation and a configured staging v2 fetch remain to verify. |
-| 7 | Not started | Security review, load and restore testing, monitoring, runbook, privacy updates and pilot sign-off. |
+| 1–4 | Implemented on feature branches; awaiting PR review/merge | Backend, approvals, directory, catalogue and curation work is present in the open phase PR stack. |
+| 5 | Implemented on feature branches; awaiting PR review/merge | Dashboard and export are in draft PRs #40–#41; canonical catalogue metric coverage is in PR #48. |
+| 6 | Merged to portal branch; validation pending | PR #43 merged into `portal/phase-5-dashboard-complete`. Flutter validation and a configured staging v2 fetch remain to verify. |
+| 7 | Started; release gates remain open | Release safeguards (#45) and checklist/runbook (#46) are merged to `main`. Security review, pen/load tests, backup/restore evidence, monitoring, retention, staff training, signing credentials, and published privacy URL remain. |
 
-The current stopping point is Phase 6 implementation submitted for review. The
-next planned work is Phase 7 hardening after the Phase 6 review and staging
-validation.
+The current stopping point is Phase 7 implementation in review: issue #42 has
+PR #48, but database CI has not run. GitHub Actions jobs are blocked before
+startup by an account billing lock; local database execution is unavailable
+because Docker cannot connect. Continue by restoring CI execution, validating
+PR #48, and then completing Phase 7 evidence and owner-provided release inputs.
