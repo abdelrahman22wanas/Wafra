@@ -553,7 +553,6 @@ class RecentSearchesNotifier extends AsyncNotifier<List<String>> {
   Future<void> addSearch(String query) async {
     final trimmed = query.trim();
     if (trimmed.isEmpty) return;
-    state = const AsyncLoading();
     final current = state.value ?? const <String>[];
     final next = [
       trimmed,
@@ -564,7 +563,6 @@ class RecentSearchesNotifier extends AsyncNotifier<List<String>> {
   }
 
   Future<void> removeSearch(String query) async {
-    state = const AsyncLoading();
     final current = state.value ?? const <String>[];
     final next = current.where((item) => item != query).toList();
     state = AsyncData(next);
