@@ -20,19 +20,22 @@ Everything listed here is covered by `supabase db reset` + `supabase test db`.
 | `0027_curation_validator_fixes.sql` | §3.3.6 | fixes the `rx_set` validation message; marks payload helpers STABLE |
 | `0028_catalogue_schema.sql` | §3.2.3 | `catalogue_builds`, `catalogue_quality_metrics`, `catalogue_medicines`; RLS deny-by-default, service-role DML only |
 | `0029_portal_read_repoint.sql` | §3.3.5–3.3.6 | repoints `portal_catalogue_builds`, `portal_catalogue_quality`, `portal_catalogue_issue_list`, `portal_curation_history` at the 0020/0028 tables |
+| `20261201234404_curation_read_contracts.sql` | §3.3.6 | Replaces synthetic stock-shaped curation reads with current-release and proposal-diff JSONB contracts |
+| `20261202000307_dashboard_plan_contract.sql` | §3.3.7, §7 | Adds date-scoped dashboard JSON, daily series, source coverage and operational pharmacy rows; suppresses small patient-derived dispute/alert counts |
+| `20261202001541_export_worker_lifecycle.sql` | §3.3.8–3.3.9 | Adds service-role dashboard export access and audited worker completion/failure/expiry transitions |
 
 ## Function surface
 
-- **Reads** (§3.3.4–3.3.7): the 14 Phase B reads (`0019`) are merged on `web`.
-  Four catalogue/curation reads were repointed at the workflow tables by
-  `0029`; `portal_catalogue_search`, `portal_curation_current_release` and
-  `portal_curation_diff` still approximate stock data (see below).
+- **Reads** (§3.3.4–3.3.7): portal reads now back approvals, directory,
+  catalogue, curation, dashboard and daily dashboard series. Curation reads
+  return published bundle/proposal JSON; dashboard contracts follow the plan.
 - **Writes** (§3.3.4–3.3.6): 14 functions, `SECURITY DEFINER`,
   `search_path = public, pg_temp`, permission-checked, audited in-transaction,
   idempotent on `p_request_id`.
 - **Exports** (§3.3.8–3.3.9): request/list/cancel/authorize + audit export;
   5 jobs/user/24 h, one queued-or-running job per user, `audit_csv` needs
-  `audit.read` + `export.audit`.
+  `audit.read` + `export.audit`. Worker lifecycle is audited; deployment and
+  scheduler setup are documented in `supabase/functions/README.md`.
 - **Mobile bundle** (§6.2): `curation_bundle(p_client_version)` is the only
   anon-granted function. It returns published data only; checksum is
   `sha256(payload_text)`.
@@ -48,6 +51,9 @@ Everything listed here is covered by `supabase db reset` + `supabase test db`.
 | `phase_e_curation_bundle.sql` | 10 | anon bundle read, up-to-date/behind, checksum, payload + item validation |
 | `phase_f_export_retention.sql` | 9 | bucket privacy, purge semantics, audit, overdue download refusal |
 | `phase_g_catalogue_schema.sql` | 8 | mirror tables, RLS/no policies, cascade, uniqueness, portal roles denied, service_role writes |
+| `phase_h_curation_read_contract.sql` | 8 | curation JSONB read shapes, proposal payload projection, permission boundaries |
+| `phase_i_dashboard_plan_contract.sql` | 8 | dashboard result shapes, security-definer status, privacy fields and k threshold |
+| `phase_j_export_worker_lifecycle.sql` | 7 | service-role-only dashboard export and worker lifecycle grants |
 
 The portal-facing files set JWT claims with `set_config('request.jwt.claims', ...)`
 and switch to the `authenticated` role, so the security-definer grants are
@@ -59,21 +65,23 @@ The files are re-runnable: `supabase test db` does not roll back, so each
 write-heavy file clears the state it owns at the start. The audit log is
 append-only and is never cleared.
 
-## Not implemented (out of scope for the migrations branch)
+## Remaining work
 
-- **Edge Functions** (§3.4): `portal-invite-user`, `portal-user-admin`,
-  `portal-export-worker`, `portal-export-download`, `portal-export-purge`,
-  `curation-bundle` (ETag wrapper).
-- **Portal UI** (plan phases 2–5): the `web/` shell has navigation and auth;
-  feature pages are still placeholders.
+- **Edge Functions** (§3.4): export worker/download/purge are implemented but
+  need secrets and a scheduler in the target Supabase project. `portal-invite-user`,
+  `portal-user-admin`, and the optional `curation-bundle` ETag wrapper remain.
+- **Portal UI**: approvals, directory, catalogue, curation, dashboard and
+  export pages are implemented in the current feature branch. Audit, staff and
+  settings pages remain placeholders.
+- **Phase 5 dashboard completeness**: the remaining metric set and rigorous
+  suppression fixtures are tracked in GitHub issue #39; the Phase 5 gate is
+  not yet satisfied.
 - **Read-function rework**: `0029` repointed four reads
   (`portal_catalogue_builds`, `portal_catalogue_quality`,
   `portal_catalogue_issue_list`, `portal_curation_history`). Still deferred:
   - `portal_catalogue_search` — plan key `scientific_name` has no source column
     in `catalogue_medicines`, and `pack_size` is documented as int but the
     mirror stores text.
-  - `portal_curation_current_release` / `portal_curation_diff` — documented as
-    `returns jsonb`, not the current table shapes.
 - **Mobile bundle fetch** (plan phase 6): app-side change, explicitly out of
   scope for this plan.
 - **Hardening** (plan phase 7): pen test, load test, monitoring, runbook.

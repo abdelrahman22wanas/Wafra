@@ -9,6 +9,8 @@ import 'features/directory/supabase_portal_directory_client.dart';
 import 'features/approvals/supabase_portal_approvals_client.dart';
 import 'features/catalogue/supabase_portal_catalogue_client.dart';
 import 'features/curation/supabase_portal_curation_client.dart';
+import 'features/dashboard/supabase_portal_dashboard_client.dart';
+import 'features/exports/supabase_portal_exports_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +21,8 @@ Future<void> main() async {
   SupabasePortalApprovalsClient? approvalsClient;
   SupabasePortalCatalogueClient? catalogueClient;
   SupabasePortalCurationClient? curationClient;
+  SupabasePortalDashboardClient? dashboardClient;
+  SupabasePortalExportsClient? exportsClient;
 
   if (config.isConfigured) {
     try {
@@ -31,6 +35,8 @@ Future<void> main() async {
       approvalsClient = SupabasePortalApprovalsClient(Supabase.instance.client);
       catalogueClient = SupabasePortalCatalogueClient(Supabase.instance.client);
       curationClient = SupabasePortalCurationClient(Supabase.instance.client);
+      dashboardClient = SupabasePortalDashboardClient(Supabase.instance.client);
+      exportsClient = SupabasePortalExportsClient(Supabase.instance.client);
     } catch (_) {
       // The app shows the setup screen with an initialisation error. Never log
       // the key or any part of the session.
@@ -46,6 +52,8 @@ Future<void> main() async {
       approvalsClient: approvalsClient,
       catalogueClient: catalogueClient,
       curationClient: curationClient,
+      dashboardClient: dashboardClient,
+      exportsClient: exportsClient,
     ),
   );
 }

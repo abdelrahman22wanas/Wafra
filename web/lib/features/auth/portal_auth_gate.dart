@@ -5,6 +5,8 @@ import '../directory/portal_directory_client.dart';
 import '../approvals/portal_approvals_client.dart';
 import '../catalogue/portal_catalogue_client.dart';
 import '../curation/portal_curation_client.dart';
+import '../dashboard/portal_dashboard_client.dart';
+import '../exports/portal_exports_client.dart';
 import '../shell/portal_shell.dart';
 import 'login_page.dart';
 import 'portal_access_page.dart';
@@ -25,6 +27,8 @@ class PortalAuthGate extends StatelessWidget {
     this.approvalsClient,
     this.catalogueClient,
     this.curationClient,
+    this.dashboardClient,
+    this.exportsClient,
     super.key,
   });
 
@@ -35,6 +39,8 @@ class PortalAuthGate extends StatelessWidget {
   final PortalApprovalsClient? approvalsClient;
   final PortalCatalogueClient? catalogueClient;
   final PortalCurationClient? curationClient;
+  final PortalDashboardClient? dashboardClient;
+  final PortalExportsClient? exportsClient;
 
   @override
   Widget build(BuildContext context) {
@@ -79,6 +85,8 @@ class PortalAuthGate extends StatelessWidget {
               approvalsClient: approvalsClient,
               catalogueClient: catalogueClient,
               curationClient: curationClient,
+              dashboardClient: dashboardClient,
+              exportsClient: exportsClient,
               onLocaleChanged: onLocaleChanged,
               userEmail: controller.email,
               idleWarning: controller.idleWarning,
