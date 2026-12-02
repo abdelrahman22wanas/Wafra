@@ -25,7 +25,9 @@ flutter test
 flutter run
 ```
 
-Release builds refuse to start with mock data unless you opt in:
+Release builds refuse to start while the app still uses the local mock auth/data
+stack unless you explicitly opt in (the fixed dev OTP is accepted regardless of
+`USE_MOCKS`, so that flag does not bypass the guard):
 
 ```
 flutter build apk --release --dart-define=ALLOW_MOCKS_IN_RELEASE=true   # closed pilot only

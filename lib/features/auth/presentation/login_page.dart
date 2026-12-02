@@ -91,14 +91,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   icon: const Icon(Icons.sms_outlined),
                   label: Text(l10n.authSendOtp),
                 ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  l10n.authOtpDevHint,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: colors.statusUnconfirmedText,
+                if (Env.showDevOtpHint) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    l10n.authOtpDevHint,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.statusUnconfirmedText,
+                    ),
                   ),
-                ),
+                ],
                 const SizedBox(height: AppSpacing.xxl),
                 _PrivacyLine(l10n: l10n),
               ],
