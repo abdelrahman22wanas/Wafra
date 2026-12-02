@@ -23,6 +23,7 @@ Everything listed here is covered by `supabase db reset` + `supabase test db`.
 | `20261201234404_curation_read_contracts.sql` | §3.3.6 | Replaces synthetic stock-shaped curation reads with current-release and proposal-diff JSONB contracts |
 | `20261202000307_dashboard_plan_contract.sql` | §3.3.7, §7 | Adds date-scoped dashboard JSON, daily series, source coverage and operational pharmacy rows; suppresses small patient-derived dispute/alert counts |
 | `20261202001541_export_worker_lifecycle.sql` | §3.3.8–3.3.9 | Adds service-role dashboard export access and audited worker completion/failure/expiry transitions |
+| `20261202012000_phase5_dashboard_metrics_suppression.sql` | §3.3.7, §7 | Adds verification timing, stock freshness bands, dispute/alert coverage, catalogue quality details, curation age/checksum coverage, and complementary suppression |
 
 ## Function surface
 
@@ -52,7 +53,7 @@ Everything listed here is covered by `supabase db reset` + `supabase test db`.
 | `phase_f_export_retention.sql` | 9 | bucket privacy, purge semantics, audit, overdue download refusal |
 | `phase_g_catalogue_schema.sql` | 8 | mirror tables, RLS/no policies, cascade, uniqueness, portal roles denied, service_role writes |
 | `phase_h_curation_read_contract.sql` | 8 | curation JSONB read shapes, proposal payload projection, permission boundaries |
-| `phase_i_dashboard_plan_contract.sql` | 8 | dashboard result shapes, security-definer status, privacy fields and k threshold |
+| `phase_i_dashboard_plan_contract.sql` | 34 | dashboard result shapes, all 1–9 and 10 dispute/alert thresholds, date filtering, complementary suppression and no-PII checks |
 | `phase_j_export_worker_lifecycle.sql` | 7 | service-role-only dashboard export and worker lifecycle grants |
 
 The portal-facing files set JWT claims with `set_config('request.jwt.claims', ...)`
@@ -73,15 +74,34 @@ append-only and is never cleared.
 - **Portal UI**: approvals, directory, catalogue, curation, dashboard and
   export pages are implemented in the current feature branch. Audit, staff and
   settings pages remain placeholders.
-- **Phase 5 dashboard completeness**: the remaining metric set and rigorous
-  suppression fixtures are tracked in GitHub issue #39; the Phase 5 gate is
-  not yet satisfied.
+- **Phase 5 dashboard completeness**: issue #39 is implemented on the open
+  dashboard completion PR; the gate stays pending review and merge. Catalogue
+  quality coverage currently means measured recorded metrics / recorded
+  metrics because the plan does not define a canonical expected metric-key set.
 - **Read-function rework**: `0029` repointed four reads
   (`portal_catalogue_builds`, `portal_catalogue_quality`,
   `portal_catalogue_issue_list`, `portal_curation_history`). Still deferred:
   - `portal_catalogue_search` — plan key `scientific_name` has no source column
     in `catalogue_medicines`, and `pack_size` is documented as int but the
     mirror stores text.
-- **Mobile bundle fetch** (plan phase 6): app-side change, explicitly out of
-  scope for this plan.
+- **Mobile bundle fetch** (plan phase 6): implemented on
+  `mobile/phase-6-curation-bundle` and submitted as a separate draft PR. It
+  keeps bundled overrides available offline, validates cached and fetched
+  bundles as a unit, and applies newer releases in the background. Configure
+  `SUPABASE_URL` and `SUPABASE_ANON_KEY` with Dart defines to enable fetching;
+  without them the app stays offline. Focused repository tests were added, but
+  could not be run in this environment because Flutter is not installed.
 - **Hardening** (plan phase 7): pen test, load test, monitoring, runbook.
+
+## Phase checklist
+
+| Phase | Status | Notes |
+| --- | --- | --- |
+| 1–4 | Done; awaiting PR review/merge | Backend, approvals, directory, catalogue and curation work is present in the open phase PR stack. |
+| 5 | Done; awaiting PR review/merge | Dashboard and export are in draft PRs #40–#41. |
+| 6 | Implemented; draft PR, not merged | Mobile cache/fetch/fallback and focused tests are on `mobile/phase-6-curation-bundle`. Flutter validation and a configured staging v2 fetch remain to verify. |
+| 7 | Not started | Security review, load and restore testing, monitoring, runbook, privacy updates and pilot sign-off. |
+
+The current stopping point is Phase 6 implementation submitted for review. The
+next planned work is Phase 7 hardening after the Phase 6 review and staging
+validation.

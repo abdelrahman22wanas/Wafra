@@ -39,6 +39,13 @@ class SqliteCatalogRepository implements CatalogRepository {
 
   Future<RxOverrides> get _rxOverrides => _rx ??= _loadRx();
 
+  /// Swaps prescription overrides only after an entire curation bundle has
+  /// passed validation. Existing search rules and medicine data are unchanged.
+  void updateRxOverrides(RxOverrides overrides) {
+    _rx = Future.value(overrides);
+    _allCache = null;
+  }
+
   /// Applies the curated prescription status; unlisted medicines stay unknown.
   Medicine _withRx(Medicine medicine, RxOverrides overrides) {
     final status = overrides.statusFor(medicine.brand ?? medicine.name);

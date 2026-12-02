@@ -249,8 +249,9 @@ class _MetricCard extends StatelessWidget {
     final value = card['value'];
     final title = _metricTitle(id, ar);
     final coverage = card['coverage_pct'];
-    final num = card['numerator'];
+    final numerator = card['numerator'];
     final den = card['denominator'];
+    final noEligibleData = den is num && den == 0;
     return SizedBox(
       width: 270,
       child: Card(
@@ -264,6 +265,8 @@ class _MetricCard extends StatelessWidget {
               Text(
                 suppressed
                     ? '—'
+                    : noEligibleData
+                    ? (ar ? 'لا توجد بيانات مؤهلة' : 'No eligible data')
                     : value?.toString() ?? (ar ? 'غير مقاس' : 'Not measured'),
                 key: Key('dashboardMetric_$id'),
                 style: Theme.of(context).textTheme.headlineMedium,
@@ -276,7 +279,7 @@ class _MetricCard extends StatelessWidget {
                           : 'Coverage suppressed (<${card['min_group_size']})')
                     : coverage == null
                     ? (ar ? 'لا توجد بيانات مؤهلة' : 'No eligible data')
-                    : '${ar ? 'التغطية' : 'Coverage'} ${coverage}%${num == null || den == null ? '' : ' ($num/$den)'}',
+                    : '${ar ? 'التغطية' : 'Coverage'} ${coverage}%${numerator == null || den == null ? '' : ' ($numerator/$den)'}',
               ),
               if (!suppressed && coverage is num && coverage < 50)
                 Chip(label: Text(ar ? 'بيانات جزئية' : 'Partial data'))
@@ -287,6 +290,18 @@ class _MetricCard extends StatelessWidget {
               if (card['as_of'] != null)
                 Text(
                   '${ar ? 'حتى' : 'As of'}: ${(card['as_of'] as String).split('T').first}',
+                ),
+              if (card['age_days'] != null)
+                Text(
+                  '${ar ? 'العمر' : 'Age'}: ${card['age_days']} ${ar ? 'يوم' : 'days'}',
+                ),
+              for (final detail
+                  in card['details'] as List<dynamic>? ?? const [])
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    '${detail['label'] ?? detail['key'] ?? detail['reason'] ?? ''}: ${detail['suppressed'] == true ? '—' : detail['value'] ?? detail['share'] ?? '—'}',
+                  ),
                 ),
               if ((card['suppressed_groups'] as num? ?? 0) > 0)
                 Text(
@@ -307,12 +322,22 @@ class _MetricCard extends StatelessWidget {
   String _metricTitle(String id, bool ar) => switch (id) {
     'verification_pending' => ar ? 'طلبات تحقق معلقة' : 'Pending verification',
     'verification_decided' => ar ? 'طلبات محسومة' : 'Decisions in period',
+    'verification_median_hours' =>
+      ar ? 'متوسط زمن القرار (ساعات)' : 'Median decision time (hours)',
     'stock_active_pairs' => ar ? 'أزواج مخزون نشطة' : 'Active stock pairs',
     'disputes_active' => ar ? 'بلاغات نشطة' : 'Active disputes',
+    'disputes_rate' => ar ? 'معدل البلاغات' : 'Dispute rate',
+    'disputes_pair_coverage' =>
+      ar ? 'تغطية أزواج البلاغات' : 'Dispute pair coverage',
+    'disputes_by_reason' => ar ? 'البلاغات حسب السبب' : 'Disputes by reason',
     'alerts_created' => ar ? 'تنبيهات مرسلة' : 'Alerts created',
     'alerts_seen' => ar ? 'تنبيهات تمت مشاهدتها' : 'Alerts seen',
+    'alerts_push_coverage' =>
+      ar ? 'تغطية إشعارات الدفع' : 'Push coverage (approx.)',
     'catalogue_latest_build' => ar ? 'إصدار الكتالوج' : 'Catalogue build',
     'curation_bundle_version' => ar ? 'إصدار حزمة المراجعة' : 'Curation bundle',
+    'curation_release_checksums' =>
+      ar ? 'تغطية بصمات الإصدارات' : 'Release checksum coverage',
     'curation_pending_proposals' =>
       ar ? 'مقترحات مراجعة معلقة' : 'Pending curation',
     'portal_actions' => ar ? 'نشاط البوابة' : 'Portal activity',

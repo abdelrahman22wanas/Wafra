@@ -13,8 +13,11 @@ import '../models/medicine.dart';
 import '../models/stock_update.dart';
 import 'catalog_repository.dart';
 import 'catalog_repository_factory.dart';
+import 'curation/curation_bundle.dart';
+import 'curation/curation_bundle_providers.dart';
 import 'curation/equivalence_overrides.dart';
 import 'curation/top_medicines.dart';
+import 'sqlite_catalog_repository.dart';
 
 /// Current user location. Phase 1 uses the mock city centre; later phases
 /// replace this with GPS-sourced coordinates.
@@ -52,17 +55,35 @@ String _generateInstallId() {
 /// The catalog data source: the bundled Egyptian drug database (CC0) for
 /// medicines, with clearly-labelled mock pharmacies and stock. Override in
 /// tests with [MockCatalogRepository].
-final catalogRepositoryProvider = Provider<CatalogRepository>((ref) {
-  return createCatalogRepository();
+final Provider<CatalogRepository> catalogRepositoryProvider =
+    Provider<CatalogRepository>((ref) {
+  final repository = createCatalogRepository();
+  void applyBundle(CurationBundleSnapshot bundle) {
+    if (repository is SqliteCatalogRepository) {
+      repository.updateRxOverrides(bundle.rxOverrides);
+      ref.invalidate(allMedicinesProvider);
+    }
+  }
+
+  ref.read(curationBundleProvider).whenData(applyBundle);
+  ref.listen(curationBundleProvider, (previous, next) {
+    next.whenData(applyBundle);
+  });
+  return repository;
 });
 
 /// Pharmacist-reviewed equivalence amendments (exclusions + preferred brand).
 /// Loaded from `assets/mock/equivalence_overrides.json`; empty on failure.
 final equivalenceOverridesProvider = FutureProvider<EquivalenceOverrides>(
-  (ref) => loadEquivalenceOverrides(),
+  (ref) => ref.watch(
+    curationBundleProvider.selectAsync(
+      (bundle) => bundle.equivalenceOverrides,
+    ),
+  ),
 );
 
-final allMedicinesProvider = FutureProvider<List<Medicine>>((ref) {
+final FutureProvider<List<Medicine>> allMedicinesProvider =
+    FutureProvider<List<Medicine>>((ref) {
   return ref.watch(catalogRepositoryProvider).allMedicines();
 });
 
