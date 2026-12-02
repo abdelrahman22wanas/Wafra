@@ -9,6 +9,7 @@ declare
   v_curator uuid := 'a0000000-0000-4000-8000-c00000000002';
   v_payload text := '{"bundle_version":1,"schema_version":1,"rx_overrides":{"version":1,"otc":[],"prescription_only":[]},"equivalence_overrides":{"version":1,"excluded":[],"preferred":[]}}';
 begin
+  delete from public.curation_proposals where title = 'Phase H read contract';
   insert into auth.users (id, phone, aud, created_at, updated_at)
   values
     (v_owner, '+201000000101', 'authenticated', now(), now()),

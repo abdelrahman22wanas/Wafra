@@ -394,6 +394,15 @@ inspector_port = 8083
 # The Deno major version to use.
 deno_version = 2
 
+[functions.portal-export-worker]
+verify_jwt = false
+
+[functions.portal-export-download]
+verify_jwt = true
+
+[functions.portal-export-purge]
+verify_jwt = false
+
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 

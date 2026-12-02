@@ -10,6 +10,10 @@ import '../catalogue/portal_catalogue_client.dart';
 import '../catalogue/portal_catalogue_page.dart';
 import '../curation/portal_curation_client.dart';
 import '../curation/portal_curation_page.dart';
+import '../dashboard/portal_dashboard_client.dart';
+import '../dashboard/portal_dashboard_page.dart';
+import '../exports/portal_exports_client.dart';
+import '../exports/portal_exports_page.dart';
 
 class PortalDestination {
   const PortalDestination({
@@ -101,6 +105,8 @@ class PortalShell extends StatefulWidget {
     this.approvalsClient,
     this.catalogueClient,
     this.curationClient,
+    this.dashboardClient,
+    this.exportsClient,
     super.key,
   });
 
@@ -116,6 +122,8 @@ class PortalShell extends StatefulWidget {
   final PortalApprovalsClient? approvalsClient;
   final PortalCatalogueClient? catalogueClient;
   final PortalCurationClient? curationClient;
+  final PortalDashboardClient? dashboardClient;
+  final PortalExportsClient? exportsClient;
 
   @override
   State<PortalShell> createState() => _PortalShellState();
@@ -267,6 +275,10 @@ class _PortalShellState extends State<PortalShell> {
             client: widget.curationClient,
             initialKind: _selectedIndex == 4 ? 'rx_status' : 'equivalence',
           )
+        : _selectedIndex == 6
+        ? PortalDashboardPage(client: widget.dashboardClient)
+        : _selectedIndex == 7
+        ? PortalExportsPage(client: widget.exportsClient)
         : _selectedIndex == 3
         ? PortalCataloguePage(client: widget.catalogueClient)
         : _selectedIndex == 1

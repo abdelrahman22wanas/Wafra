@@ -287,7 +287,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{}',true);
     set local role authenticated;
-    perform public.portal_curation_diff('', '');
+    perform public.portal_curation_diff('00000000-0000-4000-8000-000000000000'::uuid);
     return false;
   exception when others then
     return true;
@@ -299,7 +299,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{"sub":"22222222-2222-2222-2222-222222222222","aal":"aal1"}',true);
     set local role authenticated;
-    perform public.portal_curation_diff('', '');
+    perform public.portal_curation_diff('00000000-0000-4000-8000-000000000000'::uuid);
     return false;
   exception when others then
     return true;
@@ -359,7 +359,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{}',true);
     set local role authenticated;
-    perform public.portal_dashboard_timeseries(null, null, 'day');
+    perform public.portal_dashboard_timeseries('disputes_active', current_date-7, current_date, 'day');
     return false;
   exception when others then
     return true;
@@ -371,7 +371,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{"sub":"22222222-2222-2222-2222-222222222222","aal":"aal1"}',true);
     set local role authenticated;
-    perform public.portal_dashboard_timeseries(null, null, 'day');
+    perform public.portal_dashboard_timeseries('disputes_active', current_date-7, current_date, 'day');
     return false;
   exception when others then
     return true;
@@ -383,7 +383,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{}',true);
     set local role authenticated;
-    perform public.portal_dashboard_coverage(null, null);
+    perform public.portal_dashboard_coverage();
     return false;
   exception when others then
     return true;
@@ -395,7 +395,7 @@ language plpgsql as $$ begin
   begin
     perform set_config('request.jwt.claims','{"sub":"22222222-2222-2222-2222-222222222222","aal":"aal1"}',true);
     set local role authenticated;
-    perform public.portal_dashboard_coverage(null, null);
+    perform public.portal_dashboard_coverage();
     return false;
   exception when others then
     return true;
@@ -512,10 +512,12 @@ end $$;
 
 create or replace function pg_temp._t_cur_diff_ok() returns boolean
 language plpgsql volatile as $$
+declare v_id uuid;
 begin
   perform set_config('request.jwt.claims','{"sub":"66666666-6666-6666-6666-666666666666","aal":"aal2"}',true);
   set local role authenticated;
-  perform count(*) from public.portal_curation_diff('', '');
+  v_id := public.portal_curation_proposal_create('rx_status','Read test proposal','read path',null,gen_random_uuid());
+  perform public.portal_curation_diff(v_id);
   return true;
 end $$;
 
@@ -535,7 +537,7 @@ declare
 begin
   perform set_config('request.jwt.claims','{"sub":"55555555-5555-5555-5555-555555555555","aal":"aal2"}',true);
   set local role authenticated;
-  select public.portal_dashboard_summary() into j;
+  select public.portal_dashboard_summary(current_date-29,current_date) into j;
   return j;
 end $$;
 
@@ -544,7 +546,7 @@ language plpgsql volatile as $$
 begin
   perform set_config('request.jwt.claims','{"sub":"55555555-5555-5555-5555-555555555555","aal":"aal2"}',true);
   set local role authenticated;
-  perform count(*) from public.portal_dashboard_timeseries(null, null, 'day');
+  perform count(*) from public.portal_dashboard_timeseries('disputes_active',current_date-7,current_date,'day');
   return true;
 end $$;
 
@@ -555,7 +557,7 @@ declare
 begin
   perform set_config('request.jwt.claims','{"sub":"55555555-5555-5555-5555-555555555555","aal":"aal2"}',true);
   set local role authenticated;
-  select count(*) into cnt from public.portal_dashboard_coverage(null, null);
+  select count(*) into cnt from public.portal_dashboard_coverage();
   return cnt;
 end $$;
 
@@ -687,7 +689,7 @@ select ok(pg_temp._t_dash_cov_aal1(), 'portal_dashboard_coverage: aal1 denied');
 
 select ok(
   pg_temp._t_dash_cov_count() >= 2,
-  'portal_dashboard_coverage: returns 2 pharmacies'
+  'portal_dashboard_coverage: returns source rows'
 );
 
 select ok(pg_temp._t_dash_ph_anon(), 'portal_dashboard_pharmacy_table: anon denied');
