@@ -544,6 +544,31 @@ abstract class AppLocalizations {
   String get directoryUnverifyTitle;
   String get directoryReasonLabel;
   String get directorySaveError;
+  String get approvalSearchHint;
+  String get approvalStatus;
+  String get approvalPending;
+  String get approvalNeedsInfo;
+  String get approvalDecided;
+  String get approvalAll;
+  String get approvalUnavailable;
+  String get approvalLoadError;
+  String get approvalEmpty;
+  String get approvalApproveTitle;
+  String get approvalRejectTitle;
+  String get approvalInfoTitle;
+  String get approvalPharmacyId;
+  String get approvalNoteRequired;
+  String get approvalNoteOptional;
+  String get approvalSaveError;
+  String get approvalUnknownDate;
+  String get approvalUnknownPerson;
+  String get approvalLegacyRequest;
+  String get approvalRequestInfo;
+  String get approvalReject;
+  String get approvalApprove;
+  String get approvalApproved;
+  String get approvalRejected;
+  String get approvalWithdrawn;
 }
 
 class _AppLocalizationsDelegate

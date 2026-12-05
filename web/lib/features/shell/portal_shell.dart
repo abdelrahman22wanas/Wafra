@@ -4,6 +4,8 @@ import '../../core/theme/portal_colors.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../directory/portal_directory_client.dart';
 import '../directory/portal_directory_page.dart';
+import '../approvals/portal_approvals_client.dart';
+import '../approvals/portal_approvals_page.dart';
 
 class PortalDestination {
   const PortalDestination({
@@ -92,6 +94,7 @@ class PortalShell extends StatefulWidget {
     required this.onBeforeNavigate,
     required this.onActivity,
     this.directoryClient,
+    this.approvalsClient,
     super.key,
   });
 
@@ -104,6 +107,7 @@ class PortalShell extends StatefulWidget {
   final bool Function() onBeforeNavigate;
   final VoidCallback onActivity;
   final PortalDirectoryClient? directoryClient;
+  final PortalApprovalsClient? approvalsClient;
 
   @override
   State<PortalShell> createState() => _PortalShellState();
@@ -250,7 +254,9 @@ class _PortalShellState extends State<PortalShell> {
 
   Widget _content(AppLocalizations l10n) {
     final destination = kPortalDestinations[_selectedIndex];
-    final page = _selectedIndex == 2
+    final page = _selectedIndex == 1
+        ? PortalApprovalsPage(client: widget.approvalsClient)
+        : _selectedIndex == 2
         ? PortalDirectoryPage(client: widget.directoryClient)
         : _PlaceholderPage(
             title: destination.label(l10n),

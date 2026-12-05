@@ -282,4 +282,55 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get directorySaveError =>
       'تعذر حفظ التغيير. حدّث الصفحة وحاول مجدداً.';
+
+  @override
+  String get approvalSearchHint => 'ابحث باسم الصيدلي أو الهاتف أو الصيدلية';
+  @override
+  String get approvalStatus => 'حالة الطلب';
+  @override
+  String get approvalPending => 'قيد الانتظار';
+  @override
+  String get approvalNeedsInfo => 'بحاجة إلى معلومات';
+  @override
+  String get approvalDecided => 'تم البت فيه';
+  @override
+  String get approvalAll => 'كل الطلبات';
+  @override
+  String get approvalUnavailable => 'خدمة الموافقات غير مهيأة في هذا الإصدار.';
+  @override
+  String get approvalLoadError => 'تعذر تحميل طلبات التحقق.';
+  @override
+  String get approvalEmpty => 'لا توجد طلبات تطابق عوامل التصفية.';
+  @override
+  String get approvalApproveTitle => 'الموافقة على الصيدلي';
+  @override
+  String get approvalRejectTitle => 'رفض الطلب';
+  @override
+  String get approvalInfoTitle => 'طلب معلومات إضافية';
+  @override
+  String get approvalPharmacyId => 'معرّف الصيدلية (مطلوب)';
+  @override
+  String get approvalNoteRequired => 'ملاحظة المراجعة (مطلوبة)';
+  @override
+  String get approvalNoteOptional => 'ملاحظة المراجعة (اختيارية)';
+  @override
+  String get approvalSaveError => 'تعذر حفظ القرار. حدّث الصفحة وحاول مجدداً.';
+  @override
+  String get approvalUnknownDate => 'التاريخ غير متاح';
+  @override
+  String get approvalUnknownPerson => 'صيدلي';
+  @override
+  String get approvalLegacyRequest => 'طلب سابق';
+  @override
+  String get approvalRequestInfo => 'طلب معلومات';
+  @override
+  String get approvalReject => 'رفض';
+  @override
+  String get approvalApprove => 'موافقة';
+  @override
+  String get approvalApproved => 'تمت الموافقة';
+  @override
+  String get approvalRejected => 'مرفوض';
+  @override
+  String get approvalWithdrawn => 'تم سحب الطلب';
 }

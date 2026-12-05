@@ -286,4 +286,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get directorySaveError =>
       'The change could not be saved. Refresh and try again.';
+
+  @override
+  String get approvalSearchHint => 'Search by pharmacist, phone, or pharmacy';
+  @override
+  String get approvalStatus => 'Request status';
+  @override
+  String get approvalPending => 'Pending';
+  @override
+  String get approvalNeedsInfo => 'Needs information';
+  @override
+  String get approvalDecided => 'Decided';
+  @override
+  String get approvalAll => 'All requests';
+  @override
+  String get approvalUnavailable =>
+      'The approvals service is not configured for this build.';
+  @override
+  String get approvalLoadError => 'Could not load verification requests.';
+  @override
+  String get approvalEmpty => 'No requests match these filters.';
+  @override
+  String get approvalApproveTitle => 'Approve pharmacist';
+  @override
+  String get approvalRejectTitle => 'Reject request';
+  @override
+  String get approvalInfoTitle => 'Request more information';
+  @override
+  String get approvalPharmacyId => 'Pharmacy ID (required)';
+  @override
+  String get approvalNoteRequired => 'Review note (required)';
+  @override
+  String get approvalNoteOptional => 'Review note (optional)';
+  @override
+  String get approvalSaveError =>
+      'The decision could not be saved. Refresh and try again.';
+  @override
+  String get approvalUnknownDate => 'Date unavailable';
+  @override
+  String get approvalUnknownPerson => 'Pharmacist';
+  @override
+  String get approvalLegacyRequest => 'Legacy request';
+  @override
+  String get approvalRequestInfo => 'Request information';
+  @override
+  String get approvalReject => 'Reject';
+  @override
+  String get approvalApprove => 'Approve';
+  @override
+  String get approvalApproved => 'Approved';
+  @override
+  String get approvalRejected => 'Rejected';
+  @override
+  String get approvalWithdrawn => 'Withdrawn';
 }

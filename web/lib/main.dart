@@ -6,6 +6,7 @@ import 'core/config/portal_config.dart';
 import 'features/auth/portal_auth_client.dart';
 import 'features/auth/supabase_portal_auth_client.dart';
 import 'features/directory/supabase_portal_directory_client.dart';
+import 'features/approvals/supabase_portal_approvals_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,6 +14,7 @@ Future<void> main() async {
   const config = PortalConfig.fromEnvironment();
   PortalAuthClient? authClient;
   SupabasePortalDirectoryClient? directoryClient;
+  SupabasePortalApprovalsClient? approvalsClient;
 
   if (config.isConfigured) {
     try {
@@ -22,6 +24,7 @@ Future<void> main() async {
       );
       authClient = SupabasePortalAuthClient(Supabase.instance.client);
       directoryClient = SupabasePortalDirectoryClient(Supabase.instance.client);
+      approvalsClient = SupabasePortalApprovalsClient(Supabase.instance.client);
     } catch (_) {
       // The app shows the setup screen with an initialisation error. Never log
       // the key or any part of the session.
@@ -34,6 +37,7 @@ Future<void> main() async {
       config: config,
       authClient: authClient,
       directoryClient: directoryClient,
+      approvalsClient: approvalsClient,
     ),
   );
 }
