@@ -5,12 +5,14 @@ import 'app.dart';
 import 'core/config/portal_config.dart';
 import 'features/auth/portal_auth_client.dart';
 import 'features/auth/supabase_portal_auth_client.dart';
+import 'features/directory/supabase_portal_directory_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   const config = PortalConfig.fromEnvironment();
   PortalAuthClient? authClient;
+  SupabasePortalDirectoryClient? directoryClient;
 
   if (config.isConfigured) {
     try {
@@ -19,6 +21,7 @@ Future<void> main() async {
         publishableKey: config.trimmedKey,
       );
       authClient = SupabasePortalAuthClient(Supabase.instance.client);
+      directoryClient = SupabasePortalDirectoryClient(Supabase.instance.client);
     } catch (_) {
       // The app shows the setup screen with an initialisation error. Never log
       // the key or any part of the session.
@@ -26,5 +29,11 @@ Future<void> main() async {
     }
   }
 
-  runApp(WafraAdminApp(config: config, authClient: authClient));
+  runApp(
+    WafraAdminApp(
+      config: config,
+      authClient: authClient,
+      directoryClient: directoryClient,
+    ),
+  );
 }

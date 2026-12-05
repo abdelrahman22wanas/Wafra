@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/portal_colors.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../directory/portal_directory_client.dart';
+import '../directory/portal_directory_page.dart';
 
 class PortalDestination {
   const PortalDestination({
@@ -89,6 +91,7 @@ class PortalShell extends StatefulWidget {
     required this.onSignOut,
     required this.onBeforeNavigate,
     required this.onActivity,
+    this.directoryClient,
     super.key,
   });
 
@@ -100,6 +103,7 @@ class PortalShell extends StatefulWidget {
   final VoidCallback onSignOut;
   final bool Function() onBeforeNavigate;
   final VoidCallback onActivity;
+  final PortalDirectoryClient? directoryClient;
 
   @override
   State<PortalShell> createState() => _PortalShellState();
@@ -136,15 +140,14 @@ class _PortalShellState extends State<PortalShell> {
             Text(
               l10n.portalAppTitle,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: PortalColors.pine,
-                  ),
+                fontWeight: FontWeight.w700,
+                color: PortalColors.pine,
+              ),
             ),
             Text(
               l10n.portalAppTagline,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: PortalColors.muted,
-                  ),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: PortalColors.muted),
             ),
           ],
         ),
@@ -164,9 +167,8 @@ class _PortalShellState extends State<PortalShell> {
                 child: Center(
                   child: Text(
                     widget.userEmail!,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: PortalColors.muted,
-                        ),
+                    style: Theme.of(context).textTheme.bodySmall
+                        ?.copyWith(color: PortalColors.muted),
                   ),
                 ),
               ),
@@ -248,11 +250,13 @@ class _PortalShellState extends State<PortalShell> {
 
   Widget _content(AppLocalizations l10n) {
     final destination = kPortalDestinations[_selectedIndex];
-    final page = _PlaceholderPage(
-      title: destination.label(l10n),
-      icon: destination.selectedIcon,
-      banner: l10n.portalPreviewBanner,
-    );
+    final page = _selectedIndex == 2
+        ? PortalDirectoryPage(client: widget.directoryClient)
+        : _PlaceholderPage(
+            title: destination.label(l10n),
+            icon: destination.selectedIcon,
+            banner: l10n.portalPreviewBanner,
+          );
 
     if (!widget.idleWarning) {
       return page;
@@ -262,9 +266,7 @@ class _PortalShellState extends State<PortalShell> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-          child: _IdleWarningBanner(
-            onStaySignedIn: widget.onStaySignedIn,
-          ),
+          child: _IdleWarningBanner(onStaySignedIn: widget.onStaySignedIn),
         ),
         Expanded(child: page),
       ],

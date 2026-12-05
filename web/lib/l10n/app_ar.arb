@@ -280,6 +280,26 @@
   "@portalAuthAccessErrorBody": {
     "description": "Retryable access-check error that does not reveal the reason"
   },
+  "portalCancel": "إلغاء",
+  "portalConfirm": "تأكيد",
+  "directorySearchHint": "ابحث بالاسم أو العنوان أو المعرّف",
+  "directoryRefresh": "تحديث الدليل",
+  "directoryUnavailable": "خدمة الدليل غير مهيأة في هذا الإصدار.",
+  "directoryLoadError": "تعذر تحميل دليل الصيدليات.",
+  "directoryRetry": "إعادة المحاولة",
+  "directoryEmpty": "لا توجد صيدليات تطابق البحث.",
+  "directoryResults": "صيدليات",
+  "directoryLoadMore": "تحميل المزيد",
+  "directoryNoAddress": "لا يوجد عنوان",
+  "directorySampleData": "بيانات تجريبية",
+  "directoryVerified": "تم التحقق",
+  "directoryPending": "لم يتم التحقق",
+  "directoryVerify": "تحقق",
+  "directoryUnverify": "إلغاء التحقق",
+  "directoryVerifyTitle": "هل تريد التحقق من هذه الصيدلية؟",
+  "directoryUnverifyTitle": "هل تريد إلغاء التحقق من الصيدلية؟",
+  "directoryReasonLabel": "السبب (مطلوب)",
+  "directorySaveError": "تعذر حفظ التغيير. حدّث الصفحة وحاول مجدداً.",
   "portalAuthAccessRetry": "إعادة المحاولة",
   "@portalAuthAccessRetry": {
     "description": "Retry button for a failed access check"

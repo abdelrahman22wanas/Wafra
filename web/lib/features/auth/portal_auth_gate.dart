@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../directory/portal_directory_client.dart';
 import '../shell/portal_shell.dart';
 import 'login_page.dart';
 import 'portal_access_page.dart';
@@ -17,12 +18,14 @@ class PortalAuthGate extends StatelessWidget {
     required this.controller,
     required this.locale,
     required this.onLocaleChanged,
+    this.directoryClient,
     super.key,
   });
 
   final PortalAuthController controller;
   final Locale locale;
   final ValueChanged<Locale> onLocaleChanged;
+  final PortalDirectoryClient? directoryClient;
 
   @override
   Widget build(BuildContext context) {
@@ -32,48 +35,49 @@ class PortalAuthGate extends StatelessWidget {
         return switch (controller.stage) {
           PortalAuthStage.starting => const AuthStartingPage(),
           PortalAuthStage.signedOut => LoginPage(
-              controller: controller,
-              locale: locale,
-              onLocaleChanged: onLocaleChanged,
-            ),
+            controller: controller,
+            locale: locale,
+            onLocaleChanged: onLocaleChanged,
+          ),
           PortalAuthStage.enrollmentRequired => TotpEnrollmentPage(
-              controller: controller,
-              locale: locale,
-              onLocaleChanged: onLocaleChanged,
-            ),
+            controller: controller,
+            locale: locale,
+            onLocaleChanged: onLocaleChanged,
+          ),
           PortalAuthStage.challengeRequired => TotpChallengePage(
-              controller: controller,
-              locale: locale,
-              onLocaleChanged: onLocaleChanged,
-            ),
+            controller: controller,
+            locale: locale,
+            onLocaleChanged: onLocaleChanged,
+          ),
           PortalAuthStage.noAccess => PortalAccessPage(
-              controller: controller,
-              locale: locale,
-              onLocaleChanged: onLocaleChanged,
-              retryable: false,
-            ),
+            controller: controller,
+            locale: locale,
+            onLocaleChanged: onLocaleChanged,
+            retryable: false,
+          ),
           PortalAuthStage.accessCheckFailed => PortalAccessPage(
-              controller: controller,
-              locale: locale,
-              onLocaleChanged: onLocaleChanged,
-              retryable: true,
-            ),
+            controller: controller,
+            locale: locale,
+            onLocaleChanged: onLocaleChanged,
+            retryable: true,
+          ),
           PortalAuthStage.ready => Listener(
-              behavior: HitTestBehavior.translucent,
-              onPointerDown: (_) => controller.recordActivity(),
-              child: PortalShell(
-                locale: locale,
-                onLocaleChanged: onLocaleChanged,
-                userEmail: controller.email,
-                idleWarning: controller.idleWarning,
-                onStaySignedIn: controller.recordActivity,
-                onSignOut: () {
-                  controller.signOut(reason: PortalSignOutReason.user);
-                },
-                onBeforeNavigate: controller.checkSession,
-                onActivity: controller.recordActivity,
-              ),
+            behavior: HitTestBehavior.translucent,
+            onPointerDown: (_) => controller.recordActivity(),
+            child: PortalShell(
+              locale: locale,
+              directoryClient: directoryClient,
+              onLocaleChanged: onLocaleChanged,
+              userEmail: controller.email,
+              idleWarning: controller.idleWarning,
+              onStaySignedIn: controller.recordActivity,
+              onSignOut: () {
+                controller.signOut(reason: PortalSignOutReason.user);
+              },
+              onBeforeNavigate: controller.checkSession,
+              onActivity: controller.recordActivity,
             ),
+          ),
         };
       },
     );

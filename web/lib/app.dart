@@ -9,6 +9,7 @@ import 'features/auth/portal_auth_controller.dart';
 import 'features/auth/portal_auth_gate.dart';
 import 'features/auth/portal_clock.dart';
 import 'features/auth/setup_required_page.dart';
+import 'features/directory/portal_directory_client.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// Root of the Wafra admin web portal.
@@ -21,11 +22,13 @@ class WafraAdminApp extends StatefulWidget {
     super.key,
     this.config = const PortalConfig.fromEnvironment(),
     this.authClient,
+    this.directoryClient,
     this.clock = const SystemPortalClock(),
   });
 
   final PortalConfig config;
   final PortalAuthClient? authClient;
+  final PortalDirectoryClient? directoryClient;
   final PortalClock clock;
 
   @override
@@ -80,6 +83,7 @@ class _WafraAdminAppState extends State<WafraAdminApp> {
             )
           : PortalAuthGate(
               controller: controller,
+              directoryClient: widget.directoryClient,
               locale: _locale,
               onLocaleChanged: _changeLocale,
             ),

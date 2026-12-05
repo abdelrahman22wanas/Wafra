@@ -523,6 +523,27 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get portalAuthAccessRetry;
+
+  String get portalCancel;
+  String get portalConfirm;
+  String get directorySearchHint;
+  String get directoryRefresh;
+  String get directoryUnavailable;
+  String get directoryLoadError;
+  String get directoryRetry;
+  String get directoryEmpty;
+  String get directoryResults;
+  String get directoryLoadMore;
+  String get directoryNoAddress;
+  String get directorySampleData;
+  String get directoryVerified;
+  String get directoryPending;
+  String get directoryVerify;
+  String get directoryUnverify;
+  String get directoryVerifyTitle;
+  String get directoryUnverifyTitle;
+  String get directoryReasonLabel;
+  String get directorySaveError;
 }
 
 class _AppLocalizationsDelegate
